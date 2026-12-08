@@ -1,3 +1,7 @@
+## 2026-12-08 — Migração estrutural GMAIS
+
+O [procedimento da migração estrutural](migracao-padrao-gmais.md) descreve o contrato, o runner, a conferência e as etapas de simulação e aplicação. A migração 20261208 cria as tabelas dbo de referência e preserva o modelo operacional utilizado pela API atual. Execute `node tests/gmais-schema.mjs` e confira a estrutura física pelo runner ao trabalhar nessa integração. Alterações posteriores usam novas migrações ordenadas.
+
 ## 2026-11-27 — Validação física e leitura do histórico
 
 O cliente API v1 complementa o catálogo inicial com operações aceitas de abastecimento para obter leituras anteriores por medidor. O cache de detalhes é limitado à conta autenticada; falhas de atualização retêm leituras da mesma conta, perfil e conexão, com aviso na tela. Operadores continuam sujeitos ao histórico visível permitido pela API. Não substituir essas leituras por metadados GMAIS.

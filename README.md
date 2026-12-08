@@ -26,7 +26,7 @@ O ambiente adotado para as próximas versões é a API acima. Os arquivos de Sup
 
 O [guia de padronização do APP_ABENCOADA](docs/padronizacao-banco-gmais.md) reúne o levantamento estrutural realizado em 08/12/2026, as chaves e os tipos utilizados pelo GMAIS e o mapeamento proposto para os cadastros e movimentos do aplicativo.
 
-O documento orienta a revisão com o responsável pela API. Ele identifica os pontos que ainda exigem confirmação, incluindo empresa/filial, referência dos medidores e origem oficial da Frente de Trabalho. A implementação seguirá migrações e validações próprias após o acordo dos campos e regras.
+A [etapa estrutural de 08/12/2026](docs/migracao-padrao-gmais.md) criou 16 tabelas e 778 colunas no schema `dbo` do APP_ABENCOADA, com nomes, tipos e chaves correspondentes ao GMAIS. As novas tabelas estão vazias; a API e os dados operacionais atuais utilizam as estruturas anteriores durante a preparação da carga e da troca das consultas. O guia registra as definições pendentes para essa transição, incluindo empresa/filial, referência dos medidores e origem oficial da Frente de Trabalho.
 
 ## Login e permissões
 
@@ -102,6 +102,7 @@ Mantenha rascunhos, registros pendentes e recibos ao atualizar o aplicativo. A t
 ## Documentação técnica
 
 - [Padronização do banco com o GMAIS](docs/padronizacao-banco-gmais.md)
+- [Migração estrutural aplicada](docs/migracao-padrao-gmais.md)
 - [Integração API v1](docs/api-v1/README.md)
 - [Histórico de mudanças](docs/changes.md)
 - [Desenvolvimento e validações](docs/development.md)

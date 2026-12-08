@@ -1,3 +1,11 @@
+## 2026-12-08 — Etapa estrutural do padrão GMAIS aplicada
+
+Criadas 16 tabelas no schema dbo do APP_ABENCOADA, com 778 colunas, tipos, tamanhos, precisão, nulabilidade, collations, chaves e índices correspondentes à origem GMAIS. O contrato estrutural e a migração ordenada ficam versionados no repositório, com runner transacional, detecção de divergências e validação de reexecução. O [registro da migração](migracao-padrao-gmais.md) detalha os comandos e o estado da transição.
+
+As novas tabelas estão vazias. Os dados e as estruturas operacionais atuais continuam atendendo a API, enquanto o mapeamento e a carga de dados são preparados com o responsável pela integração. A comparação das 19 tabelas anteriores por hash e contagem não apresentou divergências antes do commit SQL.
+
+Validação: teste de regressão do contrato; criação, conferência física e reexecução com rollback; simulação de falha após criação parcial com reversão confirmada; aplicação efetiva; 35 tabelas ao final; login e bootstrap da API com HTTP 200.
+
 ## 2026-12-08 — Referência estrutural para padronizar o banco do app
 
 Publicado o [guia de padronização com o GMAIS](padronizacao-banco-gmais.md), com base no inventário de leitura dos bancos GMAIS_ABENCOADA e APP_ABENCOADA. O documento reúne nomes, tipos, chaves, relacionamentos, movimentos de materiais, históricos de leitura e controles de integridade que devem orientar a adaptação. O README passa a apontar para essa referência.

@@ -6,9 +6,9 @@ Referência técnica para alinhar nomes, tipos e relacionamentos do banco do apl
 
 O levantamento de 08/12/2026 foi realizado por consultas de leitura nos catálogos dos bancos GMAIS_ABENCOADA e APP_ABENCOADA. Foram examinados objetos, colunas, chaves, índices, restrições, definições SQL e dependências. A planilha de estrutura de frotas fornecida pelo responsável ajudou a identificar a tabela de origem.
 
-Este documento registra a estrutura observada e uma proposta de adaptação. A execução da migração depende da definição dos campos e regras com o responsável pela API. O banco em funcionamento ainda usa o modelo atual descrito abaixo.
+Este documento registra a estrutura observada e o mapeamento para a adaptação. A [etapa estrutural aplicada em 08/12/2026](migracao-padrao-gmais.md) criou 16 tabelas no schema `dbo` do APP_ABENCOADA, com 778 colunas no formato da origem. A API atual utiliza as tabelas operacionais anteriores durante a preparação da migração de dados e da troca de consultas.
 
-| Estrutura visível | GMAIS_ABENCOADA | APP_ABENCOADA |
+| Estrutura no inventário anterior à migração | GMAIS_ABENCOADA | APP_ABENCOADA |
 | --- | ---: | ---: |
 | Tabelas | 573 | 19 |
 | Colunas | 10.572 | 158 |
@@ -18,6 +18,8 @@ Este documento registra a estrutura observada e uma proposta de adaptação. A e
 | Triggers | 324 | 4 |
 | Funções escalares | 0 | 3 |
 | Restrições CHECK | 0 | 66 |
+
+Após a etapa estrutural, o APP_ABENCOADA contém 35 tabelas e 936 colunas, somando o modelo operacional existente às novas estruturas. A criação das tabelas é uma etapa separada da carga e da utilização dos dados pela API.
 
 As fontes foram `sys.objects`, `sys.columns`, `sys.types`, `sys.indexes`, `sys.index_columns`, `sys.foreign_keys`, `sys.foreign_key_columns`, `sys.check_constraints`, `sys.triggers`, `sys.sql_modules` e `sys.sql_expression_dependencies`. As definições foram consultadas como texto. A análise estrutural e os trechos de regras examinados precisam ser complementados pela confirmação do comportamento no ERP e na API hospedada.
 
