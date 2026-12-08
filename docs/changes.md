@@ -1,3 +1,7 @@
+## 2026-12-08 — Requisito de armazenamento relacional esclarecido
+
+O usuário confirmou que os JSONs devem ser substituídos pela modelagem relacional do GMAIS. Registrada a cobertura dos 16 campos com validação JSON, incluindo perguntas, respostas, auditorias, permissões e metadados. As projeções calculadas de frota são temporárias e não substituem esse armazenamento. A troca permanece pendente da migração e da versão adaptada da API hospedada, cuja manutenção ficará com o responsável informado pelo usuário. Nenhuma alteração de dados ou esquema foi aplicada nesta definição.
+
 ## 2026-12-08 — Retirada das estruturas vazias e colunas simples de frotas
 
 Por autorização do usuário, retiradas somente as 16 tabelas `dbo` vazias criadas como referência GMAIS. As 19 tabelas operacionais e seus dados foram preservados. A nova migração exige assinatura e ausência de dados/dependências; o runner antigo passou a bloquear recriação após a retirada. O [registro da retirada](retirada-estrutura-gmais.md) detalha escopo e validação.

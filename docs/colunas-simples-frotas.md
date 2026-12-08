@@ -1,5 +1,7 @@
 # Colunas simples para medidores e referências das frotas
 
+O usuário esclareceu posteriormente que o resultado definitivo deve substituir o armazenamento JSON pelo modelo relacional do GMAIS. As projeções descritas aqui são temporárias e **não atendem sozinhas a esse requisito**. O [escopo completo da substituição](transicao-tabelas-gmais.md#requisito-confirmado-substituir-o-armazenamento-json) depende da API adaptada e da migração dos dados e dependências.
+
 ## Aplicado em 08/12/2026
 
 Foram adicionadas oito colunas calculadas e persistidas à tabela existente `APP_ABENCOADA.app.fleets`. Elas apresentam os valores separadamente, com tipos SQL definidos, sem modificar os campos anteriores nem exigir uma nova versão da API para consulta.

@@ -8,6 +8,40 @@ As 16 tabelas `dbo` criadas na etapa anterior foram [retiradas por autorização
 
 Este documento é o roteiro de preparação para a troca coordenada. Não é uma migração aplicada nem uma instrução para renomear tabelas manualmente.
 
+## Requisito confirmado: substituir o armazenamento JSON
+
+O usuário esclareceu que o JSON armazenado deve ser substituído pela forma relacional usada no GMAIS. Não basta ocultar os campos, apresentar uma consulta diferente ou extrair colunas calculadas. O destino deve conter campos graváveis com tipos definidos e tabelas de detalhes para conjuntos repetidos. O armazenamento definitivo não deve manter uma cópia JSON como fonte dos dados de negócio.
+
+O login existente deve ser preservado. Esta mudança trata do armazenamento SQL; o formato HTTP das mensagens da API é uma interface distinta. Não foi solicitado mudar senhas, credenciais SQL, contas, sessões ou eliminar os dados de permissões.
+
+### Cobertura exigida para a migração
+
+| Campos JSON atuais | Representação relacional necessária |
+| --- | --- |
+| `fleets.meter_fields` | Indicadores de KM, motor e elevador em campos `bit`, preservando a regra por tipo de veículo. |
+| `fleets.gmais_readings` | Leituras numéricas, origem, data e indicação dos medidores simulados em campos próprios. Não perder `simulatedFields` nem promover referências de teste a dados oficiais. |
+| `fleets.tank_reference` | Capacidade de referência, origem, observação, indicação manual e datas em campos próprios; preservar metadados existentes. |
+| `members.permissions` | Permissões por função em colunas ou relação usuário/função. Preservar cada autorização e o perfil. |
+| `diesel_checklist_templates.questions` | Itens de pergunta por frota e versão, com identificador, texto e ordem. |
+| `diesel_checklists.answers`, `resolutions` | Respostas e resoluções em detalhes vinculados ao checklist e à pergunta histórica. |
+| `records.measured_fields`, `previous_readings` | Indicadores, leituras anteriores, data e vínculos históricos em campos próprios. |
+| `settings.value` | Parâmetros tipados e suas regras, sem um recipiente genérico de JSON. |
+| `reference_corrections.before_value`, `after_value` | Estado anterior/posterior da entidade corrigida em estrutura de auditoria tipada. Preservar versões, responsável e motivo. |
+| `removed_members.member_data` | Estado do membro e de suas permissões preservado em campos/relações próprios para restauração. |
+| `user_access_audit.previous_access`, `new_access` | Estado anterior/posterior de perfil, permissões e remoção em estrutura de auditoria. |
+| `submissions.warnings` | Detalhes de avisos vinculados ao recibo, preservando a ordem e a informação devolvida. |
+
+Esses são 16 campos com validação JSON no inventário SQL. A lista não define novos nomes de tabelas oficiais do ERP. Os nomes finais, comprimentos, nulabilidade, cardinalidades e vínculos devem constar no contrato da API adaptada. Não usar uma tabela genérica de pares chave/valor como substituição aparente da modelagem de negócio.
+
+### Condições para executar a troca
+
+1. O responsável pela API deve implementar as consultas e gravações para esse modelo e disponibilizar a versão para homologação. O checkout atual não contém o código confirmado dessa API hospedada.
+2. Preparar a migração que copia os dados para campos/relações tipados, valida equivalência e converte as oito projeções calculadas de frota em valores graváveis. Remover diretamente os JSONs atuais invalidaria essas projeções, restrições, funções e trigger.
+3. Homologar gravação, leitura, auditoria, restauração de usuário, checklist, recibo e reenvio offline. Preservar a ordem das listas, distinção entre NULL e ausência quando relevante, precisão e fuso. Propriedades desconhecidas precisam ser mapeadas antes da retirada; não devem ser descartadas silenciosamente.
+4. Aplicar a migração e publicar a API de forma coordenada. Retirar os campos JSON e suas dependências somente após conferir os dados e a recuperação.
+
+Nenhuma dessas substituições de armazenamento foi aplicada nesta definição. A API atual e os dados foram preservados; as oito colunas calculadas continuam sendo uma etapa temporária de consulta.
+
 ## Correspondências verificadas
 
 O [diagnóstico de transição](../sqlserver/diagnostics/gmais-transition.sql) consulta estrutura e resultados agregados. Ele não altera os bancos nem devolve senhas, tokens ou registros operacionais.
