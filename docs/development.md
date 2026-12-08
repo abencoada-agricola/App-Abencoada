@@ -1,3 +1,9 @@
+## 2026-12-08 — Reprodução do manual do banco
+
+O manual em `docs/api-v1/manual-banco-APP_ABENCOADA.md` usa os snapshots de metadados em `docs/database`. `scripts/export-database-documentation.ps1` recebe uma SqlConnection já aberta e exporta somente catálogo; no GMAIS exige `-ReferenceOnly`. Não persistir credenciais ou registros.
+
+`node scripts/build-database-manual.mjs <pasta-temporaria>` valida a descrição das 269 colunas e gera Markdown, blocos de edição e DDL somente de estrutura. `scripts/render-database-manual.py` gera o Word; `scripts/export-manual-word.ps1` atualiza o sumário e exporta PDF com uma instância própria do Word. `scripts/qa-database-manual.py` confere a cobertura e rasteriza para revisão visual. Usar os runtimes gerenciados de documentos. LibreOffice não estava disponível nesta máquina; a revisão utilizou exportação nativa do Word. PDF/PNGs de conferência ficam fora do repositório e do pacote final. Não executar o DDL ou migrações históricas no banco atual para gerar documentação.
+
 ## 2026-12-08 — Migração estrutural GMAIS
 
 O [procedimento histórico da migração estrutural](migracao-padrao-gmais.md) descreve a criação das tabelas dbo de referência, posteriormente [retiradas por autorização](retirada-estrutura-gmais.md). O runner original agora bloqueia recriação quando encontra a propriedade `Abencoada.Gmais.Retired`. Execute `node tests/gmais-schema.mjs` para conferir o contrato histórico e essa proteção. Alterações posteriores usam novas migrações ordenadas.

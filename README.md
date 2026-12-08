@@ -4,6 +4,7 @@ Aplicativo Android para abastecimentos, transferências, ocorrências e checklis
 
 **Estado de 08/12/2026:** o banco foi convertido para armazenamento relacional, sem os campos JSON anteriores. A API hospedada aguarda adaptação e o login verificado após a troca respondeu HTTP 503. Consulte o [dicionário da nova persistência](docs/api-v1/armazenamento-relacional.md). Preserve filas e rascunhos dos aparelhos.
 
+- [Manual completo do banco e da adaptação da API](docs/api-v1/manual-banco-APP_ABENCOADA.md)
 - [Painel web](https://abencoada-agricola.github.io/App-Abencoada/)
 - [Baixar APK Android](https://github.com/abencoada-agricola/App-Abencoada/releases/latest/download/abencoada.apk)
 - [Documentação da API](https://gmaiserp-api.gmais-sistemas.com.br/docs)

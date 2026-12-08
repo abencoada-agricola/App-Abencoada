@@ -1,3 +1,7 @@
+## Manual atualizado do banco — 08/12/2026
+
+Consulte o [manual completo](manual-banco-APP_ABENCOADA.md), com as 24 tabelas e 269 colunas conferidas, configuração SQL, regras, autenticação, contrato HTTP e definições pendentes da integração com o GMAIS. Os [anexos de estrutura](../database/README.md) contêm somente metadados. A API ainda precisa ser adaptada; o login verificado respondeu HTTP 503.
+
 ## 2026-11-27 — Frente de Trabalho pelo cadastro do GMAIS
 
 > Estado posterior em 08/12/2026: os 16 campos JSON do APP_ABENCOADA foram removidos e os valores convertidos para [armazenamento relacional](armazenamento-relacional.md), por autorização explícita. A API hospedada aguarda adaptação; o login após a conversão respondeu HTTP 503. Os relatos de API funcional abaixo são históricos. O responsável deve usar o novo dicionário de persistência e homologar o contrato HTTP antes de considerar o app operacional.

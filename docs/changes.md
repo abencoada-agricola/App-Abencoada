@@ -1,3 +1,9 @@
+## 2026-12-08 — Manual completo para adaptação da API e integração futura
+
+Documentado o catálogo atual do APP_ABENCOADA por consultas somente leitura: 24 tabelas, 269 colunas, 14 FKs, 33 índices, 49 CHECKs, cinco triggers e uma função. Incluídos tipos, nulabilidade, chaves, defaults, collations, regras, pontos de atenção das versões e contrato HTTP público (33 operações). A API retornou HTTP 503 no login; a integração com GMAIS continua futura. Anexos contêm somente estrutura, sem registros ou credenciais.
+
+Validação: cobertura exata das 269 colunas no Word, renderização nativa e revisão das 51 páginas; consulta de catálogo sem alteração dos bancos. O DDL documental não foi executado e destina-se somente a ambiente vazio de homologação.
+
 ## 2026-12-08 — Armazenamento JSON removido por autorização explícita
 
 Convertidos e removidos os 16 campos JSON do APP_ABENCOADA. Medidores, permissões, parâmetros, referências e estados de auditoria passaram a campos tipados. Perguntas, respostas, resoluções, avisos e medidores simulados foram transferidos para cinco tabelas de detalhes com PKs/FKs, preservando a ordem e os vínculos. As oito projeções de frota passaram a campos físicos graváveis. As 19 tabelas originais e os demais valores foram preservados; GMAIS_ABENCOADA não foi alterado. Estado atual: 24 tabelas e 269 colunas.
