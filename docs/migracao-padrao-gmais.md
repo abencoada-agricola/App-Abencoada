@@ -2,7 +2,7 @@
 
 ## Situação atual
 
-Este é o registro histórico da criação. As 16 tabelas abaixo foram posteriormente [retiradas por autorização do usuário](retirada-estrutura-gmais.md), após revisão de necessidade. O banco mantém as 19 tabelas operacionais e recebeu [oito colunas calculadas de consulta](colunas-simples-frotas.md) em `app.fleets`. A substituição definitiva das tabelas e do armazenamento JSON continua pendente.
+Este é o registro histórico da criação. As 16 tabelas abaixo foram posteriormente [retiradas por autorização](retirada-estrutura-gmais.md). Depois, os campos JSON do app foram [convertidos em armazenamento relacional](api-v1/armazenamento-relacional.md), incluindo campos graváveis de frota. Estado atual: 24 tabelas, 269 colunas e API hospedada aguardando adaptação, com login verificado em HTTP 503. A integração completa dos códigos e processos do ERP continua pendente.
 
 Os comandos de criação abaixo são históricos. O runner bloqueia recriação após a retirada; uma nova estrutura exige uma nova migração com o mapeamento aprovado.
 

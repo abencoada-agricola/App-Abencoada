@@ -2,6 +2,8 @@
 
 Aplicativo Android para abastecimentos, transferências, ocorrências e checklists, com painel web de gestão.
 
+**Estado de 08/12/2026:** o banco foi convertido para armazenamento relacional, sem os campos JSON anteriores. A API hospedada aguarda adaptação e o login verificado após a troca respondeu HTTP 503. Consulte o [dicionário da nova persistência](docs/api-v1/armazenamento-relacional.md). Preserve filas e rascunhos dos aparelhos.
+
 - [Painel web](https://abencoada-agricola.github.io/App-Abencoada/)
 - [Baixar APK Android](https://github.com/abencoada-agricola/App-Abencoada/releases/latest/download/abencoada.apk)
 - [Documentação da API](https://gmaiserp-api.gmais-sistemas.com.br/docs)
@@ -26,9 +28,11 @@ O ambiente adotado para as próximas versões é a API acima. Os arquivos de Sup
 
 O [guia de padronização do APP_ABENCOADA](docs/padronizacao-banco-gmais.md) reúne o levantamento estrutural realizado em 08/12/2026, as chaves e os tipos utilizados pelo GMAIS e o mapeamento proposto para os cadastros e movimentos do aplicativo.
 
-As 16 tabelas vazias criadas como referência foram [retiradas após revisão e autorização](docs/retirada-estrutura-gmais.md). O APP_ABENCOADA permanece com suas 19 tabelas operacionais e os dados preservados. A [substituição definitiva pelo padrão GMAIS](docs/transicao-tabelas-gmais.md) depende do mapeamento e da adaptação coordenada da API.
+As 16 tabelas vazias criadas como referência foram [retiradas após revisão e autorização](docs/retirada-estrutura-gmais.md). Posteriormente, os 16 campos JSON do aplicativo foram [convertidos para armazenamento relacional](docs/api-v1/armazenamento-relacional.md), preservando os dados e as 19 tabelas originais e acrescentando cinco tabelas de detalhes necessárias. O banco atual contém 24 tabelas e 269 colunas.
 
-O cadastro de frotas recebeu [oito colunas calculadas com valores simples](docs/colunas-simples-frotas.md) para indicadores, leituras de referência, origem e data. Elas acompanham automaticamente os JSONs utilizados pela API atual. O banco contém 166 colunas; essas projeções são de consulta, e o armazenamento JSON continua durante a transição.
+Os medidores e as referências da frota agora usam [colunas normais graváveis](docs/colunas-simples-frotas.md). Os campos JSON foram removidos; não há mais projeções calculadas nem rotinas SQL dependentes de JSON. A normalização do armazenamento não importa dados do GMAIS nem conclui o mapeamento dos códigos oficiais do ERP.
+
+**A API hospedada aguarda adaptação para essa estrutura.** O login verificado após a conversão respondeu HTTP 503. O site e o APK continuam com o contrato HTTP anterior. O responsável pela API precisa revisar seus modelos, consultas, gravações e migrations usando o [dicionário do modelo relacional](docs/api-v1/armazenamento-relacional.md). Não limpar filas, rascunhos ou recibos dos aparelhos durante a transição.
 
 ## Login e permissões
 
@@ -107,6 +111,7 @@ Mantenha rascunhos, registros pendentes e recibos ao atualizar o aplicativo. A t
 - [Histórico da criação estrutural](docs/migracao-padrao-gmais.md)
 - [Retirada das tabelas vazias](docs/retirada-estrutura-gmais.md)
 - [Colunas simples das frotas](docs/colunas-simples-frotas.md)
+- [Dicionário do armazenamento relacional e adaptação da API](docs/api-v1/armazenamento-relacional.md)
 - [Integração API v1](docs/api-v1/README.md)
 - [Histórico de mudanças](docs/changes.md)
 - [Desenvolvimento e validações](docs/development.md)

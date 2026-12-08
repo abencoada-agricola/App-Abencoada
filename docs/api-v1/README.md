@@ -1,5 +1,7 @@
 ## 2026-11-27 — Frente de Trabalho pelo cadastro do GMAIS
 
+> Estado posterior em 08/12/2026: os 16 campos JSON do APP_ABENCOADA foram removidos e os valores convertidos para [armazenamento relacional](armazenamento-relacional.md), por autorização explícita. A API hospedada aguarda adaptação; o login após a conversão respondeu HTTP 503. Os relatos de API funcional abaixo são históricos. O responsável deve usar o novo dicionário de persistência e homologar o contrato HTTP antes de considerar o app operacional.
+
 O usuário indicou como origem https://gmaisagro.gmais-sistemas.com.br/operacionais/agricola/prestacao-servicos/local-servico e informou que esses dados ficam no banco do site GMAIS, separado do APP_ABENCOADA, no mesmo servidor. O mapeamento da origem fica com o responsável pela API. Nome do banco, esquema, tabela/view e campos ainda precisam ser confirmados; o caminho da tela não comprova nomes SQL.
 
 Fluxo requerido: banco GMAIS → consulta autorizada somente para leitura na API → catálogo de códigos e descrições no app → frente selecionada associada ao abastecimento no APP_ABENCOADA.

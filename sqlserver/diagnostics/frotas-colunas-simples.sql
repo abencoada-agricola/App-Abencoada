@@ -1,4 +1,4 @@
--- Consulta somente leitura. As colunas Fro* abaixo são calculadas automaticamente.
+-- Consulta somente leitura. As colunas Fro* agora são campos físicos graváveis.
 USE APP_ABENCOADA;
 SELECT
     id AS [Frota],

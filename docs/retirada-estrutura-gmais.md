@@ -1,5 +1,7 @@
 # Retirada das tabelas vazias criadas como referência GMAIS
 
+Atualização posterior: o [armazenamento JSON foi convertido para o modelo relacional](api-v1/armazenamento-relacional.md), com autorização explícita. O estado atual é de 24 tabelas e 269 colunas, incluindo cinco tabelas de detalhes necessárias. A API hospedada aguarda adaptação e o login verificado respondeu HTTP 503. O relato de retirada abaixo descreve a etapa anterior.
+
 ## Resultado aplicado em 08/12/2026
 
 Após a revisão de necessidade, o usuário autorizou remover somente as 16 tabelas vazias da etapa estrutural. A retirada foi aplicada no APP_ABENCOADA, preservando as 19 tabelas operacionais existentes e seus dados. O GMAIS_ABENCOADA não foi alterado.

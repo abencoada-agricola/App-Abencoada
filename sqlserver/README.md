@@ -1,5 +1,11 @@
 # Abençoada no SQL Server — instalação e migração
 
+## Estado atual do servidor — 08/12/2026
+
+O APP_ABENCOADA foi [convertido para armazenamento relacional](../docs/api-v1/armazenamento-relacional.md), com remoção de 16 campos JSON, preservação dos dados e backup SQL verificado. Contém 24 tabelas e 269 colunas. A API hospedada precisa ser adaptada; o login verificado após a conversão respondeu HTTP 503.
+
+Os procedimentos abaixo e o backend local deste diretório documentam o modelo anterior e testes históricos. **Não executar instaladores nem migrations históricas sobre o banco normalizado para recriar campos JSON.** O dicionário acima contém os campos graváveis e tabelas de detalhes para o responsável adaptar a API. A fila dos aparelhos deve ser preservada durante a indisponibilidade.
+
 ## Frente de Trabalho — 26/11/2026
 
 Antes de subir a API atualizada, execute `node sqlserver/migrate-work-front.mjs` com a conexão protegida configurada para APP_ABENCOADA. O comando adiciona `app.records.work_front`, coluna opcional, sem substituir registros; pode ser reexecutado. O instalador também aplica essa migração. Os abastecimentos anteriores ficam com frente nula, e APKs antigos continuam aceitos. O manifesto e o esquema de instalação novos já incluem o campo.

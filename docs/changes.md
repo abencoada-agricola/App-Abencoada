@@ -1,3 +1,11 @@
+## 2026-12-08 — Armazenamento JSON removido por autorização explícita
+
+Convertidos e removidos os 16 campos JSON do APP_ABENCOADA. Medidores, permissões, parâmetros, referências e estados de auditoria passaram a campos tipados. Perguntas, respostas, resoluções, avisos e medidores simulados foram transferidos para cinco tabelas de detalhes com PKs/FKs, preservando a ordem e os vínculos. As oito projeções de frota passaram a campos físicos graváveis. As 19 tabelas originais e os demais valores foram preservados; GMAIS_ABENCOADA não foi alterado. Estado atual: 24 tabelas e 269 colunas.
+
+O usuário autorizou expressamente remover o armazenamento JSON e continuar, após informado de que a API precisaria de adaptação. A verificação de login da API hospedada após a conversão respondeu HTTP 503. A API **não está homologada para a nova estrutura**; site e APK mantêm o contrato HTTP anterior. O [dicionário completo](api-v1/armazenamento-relacional.md) registra as alterações necessárias. Não limpar filas ou recibos dos aparelhos.
+
+Validação: backup SQL COPY_ONLY/CHECKSUM sem compressão, RESTORE VERIFYONLY aprovado; simulação com rollback; rejeição de propriedades desconhecidas, número inválido e perda de precisão; comparação de todos os campos e detalhes convertidos antes de retirar os JSONs, com comparação binária dos textos; hashes SHA-256 das demais colunas antes do commit; testes revertidos de escrita escalar, metadados de tanque, avisos e versões. Uma nova migração mantém a versão ao alterar detalhes de medidores simulados. Não restaram CHECKs ISJSON, colunas calculadas ou módulos SQL persistidos dependentes de funções JSON. As migrações originais permanecem imutáveis.
+
 ## 2026-12-08 — Requisito de armazenamento relacional esclarecido
 
 O usuário confirmou que os JSONs devem ser substituídos pela modelagem relacional do GMAIS. Registrada a cobertura dos 16 campos com validação JSON, incluindo perguntas, respostas, auditorias, permissões e metadados. As projeções calculadas de frota são temporárias e não substituem esse armazenamento. A troca permanece pendente da migração e da versão adaptada da API hospedada, cuja manutenção ficará com o responsável informado pelo usuário. Nenhuma alteração de dados ou esquema foi aplicada nesta definição.

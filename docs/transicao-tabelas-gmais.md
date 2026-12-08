@@ -4,9 +4,9 @@
 
 Em 08/12/2026, o usuário esclareceu que deseja transformar as tabelas utilizadas pelo aplicativo, preservando seus dados, em vez de manter duas estruturas permanentes. Informou também que o responsável pela API hospedada fará a adaptação dela.
 
-As 16 tabelas `dbo` criadas na etapa anterior foram [retiradas por autorização do usuário](retirada-estrutura-gmais.md), após confirmar que estavam vazias e sem dependências das tabelas operacionais. As 19 tabelas operacionais continuam atendendo à API. O cadastro de frotas recebeu [oito projeções calculadas com valores simples](colunas-simples-frotas.md), mantendo os JSONs para compatibilidade de gravação. A migração de dados e a substituição das tabelas em uso **não foram executadas**. O código disponível em `sqlserver/server.mjs` implementa a API local anterior; não comprova acesso ao código ou ao processo de publicação da API oficial `gmaiserp-api.gmais-sistemas.com.br`.
+As 16 tabelas `dbo` criadas como referência foram [retiradas por autorização do usuário](retirada-estrutura-gmais.md). Em seguida, após autorização explícita para remover o JSON mesmo exigindo adaptação da API, foi aplicada a [conversão relacional dos 16 campos JSON](api-v1/armazenamento-relacional.md). As 19 tabelas originais foram preservadas e cinco tabelas de detalhes foram acrescentadas. Estado atual: 24 tabelas, 269 colunas, zero campos JSON antigos e zero colunas calculadas. A API hospedada ainda não foi adaptada; o login após a conversão respondeu HTTP 503.
 
-Este documento é o roteiro de preparação para a troca coordenada. Não é uma migração aplicada nem uma instrução para renomear tabelas manualmente.
+Este documento conserva o roteiro e as correspondências da integração completa com o GMAIS, ainda pendentes. A substituição do armazenamento JSON foi efetivamente aplicada e está descrita no dicionário acima. O código disponível em `sqlserver/server.mjs` é do backend local anterior, não o código confirmado da API hospedada.
 
 ## Requisito confirmado: substituir o armazenamento JSON
 
@@ -40,7 +40,7 @@ Esses são 16 campos com validação JSON no inventário SQL. A lista não defin
 3. Homologar gravação, leitura, auditoria, restauração de usuário, checklist, recibo e reenvio offline. Preservar a ordem das listas, distinção entre NULL e ausência quando relevante, precisão e fuso. Propriedades desconhecidas precisam ser mapeadas antes da retirada; não devem ser descartadas silenciosamente.
 4. Aplicar a migração e publicar a API de forma coordenada. Retirar os campos JSON e suas dependências somente após conferir os dados e a recuperação.
 
-Nenhuma dessas substituições de armazenamento foi aplicada nesta definição. A API atual e os dados foram preservados; as oito colunas calculadas continuam sendo uma etapa temporária de consulta.
+As condições acima registram o roteiro inicialmente proposto. O usuário posteriormente autorizou expressamente remover os JSONs e prosseguir, ciente da necessidade de adaptar a API. A conversão foi aplicada com backup verificado e conferência dos valores. As oito projeções calculadas foram substituídas por campos graváveis. A etapa externa ainda pendente é a adaptação e homologação da API; não considerar o aplicativo operacional apenas pela migração do banco.
 
 ## Correspondências verificadas
 
@@ -93,4 +93,4 @@ Até essa troca, os celulares e navegadores devem manter rascunhos, filas e reci
 
 ## Mensagem para o responsável pela API
 
-> Vamos substituir as tabelas atuais do APP_ABENCOADA pelo padrão do GMAIS, preservando os dados. A estrutura paralela vazia foi retirada, e a troca das tabelas em uso ainda não foi feita. Preciso combinar com você os campos que a API vai usar, empresa/filial, situações e destino dos movimentos, inclusive os campos próprios do app. Com esse mapeamento e a API adaptada, fazemos a migração e testamos juntos antes de retirar as tabelas antigas.
+> O APP_ABENCOADA foi convertido para guardar os dados em colunas e tabelas relacionais. Os campos JSON foram removidos, com dados preservados e backup verificado. A API atual precisa ser adaptada para esses campos e tabelas de detalhes; o login está retornando 503. O dicionário com o mapeamento está no GitHub. Depois da adaptação, precisamos testar login, permissões e as operações do app. A integração dos códigos oficiais do GMAIS continua sendo uma etapa própria.

@@ -2,7 +2,9 @@
 
 O [procedimento histórico da migração estrutural](migracao-padrao-gmais.md) descreve a criação das tabelas dbo de referência, posteriormente [retiradas por autorização](retirada-estrutura-gmais.md). O runner original agora bloqueia recriação quando encontra a propriedade `Abencoada.Gmais.Retired`. Execute `node tests/gmais-schema.mjs` para conferir o contrato histórico e essa proteção. Alterações posteriores usam novas migrações ordenadas.
 
-O [cadastro de frotas possui oito colunas calculadas persistidas](colunas-simples-frotas.md), de consulta. Os JSONs continuam sendo gravados pela API atual. A migração correspondente exige transação explícita, confere assinatura/tipos e é idempotente. Não inclua essas colunas calculadas em `INSERT`/`UPDATE`, nem as trate como uma substituição concluída do armazenamento JSON.
+O [modelo relacional aplicado](api-v1/armazenamento-relacional.md) substituiu os 16 campos JSON por colunas graváveis e cinco tabelas de detalhes. As oito colunas de frota deixaram de ser calculadas. Estado atual: 24 tabelas, 269 colunas; API hospedada aguardando adaptação e login verificado com HTTP 503. Não executar o backend SQL local antigo ou suas migrations de instalação sobre esse modelo.
+
+`node tests/relational-storage.mjs` confere a migração determinística e as proteções. `node sqlserver/relational-storage.mjs --dictionary` confere o SQL imutável e atualiza o dicionário técnico sem acessar dados. A aplicação usou backup SQL COPY_ONLY/CHECKSUM validado, simulações com rollback, comparação campo a campo dos dados convertidos e hashes das demais colunas. A migração adicional de referência mantém versões ao alterar os detalhes dos medidores simulados. Testes do contrato HTTP com dados sintéticos não comprovam que a API hospedada foi adaptada.
 
 ## 2026-11-27 — Validação física e leitura do histórico
 

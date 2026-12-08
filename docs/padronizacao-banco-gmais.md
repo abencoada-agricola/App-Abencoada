@@ -6,7 +6,7 @@ Referência técnica para alinhar nomes, tipos e relacionamentos do banco do apl
 
 O levantamento de 08/12/2026 foi realizado por consultas de leitura nos catálogos dos bancos GMAIS_ABENCOADA e APP_ABENCOADA. Foram examinados objetos, colunas, chaves, índices, restrições, definições SQL e dependências. A planilha de estrutura de frotas fornecida pelo responsável ajudou a identificar a tabela de origem.
 
-Este documento registra a estrutura observada e o mapeamento para a adaptação. A [etapa estrutural inicial](migracao-padrao-gmais.md) criou 16 tabelas no schema `dbo` do APP_ABENCOADA, posteriormente [retiradas por autorização do usuário](retirada-estrutura-gmais.md) por estarem vazias e sem uso operacional confirmado. A API utiliza as 19 tabelas operacionais existentes. O cadastro de frotas recebeu [oito colunas calculadas de consulta](colunas-simples-frotas.md); a substituição definitiva do modelo e do armazenamento JSON continua pendente.
+Este documento registra a estrutura observada e o mapeamento para a integração com o ERP. A [etapa estrutural inicial](migracao-padrao-gmais.md) criou 16 tabelas vazias, posteriormente [retiradas por autorização](retirada-estrutura-gmais.md). Depois, os campos JSON do app foram [convertidos para colunas graváveis e detalhes relacionais](api-v1/armazenamento-relacional.md). A API hospedada precisa ser adaptada; a verificação de login após essa conversão respondeu HTTP 503. A correspondência completa com os códigos e processos oficiais do ERP continua pendente.
 
 | Estrutura no inventário anterior à migração | GMAIS_ABENCOADA | APP_ABENCOADA |
 | --- | ---: | ---: |
@@ -19,7 +19,7 @@ Este documento registra a estrutura observada e o mapeamento para a adaptação.
 | Funções escalares | 0 | 3 |
 | Restrições CHECK | 0 | 66 |
 
-Historicamente, a criação inicial levou o banco a 35 tabelas e 936 colunas. Após a retirada e a inclusão das projeções simples de frotas, o estado atual é de 19 tabelas e 166 colunas. A migração de dados e a utilização de um novo modelo pela API ainda precisam ser coordenadas com o responsável.
+Historicamente, a criação inicial levou o banco a 35 tabelas e 936 colunas. A retirada e as projeções temporárias levaram a 19 tabelas e 166 colunas. A conversão relacional aplicada posteriormente resultou no estado atual de 24 tabelas e 269 colunas, sem os 16 campos JSON antigos e sem colunas calculadas. A API ainda precisa usar esse modelo.
 
 As fontes foram `sys.objects`, `sys.columns`, `sys.types`, `sys.indexes`, `sys.index_columns`, `sys.foreign_keys`, `sys.foreign_key_columns`, `sys.check_constraints`, `sys.triggers`, `sys.sql_modules` e `sys.sql_expression_dependencies`. As definições foram consultadas como texto. A análise estrutural e os trechos de regras examinados precisam ser complementados pela confirmação do comportamento no ERP e na API hospedada.
 
