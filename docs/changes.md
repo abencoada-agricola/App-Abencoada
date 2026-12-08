@@ -1,3 +1,11 @@
+## 2026-12-08 — Referência estrutural para padronizar o banco do app
+
+Publicado o [guia de padronização com o GMAIS](padronizacao-banco-gmais.md), com base no inventário de leitura dos bancos GMAIS_ABENCOADA e APP_ABENCOADA. O documento reúne nomes, tipos, chaves, relacionamentos, movimentos de materiais, históricos de leitura e controles de integridade que devem orientar a adaptação. O README passa a apontar para essa referência.
+
+As correspondências propostas dependem de validação com o responsável pela API. O guia preserva a distinção entre a localização da frota em LOCALI/FROLOC, os locais de estoque em LOCEST e a origem oficial da Frente de Trabalho indicada anteriormente. Registra também a necessidade de compatibilidade com UUIDs, recibos, versões e pendências offline.
+
+Validação desta publicação documental: correspondências conferidas com os metadados levantados em 08/12/2026, revisão dos links relativos e do diff para limitar a publicação à documentação. A execução de migrações e os testes de mudança de comportamento terão registros próprios.
+
 ## 2026-11-27 — Origem da Frente de Trabalho esclarecida
 
 Registrado o requisito de consultar o cadastro indicado do GMAIS em outro banco do mesmo servidor, por leitura na API. O fluxo pretendido usa seleção de código/descrição e catálogo offline, com gravação no APP_ABENCOADA. O texto livre preparado anteriormente não implementa esse catálogo. Mapeamento da origem e acesso ao código/publicação ficam com o responsável pela API. Nenhum banco foi consultado ou alterado nesta definição.

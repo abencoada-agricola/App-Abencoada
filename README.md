@@ -22,6 +22,12 @@ O fluxo de acesso é **Android ou site → API HTTPS → APP_ABENCOADA**. A API 
 
 O ambiente adotado para as próximas versões é a API acima. Os arquivos de Supabase e do backend SQL local permanecem como histórico e suporte aos testes existentes. A configuração pública atual seleciona api-v1. As bases anteriores aguardam a conclusão da migração e a decisão de desativação do responsável.
 
+## Padronização do banco com o GMAIS
+
+O [guia de padronização do APP_ABENCOADA](docs/padronizacao-banco-gmais.md) reúne o levantamento estrutural realizado em 08/12/2026, as chaves e os tipos utilizados pelo GMAIS e o mapeamento proposto para os cadastros e movimentos do aplicativo.
+
+O documento orienta a revisão com o responsável pela API. Ele identifica os pontos que ainda exigem confirmação, incluindo empresa/filial, referência dos medidores e origem oficial da Frente de Trabalho. A implementação seguirá migrações e validações próprias após o acordo dos campos e regras.
+
 ## Login e permissões
 
 O aplicativo e o painel usam POST /api/v1/auth/login com o usuário e a senha cadastrados na API. O serviço devolve o token da sessão e o perfil do usuário. O bootstrap carrega frotas, locais, materiais, regras e modelos de checklist.
@@ -95,6 +101,7 @@ Mantenha rascunhos, registros pendentes e recibos ao atualizar o aplicativo. A t
 
 ## Documentação técnica
 
+- [Padronização do banco com o GMAIS](docs/padronizacao-banco-gmais.md)
 - [Integração API v1](docs/api-v1/README.md)
 - [Histórico de mudanças](docs/changes.md)
 - [Desenvolvimento e validações](docs/development.md)
