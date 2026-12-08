@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {assertSchema,columnType,contract,renderMigration} from '../sqlserver/gmais-schema.mjs';
+import {applyGmaisSchema,assertSchema,columnType,contract,renderMigration} from '../sqlserver/gmais-schema.mjs';
 
 const sql=renderMigration();
 assert.equal(sql,await readFile('sqlserver/migrations/20261208-gmais-business-schema.sql','utf8'));
@@ -41,4 +41,11 @@ const wrongFk=structuredClone(snapshot);wrongFk.foreignKeys[0].is_not_trusted=tr
 assert.throws(()=>assertSchema(wrongFk),/FK desabilitada/);
 const cascadeFk=structuredClone(snapshot);cascadeFk.foreignKeys[0].delete_referential_action_desc='CASCADE';
 assert.throws(()=>assertSchema(cascadeFk),/FK desabilitada/);
+let retirementQueries=0;
+await assert.rejects(()=>applyGmaisSchema({query:async sql=>{
+ retirementQueries++;
+ assert.match(sql,/Abencoada\.Gmais\.Retired/);
+ return [{retired:1}];
+}}),/estrutura vazia GMAIS foi retirada/);
+assert.equal(retirementQueries,1,'A recriação deve ser bloqueada antes de qualquer DDL.');
 console.log('GMAIS schema: deterministic DDL, target/transaction guards, 16 tables, 778 columns, source keys/indexes/FK and drift detection passed.');

@@ -1,3 +1,11 @@
+## 2026-12-08 — Retirada das estruturas vazias e colunas simples de frotas
+
+Por autorização do usuário, retiradas somente as 16 tabelas `dbo` vazias criadas como referência GMAIS. As 19 tabelas operacionais e seus dados foram preservados. A nova migração exige assinatura e ausência de dados/dependências; o runner antigo passou a bloquear recriação após a retirada. O [registro da retirada](retirada-estrutura-gmais.md) detalha escopo e validação.
+
+Adicionadas oito colunas calculadas persistidas à tabela existente `app.fleets`, para apresentar indicadores, referências numéricas, origem e data como valores simples. Os campos JSON continuam sendo a interface de gravação da API atual. As colunas são de consulta e não concluem a substituição do armazenamento JSON nem a migração completa ao padrão GMAIS. O [dicionário e a consulta pronta](colunas-simples-frotas.md) explicam os nomes, os tipos e os limites.
+
+Validação: bloqueios de retirada por dados e por dependência; simulação, reexecução e rollback; conferência SHA-256 dos dados anteriores das 19 tabelas antes dos commits; atualização das projeções por inserção e alterações JSON, precisão, versões, nulos e fuso, com rollback dos testes. Estado final: 19 tabelas e 166 colunas. Login e bootstrap após a retirada responderam HTTP 200.
+
 ## 2026-12-08 — Preparação da substituição das tabelas em uso
 
 - Registrado o escopo esclarecido pelo usuário: transformar a estrutura operacional existente, preservando os dados, e retirar a duplicidade após a validação da troca. A API hospedada será adaptada pelo responsável por ela.

@@ -1,5 +1,11 @@
 # Migração estrutural para o padrão GMAIS
 
+## Situação atual
+
+Este é o registro histórico da criação. As 16 tabelas abaixo foram posteriormente [retiradas por autorização do usuário](retirada-estrutura-gmais.md), após revisão de necessidade. O banco mantém as 19 tabelas operacionais e recebeu [oito colunas calculadas de consulta](colunas-simples-frotas.md) em `app.fleets`. A substituição definitiva das tabelas e do armazenamento JSON continua pendente.
+
+Os comandos de criação abaixo são históricos. O runner bloqueia recriação após a retirada; uma nova estrutura exige uma nova migração com o mapeamento aprovado.
+
 ## Etapa aplicada em 08/12/2026
 
 O APP_ABENCOADA recebeu 16 tabelas de negócio no schema `dbo`, com 778 colunas correspondentes à estrutura consultada no GMAIS_ABENCOADA. Foram reproduzidos nomes e ordem dos campos, tipos, tamanhos, precisão, escala, nulabilidade, collations, chaves primárias e índices das tabelas selecionadas, além da FK entre `FROODO` e `FROTAS`.
@@ -16,7 +22,7 @@ O APP_ABENCOADA recebeu 16 tabelas de negócio no schema `dbo`, com 778 colunas 
 | Transferências | `TRALOC` |
 | Saldos | `SALMAT`, `MATLOC`, `MATDIA` |
 
-As novas tabelas estão vazias. Os dados operacionais continuam nas 19 tabelas existentes em `app`, `app_auth` e `private`, utilizadas pela API atual. O banco passou a conter 35 tabelas. Essa coexistência permite preparar o mapeamento e a adaptação da API antes da transferência dos dados e da troca de consultas.
+Na conclusão daquela etapa, as novas tabelas estavam vazias e o banco passou temporariamente a conter 35 tabelas. Os dados operacionais permaneceram nas 19 tabelas existentes em `app`, `app_auth` e `private`, utilizadas pela API. As estruturas paralelas foram posteriormente retiradas conforme o registro acima.
 
 Esta etapa padroniza a estrutura. A conclusão da transição exige a carga dos cadastros e movimentos, a correspondência dos identificadores internos e externos e a atualização das consultas da API. As regras e o roteiro de mapeamento estão no [guia de padronização](padronizacao-banco-gmais.md).
 

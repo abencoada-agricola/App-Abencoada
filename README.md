@@ -26,7 +26,9 @@ O ambiente adotado para as próximas versões é a API acima. Os arquivos de Sup
 
 O [guia de padronização do APP_ABENCOADA](docs/padronizacao-banco-gmais.md) reúne o levantamento estrutural realizado em 08/12/2026, as chaves e os tipos utilizados pelo GMAIS e o mapeamento proposto para os cadastros e movimentos do aplicativo.
 
-A [etapa estrutural de 08/12/2026](docs/migracao-padrao-gmais.md) criou 16 tabelas e 778 colunas no schema `dbo` do APP_ABENCOADA, com nomes, tipos e chaves correspondentes ao GMAIS. As novas tabelas estão vazias; a API e os dados operacionais atuais utilizam as estruturas anteriores durante a preparação da carga e da troca das consultas. O guia registra as definições pendentes para essa transição, incluindo empresa/filial, referência dos medidores e origem oficial da Frente de Trabalho.
+As 16 tabelas vazias criadas como referência foram [retiradas após revisão e autorização](docs/retirada-estrutura-gmais.md). O APP_ABENCOADA permanece com suas 19 tabelas operacionais e os dados preservados. A [substituição definitiva pelo padrão GMAIS](docs/transicao-tabelas-gmais.md) depende do mapeamento e da adaptação coordenada da API.
+
+O cadastro de frotas recebeu [oito colunas calculadas com valores simples](docs/colunas-simples-frotas.md) para indicadores, leituras de referência, origem e data. Elas acompanham automaticamente os JSONs utilizados pela API atual. O banco contém 166 colunas; essas projeções são de consulta, e o armazenamento JSON continua durante a transição.
 
 ## Login e permissões
 
@@ -102,7 +104,9 @@ Mantenha rascunhos, registros pendentes e recibos ao atualizar o aplicativo. A t
 ## Documentação técnica
 
 - [Padronização do banco com o GMAIS](docs/padronizacao-banco-gmais.md)
-- [Migração estrutural aplicada](docs/migracao-padrao-gmais.md)
+- [Histórico da criação estrutural](docs/migracao-padrao-gmais.md)
+- [Retirada das tabelas vazias](docs/retirada-estrutura-gmais.md)
+- [Colunas simples das frotas](docs/colunas-simples-frotas.md)
 - [Integração API v1](docs/api-v1/README.md)
 - [Histórico de mudanças](docs/changes.md)
 - [Desenvolvimento e validações](docs/development.md)

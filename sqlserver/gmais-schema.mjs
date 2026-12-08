@@ -128,6 +128,8 @@ export function assertSchema(snapshot){
 }
 
 export async function applyGmaisSchema(db){
+ const retired=await db.query("SELECT 1 AS retired FROM sys.extended_properties WHERE class=0 AND name=N'Abencoada.Gmais.Retired'");
+ if(retired.length)throw Error('A estrutura vazia GMAIS foi retirada. Sua recriação exige uma nova migração aprovada.');
  const sql=await readFile(new URL('./migrations/20261208-gmais-business-schema.sql',import.meta.url),'utf8');
  assert.equal(sql,renderMigration(),'Regenere a migração a partir do contrato verificado.');
  await db.query(sql);

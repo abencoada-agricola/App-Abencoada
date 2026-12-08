@@ -4,7 +4,7 @@
 
 Em 08/12/2026, o usuário esclareceu que deseja transformar as tabelas utilizadas pelo aplicativo, preservando seus dados, em vez de manter duas estruturas permanentes. Informou também que o responsável pela API hospedada fará a adaptação dela.
 
-As 16 tabelas `dbo` criadas na etapa anterior continuam vazias. As 19 tabelas operacionais anteriores continuam atendendo à API. A migração de dados e a substituição das tabelas em uso **não foram executadas**. O código disponível em `sqlserver/server.mjs` implementa a API local anterior; não comprova acesso ao código ou ao processo de publicação da API oficial `gmaiserp-api.gmais-sistemas.com.br`.
+As 16 tabelas `dbo` criadas na etapa anterior foram [retiradas por autorização do usuário](retirada-estrutura-gmais.md), após confirmar que estavam vazias e sem dependências das tabelas operacionais. As 19 tabelas operacionais continuam atendendo à API. O cadastro de frotas recebeu [oito projeções calculadas com valores simples](colunas-simples-frotas.md), mantendo os JSONs para compatibilidade de gravação. A migração de dados e a substituição das tabelas em uso **não foram executadas**. O código disponível em `sqlserver/server.mjs` implementa a API local anterior; não comprova acesso ao código ou ao processo de publicação da API oficial `gmaiserp-api.gmais-sistemas.com.br`.
 
 Este documento é o roteiro de preparação para a troca coordenada. Não é uma migração aplicada nem uma instrução para renomear tabelas manualmente.
 
@@ -59,4 +59,4 @@ Até essa troca, os celulares e navegadores devem manter rascunhos, filas e reci
 
 ## Mensagem para o responsável pela API
 
-> Vamos substituir as tabelas atuais do APP_ABENCOADA pelo padrão do GMAIS, preservando os dados. As tabelas novas estão criadas, mas a troca ainda não foi feita. Preciso combinar com você os campos que a API vai usar, empresa/filial, situações e destino dos movimentos, inclusive os campos próprios do app. Com esse mapeamento e a API adaptada, fazemos a migração e testamos juntos antes de retirar as tabelas antigas.
+> Vamos substituir as tabelas atuais do APP_ABENCOADA pelo padrão do GMAIS, preservando os dados. A estrutura paralela vazia foi retirada, e a troca das tabelas em uso ainda não foi feita. Preciso combinar com você os campos que a API vai usar, empresa/filial, situações e destino dos movimentos, inclusive os campos próprios do app. Com esse mapeamento e a API adaptada, fazemos a migração e testamos juntos antes de retirar as tabelas antigas.

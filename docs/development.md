@@ -1,6 +1,8 @@
 ## 2026-12-08 — Migração estrutural GMAIS
 
-O [procedimento da migração estrutural](migracao-padrao-gmais.md) descreve o contrato, o runner, a conferência e as etapas de simulação e aplicação. A migração 20261208 cria as tabelas dbo de referência e preserva o modelo operacional utilizado pela API atual. Execute `node tests/gmais-schema.mjs` e confira a estrutura física pelo runner ao trabalhar nessa integração. Alterações posteriores usam novas migrações ordenadas.
+O [procedimento histórico da migração estrutural](migracao-padrao-gmais.md) descreve a criação das tabelas dbo de referência, posteriormente [retiradas por autorização](retirada-estrutura-gmais.md). O runner original agora bloqueia recriação quando encontra a propriedade `Abencoada.Gmais.Retired`. Execute `node tests/gmais-schema.mjs` para conferir o contrato histórico e essa proteção. Alterações posteriores usam novas migrações ordenadas.
+
+O [cadastro de frotas possui oito colunas calculadas persistidas](colunas-simples-frotas.md), de consulta. Os JSONs continuam sendo gravados pela API atual. A migração correspondente exige transação explícita, confere assinatura/tipos e é idempotente. Não inclua essas colunas calculadas em `INSERT`/`UPDATE`, nem as trate como uma substituição concluída do armazenamento JSON.
 
 ## 2026-11-27 — Validação física e leitura do histórico
 
