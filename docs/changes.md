@@ -1,3 +1,10 @@
+## 2026-12-08 — Preparação da substituição das tabelas em uso
+
+- Registrado o escopo esclarecido pelo usuário: transformar a estrutura operacional existente, preservando os dados, e retirar a duplicidade após a validação da troca. A API hospedada será adaptada pelo responsável por ela.
+- Documentadas correspondências estruturais e definições pendentes em `docs/transicao-tabelas-gmais.md`. Adicionado diagnóstico SQL somente leitura para estrutura, correspondência de códigos e dependências.
+- O diagnóstico confirmou correspondências numéricas únicas nos cadastros atuais de frota, material e local; o campo de modelo exige mapeamento próprio. Essa verificação não confirma equivalência funcional nem autoriza gerar códigos de empresa, filial ou situação.
+- Nenhuma tabela operacional foi renomeada, removida ou convertida nesta preparação. A troca depende do mapeamento final e da publicação coordenada da API adaptada; a migração de dados continua pendente.
+
 ## 2026-12-08 — Etapa estrutural do padrão GMAIS aplicada
 
 Criadas 16 tabelas no schema dbo do APP_ABENCOADA, com 778 colunas, tipos, tamanhos, precisão, nulabilidade, collations, chaves e índices correspondentes à origem GMAIS. O contrato estrutural e a migração ordenada ficam versionados no repositório, com runner transacional, detecção de divergências e validação de reexecução. O [registro da migração](migracao-padrao-gmais.md) detalha os comandos e o estado da transição.

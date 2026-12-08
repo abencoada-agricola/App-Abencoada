@@ -71,6 +71,8 @@ Os testes da estrutura também detectaram e corrigiram a sintaxe de `COLLATE` du
 
 ## Próxima etapa da transição
 
+O usuário confirmou que o resultado desejado é substituir as tabelas em uso, preservando os dados, e informou que o responsável pela API fará a adaptação dela. O [roteiro de transição das tabelas existentes](transicao-tabelas-gmais.md) registra as correspondências verificadas e as definições necessárias para executar essa troca. A criação aditiva acima não concluiu essa substituição.
+
 O responsável pela integração deverá definir as correspondências dos dados existentes, o escopo de empresa/filial, os códigos de situação e a representação dos medidores. Com esse mapeamento, preparar uma nova migração de dados e a alteração coordenada da API, preservando UUIDs, recibos, auditoria e pendências offline.
 
 O catálogo oficial da Frente de Trabalho e sua equivalência com as localizações de frota continuam sujeitos à confirmação da origem indicada pelo usuário. A sincronização automática dos cadastros e o processamento de saldos precisam de regras próprias acordadas com o provedor.
