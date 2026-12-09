@@ -127,7 +127,6 @@ Uma atualização somente de documentação mantém o APK já publicado quando n
 
 ## Verificações anteriores à mudança do banco
 
-Em 27/11/2026, os testes físicos foram realizados em um Nothing Phone (1), Android 17, com a versão corrigida 2.0.82. Foram confirmados login online e offline, abastecimento manual e por QR Code, os três tipos de medidor, cálculo pela registradora, transferência, checklist com sete respostas, ocorrência com foto da galeria e foto capturada no app. Uma ocorrência criada sem internet chegou à API com o aplicativo em segundo plano. As duas pendências encontradas no início foram corrigidas com dados fictícios e enviadas, mantendo os registros.
 
 A suíte automatizada completa, o teste de navegador com câmera simulada e quatro operações, a compilação assinada e quatro testes Android instrumentados também passaram. A versão de distribuição é definida pelo workflow; use o link de download no início deste documento.
 
