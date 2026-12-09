@@ -1,3 +1,5 @@
+> Atualização de 09/12/2026: a regra de versões da auditoria foi corrigida e as seis fotos legadas foram retiradas do SQL. Consulte o [adendo vigente](correcao-versoes-20261209.md). O conteúdo datado de 08/12 abaixo é histórico.
+
 # Manual técnico do banco APP ABENCOADA
 
 Estrutura atual configuração desenvolvimento da API e integração com o GMAIS

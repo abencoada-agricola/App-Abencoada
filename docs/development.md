@@ -1,3 +1,7 @@
+## 2026-12-09 — Testes da auditoria de versões
+
+`./scripts/verify-reference-audit.ps1 -SettingsPath <configuracao-local> -Mode Validate` executa a nova migração e a fixture SQL com rollback, comparando SHA-256 das 24 tabelas. `Apply` valida e aplica somente a migração em transação separada; `Reproduce` demonstra a falha no esquema anterior. Não rodar testes concorrentes no mesmo banco; preservar o arquivo de credencial protegido e não versionar dados. O teste valida UPDATE com versão antiga, mas a concorrência real de duas requisições deve ser homologada na API do provedor.
+
 ## 2026-12-08 — Reprodução do manual do banco
 
 O manual em `docs/api-v1/manual-banco-APP_ABENCOADA.md` usa os snapshots de metadados em `docs/database`. `scripts/export-database-documentation.ps1` recebe uma SqlConnection já aberta e exporta somente catálogo; no GMAIS exige `-ReferenceOnly`. Não persistir credenciais ou registros.

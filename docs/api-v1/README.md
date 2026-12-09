@@ -1,3 +1,5 @@
+> Atualização de 09/12/2026: a regra de versões da auditoria foi corrigida e as seis fotos legadas foram retiradas do SQL. Consulte o [adendo vigente](correcao-versoes-20261209.md). O conteúdo datado de 08/12 abaixo é histórico.
+
 ## Manual atualizado do banco — 08/12/2026
 
 Consulte o [manual completo](manual-banco-APP_ABENCOADA.md), com as 24 tabelas e 269 colunas conferidas, configuração SQL, regras, autenticação, contrato HTTP e definições pendentes da integração com o GMAIS. Os [anexos de estrutura](../database/README.md) contêm somente metadados. A API ainda precisa ser adaptada; o login verificado respondeu HTTP 503.

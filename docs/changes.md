@@ -1,3 +1,9 @@
+## 2026-12-09 — Auditoria de versões compatível com múltiplas alterações
+
+Aplicada nova migração ordenada para exigir before_version >= 0 e after_version > before_version, permitindo registrar a versão final real após várias alterações de frota/detalhes. Triggers permanecem ativas. Reproduzido o conflito anterior; testes SQL com rollback confirmaram versão final 4, avanços de 1 e 2, rejeição de versões inválidas, limite bigint e bloqueio por versão esperada antiga. SHA-256 de todas as linhas das 24 tabelas conferiu antes/depois. Nenhum registro sintético persistiu. A API hospedada ainda exige adaptação e homologação concorrente.
+
+Também registrada a retirada autorizada das seis imagens legadas, com cópia local fora do Git e preservação de ocorrências/recibos. S3 permanece pendente. Consulte o [adendo da API](api-v1/correcao-versoes-20261209.md).
+
 ## 2026-12-08 — Manual completo para adaptação da API e integração futura
 
 Documentado o catálogo atual do APP_ABENCOADA por consultas somente leitura: 24 tabelas, 269 colunas, 14 FKs, 33 índices, 49 CHECKs, cinco triggers e uma função. Incluídos tipos, nulabilidade, chaves, defaults, collations, regras, pontos de atenção das versões e contrato HTTP público (33 operações). A API retornou HTTP 503 no login; a integração com GMAIS continua futura. Anexos contêm somente estrutura, sem registros ou credenciais.
