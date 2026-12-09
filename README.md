@@ -2,9 +2,12 @@
 
 Aplicativo Android para abastecimentos, transferências, ocorrências e checklists, com painel web de gestão.
 
-**Estado de 08/12/2026:** o banco foi convertido para armazenamento relacional, sem os campos JSON anteriores. A API hospedada aguarda adaptação e o login verificado após a troca respondeu HTTP 503. Consulte o [dicionário da nova persistência](docs/api-v1/armazenamento-relacional.md). Preserve filas e rascunhos dos aparelhos.
+**Estado de 09/12/2026:** o APP_ABENCOADA usa armazenamento relacional, com 24 tabelas e 269 colunas. O conflito de versões da auditoria dos medidores foi corrigido e testado. As seis fotos legadas foram retiradas do SQL, com cópia local preservada. A API ainda precisa ser adaptada e homologada; o armazenamento de novas imagens no S3 está definido, mas não foi implementado. Preserve filas, rascunhos e recibos dos aparelhos.
 
+- [Instruções de adaptação da API em PDF](docs/api-v1/downloads/instrucoes-adaptacao-api.pdf)
+- [Instruções editáveis em Word](docs/api-v1/downloads/instrucoes-adaptacao-api.docx)
 - [Manual completo do banco e da adaptação da API](docs/api-v1/manual-banco-APP_ABENCOADA.md)
+- [Adendo vigente de medidores e imagens](docs/api-v1/correcao-versoes-20261209.md)
 - [Painel web](https://abencoada-agricola.github.io/App-Abencoada/)
 - [Baixar APK Android](https://github.com/abencoada-agricola/App-Abencoada/releases/latest/download/abencoada.apk)
 - [Documentação da API](https://gmaiserp-api.gmais-sistemas.com.br/docs)
@@ -18,6 +21,9 @@ Aplicativo Android para abastecimentos, transferências, ocorrências e checklis
 | URL base | https://gmaiserp-api.gmais-sistemas.com.br |
 | Prefixo das rotas | /api/v1 |
 | Banco SQL Server definido para o aplicativo | APP_ABENCOADA |
+| Servidor SQL do aplicativo, acessado pelo provedor da API | 177.234.159.74 |
+| Estrutura relacional conferida em 09/12/2026 | 24 tabelas, 269 colunas, 14 FKs e 49 CHECKs |
+| Destino definido para novas imagens de ocorrências | S3; bucket, metadados e fluxo da API pendentes |
 | Hospedagem e conexão ao SQL Server | Administradas pelo provedor da API |
 | Repositório | abencoada-agricola/App-Abencoada |
 
@@ -33,11 +39,42 @@ As 16 tabelas vazias criadas como referência foram [retiradas após revisão e 
 
 Os medidores e as referências da frota agora usam [colunas normais graváveis](docs/colunas-simples-frotas.md). Os campos JSON foram removidos; não há mais projeções calculadas nem rotinas SQL dependentes de JSON. A normalização do armazenamento não importa dados do GMAIS nem conclui o mapeamento dos códigos oficiais do ERP.
 
-**A API hospedada aguarda adaptação para essa estrutura.** O login verificado após a conversão respondeu HTTP 503. O site e o APK continuam com o contrato HTTP anterior. O responsável pela API precisa revisar seus modelos, consultas, gravações e migrations usando o [dicionário do modelo relacional](docs/api-v1/armazenamento-relacional.md). Não limpar filas, rascunhos ou recibos dos aparelhos durante a transição.
+**A API hospedada aguarda adaptação para essa estrutura.** A última tentativa de login relatada após a conversão respondeu HTTP 503. Em 09/12/2026, /health/live e /health/ready responderam HTTP 200; isso não comprova login, bootstrap ou gravações funcionais. O site e o APK continuam com o contrato HTTP anterior. O responsável pela API precisa revisar seus modelos, consultas, gravações e migrations usando o [dicionário do modelo relacional](docs/api-v1/armazenamento-relacional.md). Não limpar filas, rascunhos ou recibos dos aparelhos durante a transição.
+
+## Correções de medidores e auditoria
+
+A migração ordenada [20261209-reference-audit-monotonic.sql](sqlserver/migrations/20261209-reference-audit-monotonic.sql) foi aplicada ao APP_ABENCOADA. A regra de auditoria passou a exigir:
+
+```sql
+before_version >= 0 AND after_version > before_version
+```
+
+Uma correção pode executar várias alterações na frota e nos detalhes dbo.APPFROSIM, avançando a versão mais de uma vez. A API deve conferir a versão esperada, executar a correção e a auditoria na mesma transação e consultar a versão final depois das triggers. Não calcular after_version como before_version + 1. As triggers continuam habilitadas.
+
+O conflito anterior foi reproduzido e os testes SQL com rollback validaram o avanço real até a versão 4, avanços de 1 e 2, rejeição de versões inválidas e UPDATE condicionado a uma versão antiga. A comparação SHA-256 das 24 tabelas confirmou a preservação dos dados. A concorrência real de duas requisições ainda precisa ser homologada na API. Consulte o [adendo vigente](docs/api-v1/correcao-versoes-20261209.md).
+
+## Imagens das ocorrências no S3
+
+As seis imagens que estavam no SQL foram retiradas em 09/12/2026 após cópia local, fora do repositório. Os indicadores has_photo correspondentes foram desligados; ocorrências e recibos foram preservados. A tabela private.diesel_occurrence_photos permanece vazia, ainda com a coluna legada data_url.
+
+**Novas imagens devem ficar no S3.** A integração ainda exige configuração do bucket, nova migração para os metadados de arquivo e vínculo com a ocorrência, envio, confirmação e acesso autorizado pela API. Não gravar novas imagens em data_url nem tratar a tabela legada como se já estivesse adaptada ao S3. Guardar a identificação permanente do objeto, não uma URL temporária. Credenciais AWS ficam no servidor e fora do Git e do aplicativo. Fotos de frotas continuam fora desta etapa.
+
+## O que falta adaptar na API
+
+1. Atualizar modelos e consultas para as colunas tipadas e as cinco tabelas de detalhes; não recriar os 16 campos JSON excluídos.
+2. Usar app_auth.users e app.members no login, preservando os hashes existentes. Ler as quatro permissões em UsuPermAbas, UsuPermTrans, UsuPermChk e UsuPermOcor; preencher os indicadores obrigatórios ...Existe nas gravações.
+3. Adaptar bootstrap, abastecimentos, transferências, ocorrências, checklists, recibos e avisos. Preservar precisão decimal, UUIDs, históricos e versões de questionários.
+4. Aplicar o fluxo de correção de medidores descrito acima e implementar o S3 em conjunto com o contrato dos clientes.
+5. Preservar a idempotência por user_id/submission_id e os command_digest existentes. Confirmar operação e recibo na mesma transação; permitir reconciliar resposta perdida sem duplicar lançamento.
+6. Homologar login e bootstrap, permissões, quatro tipos de operação, fotos no S3, concorrência e reenvio offline antes de liberar o aplicativo.
+
+O JSON pode continuar sendo usado nas mensagens HTTP, composto em memória pela API; a retirada ocorreu no armazenamento SQL. A integração com os cadastros do GMAIS e o catálogo oficial de Frente de Trabalho continuam pendentes de mapeamento e interface autorizada. Não há integração de escrita com o GMAIS implementada nesta etapa.
+
+Os [arquivos de estrutura de 08/12](docs/database/README.md) são snapshots históricos. Para a regra de versões e a retirada das fotos, prevalece o [adendo de 09/12](docs/api-v1/correcao-versoes-20261209.md). Não reaplicar scripts antigos sobre produção.
 
 ## Login e permissões
 
-O aplicativo e o painel usam POST /api/v1/auth/login com o usuário e a senha cadastrados na API. O serviço devolve o token da sessão e o perfil do usuário. O bootstrap carrega frotas, locais, materiais, regras e modelos de checklist.
+O contrato do aplicativo e do painel usa POST /api/v1/auth/login com o usuário e a senha da conta do aplicativo. Após a adaptação, a API deve devolver a sessão e o perfil, e GET /api/v1/bootstrap deve carregar frotas, locais, materiais, regras e modelos de checklist. Validar as duas rotas; resposta positiva dos endpoints de saúde não substitui essa homologação.
 
 A equipe responsável pela API administra os acessos. Credenciais SQL e credenciais do aplicativo têm funções distintas. Senhas, tokens, chaves de assinatura e arquivos de conexão protegida devem permanecer fora do repositório.
 
@@ -88,7 +125,7 @@ Os workflows adotam api-v1 e a URL pública por padrão. Caso existam variáveis
 
 Uma atualização somente de documentação mantém o APK já publicado quando nenhum dos arquivos monitorados pelo workflow Android é alterado.
 
-## Verificações realizadas
+## Verificações anteriores à mudança do banco
 
 Em 27/11/2026, os testes físicos foram realizados em um Nothing Phone (1), Android 17, com a versão corrigida 2.0.82. Foram confirmados login online e offline, abastecimento manual e por QR Code, os três tipos de medidor, cálculo pela registradora, transferência, checklist com sete respostas, ocorrência com foto da galeria e foto capturada no app. Uma ocorrência criada sem internet chegou à API com o aplicativo em segundo plano. As duas pendências encontradas no início foram corrigidas com dados fictícios e enviadas, mantendo os registros.
 
@@ -107,6 +144,10 @@ Os testes foram feitos com registros fictícios no ambiente do aplicativo. A equ
 Mantenha rascunhos, registros pendentes e recibos ao atualizar o aplicativo. A troca de backend verifica a origem dos dados e pode bloquear o acesso para preservar uma fila antiga. Conclua a sincronização pelo ambiente original ou trate a pendência com o responsável antes de continuar.
 
 ## Documentação técnica
+
+- [Instruções de adaptação da API em PDF](docs/api-v1/downloads/instrucoes-adaptacao-api.pdf)
+- [Instruções editáveis em Word](docs/api-v1/downloads/instrucoes-adaptacao-api.docx)
+- [Adendo de 09/12 com regra de versões e situação do S3](docs/api-v1/correcao-versoes-20261209.md)
 
 - [Padronização do banco com o GMAIS](docs/padronizacao-banco-gmais.md)
 - [Histórico da criação estrutural](docs/migracao-padrao-gmais.md)

@@ -1,3 +1,7 @@
+## 2026-12-09 — README e instruções de adaptação atualizados
+
+Atualizado o README com ambiente oficial, regra aplicada de auditoria, retirada das seis fotos legadas, pendências de S3 e homologação da API. Acrescentados PDF e Word editável com links diretos para download. Resultados antigos de funcionamento foram identificados como anteriores à mudança do banco. Nenhum código do aplicativo ou configuração de implantação foi alterado nesta publicação documental.
+
 ## 2026-12-09 — Auditoria de versões compatível com múltiplas alterações
 
 Aplicada nova migração ordenada para exigir before_version >= 0 e after_version > before_version, permitindo registrar a versão final real após várias alterações de frota/detalhes. Triggers permanecem ativas. Reproduzido o conflito anterior; testes SQL com rollback confirmaram versão final 4, avanços de 1 e 2, rejeição de versões inválidas, limite bigint e bloqueio por versão esperada antiga. SHA-256 de todas as linhas das 24 tabelas conferiu antes/depois. Nenhum registro sintético persistiu. A API hospedada ainda exige adaptação e homologação concorrente.
