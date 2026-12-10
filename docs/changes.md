@@ -438,3 +438,7 @@ Record material changes here with the request, resulting behavior, affected area
 ## 2026-12-10 — Convenções para futuras implementações
 
 Documentados padrão de desenvolvimento, glossário e critérios de revisão com GMAIS como referência principal. Orientações vinculadas no AGENTS.md e no desenvolvimento. Mudança exclusivamente documental: sem executar SQL, instalar plugins ou alterar contratos do aplicativo.
+
+## 2026-12-10 — Manual Word atualizado
+
+O [Word editável](api-v1/downloads/instrucoes-adaptacao-api.docx) foi atualizado com as 23 tabelas, 268 campos, configurações, limites, orientação de adaptação da API e S3. A [revisão de necessidade](api-v1/revisao-necessidade-tabelas-20261210.md) não identificou outra tabela comprovadamente dispensável; nenhuma tabela foi excluída nesta revisão. Documento conferido em 23 páginas no Word nativo, com rasterização e revisão visual.

@@ -181,3 +181,7 @@ Mantenha rascunhos, registros pendentes e recibos ao atualizar o aplicativo. A t
 ### Padrão para manutenção e novas funcionalidades
 
 Seguir o [padrão de desenvolvimento](docs/padrao-desenvolvimento.md) e o [glossário](docs/glossario.md). GMAIS_ABENCOADA é a referência principal de modelagem; mudanças devem preservar dados, contratos da API e filas offline. O guia reúne as práticas externas selecionadas, o roteiro de implementação e os critérios de validação.
+
+## 2026-12-10 — Manual Word atualizado
+
+O [Word editável](docs/api-v1/downloads/instrucoes-adaptacao-api.docx) foi atualizado com as 23 tabelas, 268 campos, configurações, limites, orientação de adaptação da API e S3. A [revisão de necessidade](docs/api-v1/revisao-necessidade-tabelas-20261210.md) não identificou outra tabela comprovadamente dispensável; nenhuma tabela foi excluída nesta revisão. Documento conferido em 23 páginas no Word nativo, com rasterização e revisão visual.
