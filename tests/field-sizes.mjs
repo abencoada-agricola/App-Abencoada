@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {review,changes,render} from '../sqlserver/field-sizes.mjs';
+assert.equal(review.length,270);assert.equal(changes.length,43);
+assert.equal(await readFile('sqlserver/migrations/20261210-zz-field-sizes.sql','utf8'),render());
+assert(!/GMAIS_ABENCOADA|\b(?:DELETE FROM|TRUNCATE|RESTORE|DROP DATABASE)\b/i.test(render()));
+assert.match(render(),/@@TRANCOUNT=0/);assert.match(render(),/TABLOCKX,HOLDLOCK/);
+assert(changes.filter(c=>c.after.startsWith('decimal')).every(c=>c.after==='decimal(18,8)'));
+assert.equal(review.find(c=>c.column==='FroCodApp').after,'nvarchar(320)');
+assert.equal(review.find(c=>c.column==='MovObservacoes').after,'nvarchar(4000)');
+assert.equal(review.find(c=>c.column==='MatMaterialDescricao').characters,70);
+assert(review.filter(c=>/Email/.test(c.column)).every(c=>c.before===c.after));
+console.log('Field sizes: 270 scenarios, 43 deterministic changes, eight decimal places, Unicode capacity, unchanged identities and guarded APP-only migration.');

@@ -223,7 +223,10 @@ IF @duplicateRejected=0 THROW 51728,N'Recibo duplicado aceito.',1;
 INSERT private.MEDIDORES_CORRECOES(${['kind','fleet_code','reason','actor_id','actor_name','before_version','after_version','CorAntExiste','CorPosExiste'].map(c=>n('private.reference_corrections',c)).join(',')}) VALUES('fleet',@fleet,N'Teste com rollback',@user,N'Teste',0,4,0,0);
 DECLARE @audit bigint=SCOPE_IDENTITY(),@rejected int=0;
 BEGIN TRY UPDATE private.MEDIDORES_CORRECOES SET ${n('private.reference_corrections','after_version')}=0 WHERE CorId=@audit; END TRY BEGIN CATCH IF ERROR_NUMBER()<>547 THROW; SET @rejected+=1; END CATCH;
-BEGIN TRY INSERT private.OCORRENCIAS_FOTOS_LEGADO(MovId,ArqConteudoLegado) VALUES(@occurrence,N'Teste bloqueado'); END TRY BEGIN CATCH IF ERROR_NUMBER()<>547 THROW; SET @rejected+=1; END CATCH;
+BEGIN TRY
+ IF OBJECT_ID(N'private.OCORRENCIAS_FOTOS_LEGADO',N'U') IS NULL SET @rejected+=1;
+ ELSE EXEC sys.sp_executesql N'INSERT private.OCORRENCIAS_FOTOS_LEGADO(MovId,ArqConteudoLegado) VALUES(@id,N''Teste bloqueado'')',N'@id uniqueidentifier',@occurrence;
+END TRY BEGIN CATCH IF ERROR_NUMBER()<>547 THROW; SET @rejected+=1; END CATCH;
 IF @rejected<>2 THROW 51729,N'Proteções de auditoria/foto legada falharam.',1;
 IF NOT EXISTS(SELECT 1 FROM app.CHECKLIST_RESPOSTAS r JOIN app.CHECKLISTS c ON c.ChkId=r.ChkId WHERE c.ChkId=@check AND c.FroId=@fleet) THROW 51730,N'Checklist/detalhes sem vínculo.',1;
 SELECT N'passed' result,4 operation_types,4 reference_version,1 duplicate_receipt_rejected,1 legacy_photo_rejected,N'rollback required' persistence;`;

@@ -48,3 +48,9 @@ Rules:
 - Usar nomes/prefixos consistentes, tipos e tamanhos justificados por cenário e correspondência explícita SQL/API/ERP; distinguir evidência estrutural de regra funcional confirmada.
 - Reutilizar o que existe e revisar consumidores; simplificar sem remover validações, segurança, auditoria ou testes necessários. Práticas externas são adaptadas, não regras superiores do projeto.
 - Imagens no S3, sem imagem/base64 no SQL e sem nova tabela de fotos ou metadados SQL nesta etapa. Não presumir que S3 ou a API hospedada já foram adaptados.
+
+## Conferência após tamanhos e retirada de fotos
+
+- Estado conferido em 10/12/2026: 23 tabelas e 268 colunas; usar o mapa atual de persistência. Os baselines de 24 tabelas são históricos.
+- `scripts/migrate-field-sizes.ps1 -Mode Check`, `scripts/retire-legacy-photos.ps1 -Mode Check` e o Check de nomes reconhecem a estrutura final. Não reaplicar migrations com marcador já presente.
+- Limites da API estão em `docs/api-v1/limites-entrada-20261210.json`; a implementação hospedada permanece sob responsabilidade do provedor.

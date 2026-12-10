@@ -4,12 +4,12 @@ Migração `20261210-gmais-naming-storage` aplicada em 10/12/2026. Este document
 
 ## Estrutura aplicada
 
-- 24 tabelas e 270 colunas. As 269 colunas anteriores foram preservadas ou convertidas com equivalência, e uma chave interna numérica de frota foi acrescentada.
-- 24 PKs, 14 FKs validadas, 50 CHECKs validados, 33 índices e cinco triggers habilitadas.
-- Um dos dois índices idênticos dos checklists foi consolidado. Foi acrescentada a unicidade do código textual da frota e a proteção da tabela legada de fotos, mantida vazia.
+- 23 tabelas e 268 colunas após os ajustes de tamanhos e retirada da tabela vazia de fotos. A chave interna da frota é numérica e seu código público foi preservado.
+- 23 PKs, 13 FKs validadas, 53 CHECKs validados, 32 índices e cinco triggers habilitadas.
+- Um dos dois índices idênticos dos checklists foi consolidado. Foi acrescentada a unicidade do código textual da frota e, posteriormente, retirada a tabela legada vazia de fotos.
 - Sem cópias operacionais das tabelas antigas, sem transferência de dados do ERP e sem acesso ao GMAIS durante a migração.
 
-O [CSV completo](mapeamento-persistencia-20261210.csv) e o [mapa JSON de documentação](mapeamento-persistencia-20261210.json) contêm as 270 colunas atuais, tipos, nulabilidade, identidade, PKs/FKs, defaults, finalidade e tratamento da API. O JSON é somente arquivo de documentação; não recria armazenamento JSON no SQL.
+O [CSV completo](mapeamento-persistencia-20261210.csv) e o [mapa JSON de documentação](mapeamento-persistencia-20261210.json) contêm as 268 colunas atuais, tipos, nulabilidade, identidade, PKs/FKs, defaults, finalidade e tratamento da API. O JSON é somente arquivo de documentação; não recria armazenamento JSON no SQL.
 
 | Tabela anterior | Tabela atual | Finalidade |
 | --- | --- | --- |
@@ -36,7 +36,6 @@ O [CSV completo](mapeamento-persistencia-20261210.csv) e o [mapa JSON de documen
 | private.reference_corrections | private.MEDIDORES_CORRECOES | Auditoria de correções de medidores |
 | private.removed_members | private.USUARIOS_REMOVIDOS | Estado necessário à restauração de perfis |
 | private.user_access_audit | private.USUARIOS_ACESSOS_AUDITORIA | Alterações de acesso e permissões |
-| private.diesel_occurrence_photos | private.OCORRENCIAS_FOTOS_LEGADO | Estrutura vazia e bloqueada para novas imagens |
 
 ## Identidade da frota e contrato HTTP
 
@@ -77,7 +76,7 @@ UsuSenhaHash fica no servidor. Manter o algoritmo atual, limites de tentativas, 
 
 ## Escrita e leitura das quatro operações
 
-Abastecimento usa app.ABASTECIMENTOS e FroId interno. Campo HTTP `readings.km` corresponde a AbaQuilometragem; `readings.engine`, a AbaHorimetroMotor; `readings.elevator`, a AbaHorimetroElevador; `liters`, a AbaLitros. Decimal(28,8) foi mantido nas leituras e quantidades, sem arredondamento.
+Abastecimento usa app.ABASTECIMENTOS e FroId interno. Campo HTTP `readings.km` corresponde a AbaQuilometragem; `readings.engine`, a AbaHorimetroMotor; `readings.elevator`, a AbaHorimetroElevador; `liters`, a AbaLitros. As seis leituras/quantidades limitadas de abastecimento usam decimal(18,8), mantendo a faixa e oito casas sem arredondamento. Outros campos mantêm seus tipos conforme o mapa.
 
 Transferência e ocorrência usam app.MOVIMENTOS e MovTipo com os valores do contrato. Leituras da transferência ficam em MovRegistradoraInicial, MovRegistradoraFinal e MovLitrosTransferidos. A ocorrência preserva texto e vínculos opcionais; não gravar conteúdo da foto no SQL.
 
@@ -107,9 +106,9 @@ PKs, FKs, CHECKs, defaults e índices receberam nomes da estrutura atual. Não p
 
 ## S3 e foto legada
 
-private.OCORRENCIAS_FOTOS_LEGADO está vazia. A coluna ArqConteudoLegado preserva somente a estrutura histórica, e um CHECK impede inserir qualquer linha. Assim, nenhuma nova imagem pode ser persistida nessa tabela. O campo MovTemFoto dos movimentos deve permanecer coerente com o fluxo de arquivos que a API implementar.
+private.OCORRENCIAS_FOTOS_LEGADO foi retirada após confirmação de que estava vazia e sem dependências externas impeditivas. Não existe tabela substituta de fotos ou metadados SQL nesta etapa. O campo MovTemFoto dos movimentos foi preservado e deve permanecer coerente com o fluxo de arquivos que a API implementar.
 
-O bucket, envio, confirmação e metadados S3 continuam pendentes. Implementá-los em nova migração e versão da API; não retirar o bloqueio para continuar usando base64. Não foram migradas imagens para o S3 nesta etapa, nem incluídas fotos de frotas.
+O bucket, envio, confirmação e autorização de acesso S3 continuam pendentes na API. Não recriar tabela de fotos nem persistir base64 no SQL. Não foram migradas imagens para o S3 nesta etapa, nem incluídas fotos de frotas.
 
 ## Validação e recuperação
 
@@ -131,3 +130,9 @@ Para conferência atual: `scripts/migrate-naming-storage.ps1 -SettingsPath <conf
 - [Migração ordenada](../../sqlserver/migrations/20261210-gmais-naming-storage.sql)
 - [Teste SQL com rollback](../../sqlserver/diagnostics/test-naming-storage.sql)
 - [Padrão de construção com referência no GMAIS](../padrao-gmais/padrao-construcao.md)
+
+## Revisão de tamanhos e retirada de fotos
+
+Aplicadas também `20261210-zz-field-sizes` e `20261210-zzz-retire-legacy-photos`. Consulte a [revisão por cenário](tamanhos-20261210.md) e os [limites de entrada para a API](limites-entrada-20261210.json). Material: 70 caracteres Unicode; local: 40; códigos de local/material: 30. Não truncar. A capacidade UTF-16 física pode ser maior que a quantidade de caracteres. As 270 colunas originais foram revisadas; duas pertenciam à tabela vazia retirada.
+
+A conferência atual passou nas quatro operações, versões, reenvio, limites Unicode e decimais, com rollback e hashes de preservação das 23 tabelas. Não foi acessado o GMAIS. A API hospedada precisa do novo mapeamento; testes SQL e HTTP sintético não comprovam seu funcionamento real.

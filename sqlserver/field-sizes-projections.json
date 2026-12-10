@@ -1,0 +1,98 @@
+[
+  {
+    "table": "app.ABASTECIMENTOS",
+    "sql": "SELECT * FROM [app].[ABASTECIMENTOS] ORDER BY [AbaId] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "table": "app.CHECKLIST_MODELOS",
+    "sql": "SELECT * FROM [app].[CHECKLIST_MODELOS] ORDER BY [FroId],[CmoVersao] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "table": "app.CHECKLIST_PERGUNTAS",
+    "sql": "SELECT * FROM [app].[CHECKLIST_PERGUNTAS] ORDER BY [FroId],[CmoVersao],[CpeOrdem] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "table": "app.CHECKLIST_PROVIDENCIAS",
+    "sql": "SELECT * FROM [app].[CHECKLIST_PROVIDENCIAS] ORDER BY [ChkId],[CprPerguntaChave] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "table": "app.CHECKLIST_RESPOSTAS",
+    "sql": "SELECT * FROM [app].[CHECKLIST_RESPOSTAS] ORDER BY [ChkId],[CreOrdem] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "table": "app.CHECKLISTS",
+    "sql": "SELECT * FROM [app].[CHECKLISTS] ORDER BY [ChkId] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "table": "app.CONFIGURACOES",
+    "sql": "SELECT * FROM [app].[CONFIGURACOES] ORDER BY [CfgId] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "table": "app.FROTAS",
+    "sql": "SELECT * FROM [app].[FROTAS] ORDER BY [FroId] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "table": "app.FROTAS_MEDIDORES_SIMULADOS",
+    "sql": "SELECT * FROM [app].[FROTAS_MEDIDORES_SIMULADOS] ORDER BY [FroId],[FmsOrdem] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "table": "app.LOCAIS_MATERIAIS",
+    "sql": "SELECT * FROM [app].[LOCAIS_MATERIAIS] ORDER BY [LomLocalCodigoApp],[LomMaterialCodigoApp] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "table": "app.MATERIAIS",
+    "sql": "SELECT * FROM [app].[MATERIAIS] ORDER BY [MatMaterialCodigoApp] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "table": "app.MOVIMENTOS",
+    "sql": "SELECT * FROM [app].[MOVIMENTOS] ORDER BY [MovId] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "table": "app.USUARIOS_PERFIS",
+    "sql": "SELECT * FROM [app].[USUARIOS_PERFIS] ORDER BY [PrfEmail] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "table": "app_auth.SESSOES",
+    "sql": "SELECT * FROM [app_auth].[SESSOES] ORDER BY [SesTokenHash] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "table": "app_auth.USUARIOS",
+    "sql": "SELECT * FROM [app_auth].[USUARIOS] ORDER BY [UsuId] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "table": "private.DISPOSITIVOS",
+    "sql": "SELECT * FROM [private].[DISPOSITIVOS] ORDER BY [UsuId],[DisDispositivoId] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "table": "private.ENVIOS_AVISOS",
+    "sql": "SELECT * FROM [private].[ENVIOS_AVISOS] ORDER BY [UsuId],[EnvComandoId],[EavOrdem] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "table": "private.ENVIOS_RECIBOS",
+    "sql": "SELECT * FROM [private].[ENVIOS_RECIBOS] ORDER BY [UsuId],[EnvComandoId] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "sql": "SELECT * FROM [private].[MEDIDORES_CORRECOES] ORDER BY [CorId] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "table": "private.OCORRENCIAS_FOTOS_LEGADO",
+    "sql": "SELECT * FROM [private].[OCORRENCIAS_FOTOS_LEGADO] ORDER BY [MovId] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "table": "private.REGISTROS_AUDITORIA",
+    "sql": "SELECT * FROM [private].[REGISTROS_AUDITORIA] ORDER BY [AudId] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "table": "private.TENTATIVAS_LOGIN",
+    "sql": "SELECT * FROM [private].[TENTATIVAS_LOGIN] ORDER BY [TlgChaveControle] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "sql": "SELECT * FROM [private].[USUARIOS_ACESSOS_AUDITORIA] ORDER BY [AuaId] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "table": "private.USUARIOS_REMOVIDOS",
+    "sql": "SELECT * FROM [private].[USUARIOS_REMOVIDOS] ORDER BY [UreEmail] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  }
+]

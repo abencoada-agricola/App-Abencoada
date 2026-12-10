@@ -1,0 +1,2702 @@
+[
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": false,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "FroId",
+    "before": "int",
+    "after": "int",
+    "nullable": false,
+    "collation": null,
+    "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaData",
+    "before": "date",
+    "after": "date",
+    "nullable": false,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaOperadorNome",
+    "before": "nvarchar(120)",
+    "after": "nvarchar(120)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "UsuId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": true,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaHorimetroMotor",
+    "before": "decimal(28,8)",
+    "after": "decimal(18,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Faixa já limitada por CHECK; manter oito casas e toda a faixa aceita, com precisão total suficiente e menor armazenamento.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaHorimetroElevador",
+    "before": "decimal(28,8)",
+    "after": "decimal(18,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Faixa já limitada por CHECK; manter oito casas e toda a faixa aceita, com precisão total suficiente e menor armazenamento.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaQuilometragem",
+    "before": "decimal(28,8)",
+    "after": "decimal(18,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Faixa já limitada por CHECK; manter oito casas e toda a faixa aceita, com precisão total suficiente e menor armazenamento.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaInicioLegado",
+    "before": "decimal(28,8)",
+    "after": "decimal(18,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Faixa já limitada por CHECK; manter oito casas e toda a faixa aceita, com precisão total suficiente e menor armazenamento.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaFimLegado",
+    "before": "decimal(28,8)",
+    "after": "decimal(18,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Faixa já limitada por CHECK; manter oito casas e toda a faixa aceita, com precisão total suficiente e menor armazenamento.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaLitros",
+    "before": "decimal(28,8)",
+    "after": "decimal(18,8)",
+    "nullable": false,
+    "collation": null,
+    "reason": "Faixa já limitada por CHECK; manter oito casas e toda a faixa aceita, com precisão total suficiente e menor armazenamento.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaAssinaturaLegada",
+    "before": "nvarchar(max)",
+    "after": "nvarchar(max)",
+    "nullable": true,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Origem, anotação ou conteúdo legado sem contrato fechado: não impor corte arbitrário.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaObservacoes",
+    "before": "nvarchar(2000)",
+    "after": "nvarchar(2000)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Texto livre: preservar limite publicado e capacidade Unicode; não tratar como nome.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaCapturadoEm",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": false,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaRecebidoEm",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": false,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaOrigemAssinaturaLegada",
+    "before": "nvarchar(50)",
+    "after": "nvarchar(8)",
+    "nullable": true,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Valor de domínio com rótulos conhecidos; preservar grafia e valor, sem transformar em número ou booleano.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaChaveEnvioLegada",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": true,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaModoCapturaLegado",
+    "before": "nvarchar(50)",
+    "after": "nvarchar(5)",
+    "nullable": true,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Valor de domínio com rótulos conhecidos; preservar grafia e valor, sem transformar em número ou booleano.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaAbastecimentoAnteriorId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": true,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaLocalCodigoApp",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(30)",
+    "nullable": true,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Código de catálogo e respectivas referências; manter texto, zeros à esquerda e até 30 posições.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaMaterialCodigoApp",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(30)",
+    "nullable": true,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Código de catálogo e respectivas referências; manter texto, zeros à esquerda e até 30 posições.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaRegistradoraInicial",
+    "before": "decimal(28,8)",
+    "after": "decimal(28,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaRegistradoraFinal",
+    "before": "decimal(28,8)",
+    "after": "decimal(28,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaTanqueLitrosNaCaptura",
+    "before": "decimal(28,8)",
+    "after": "decimal(28,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaExcessoTanqueConfirmado",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaTeste",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaRemovidoEm",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaRemovidoPorId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": true,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaRemovidoPorNome",
+    "before": "nvarchar(120)",
+    "after": "nvarchar(120)",
+    "nullable": true,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaMotivoRemocao",
+    "before": "nvarchar(1000)",
+    "after": "nvarchar(1000)",
+    "nullable": true,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Texto livre: preservar limite publicado e capacidade Unicode; não tratar como nome.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaModoAbastecimento",
+    "before": "varchar(8)",
+    "after": "varchar(8)",
+    "nullable": true,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaFrenteTrabalhoDescricao",
+    "before": "nvarchar(120)",
+    "after": "nvarchar(120)",
+    "nullable": true,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaMedExiste",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaMedKm",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaMedMot",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaMedEle",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaAntExiste",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaAntKm",
+    "before": "decimal(28,8)",
+    "after": "decimal(28,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaAntMot",
+    "before": "decimal(28,8)",
+    "after": "decimal(28,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaAntEle",
+    "before": "decimal(28,8)",
+    "after": "decimal(28,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaAntDat",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.ABASTECIMENTOS",
+    "column": "AbaAntDatTxt",
+    "before": "nvarchar(128)",
+    "after": "nvarchar(128)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLIST_MODELOS",
+    "column": "FroId",
+    "before": "int",
+    "after": "int",
+    "nullable": false,
+    "collation": null,
+    "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLIST_MODELOS",
+    "column": "CmoVersao",
+    "before": "int",
+    "after": "int",
+    "nullable": false,
+    "collation": null,
+    "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLIST_MODELOS",
+    "column": "CmoCriadoEm",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": false,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLIST_MODELOS",
+    "column": "CmoCriadorId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": false,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLIST_MODELOS",
+    "column": "CmoPerguntasInformadas",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLIST_PERGUNTAS",
+    "column": "FroId",
+    "before": "int",
+    "after": "int",
+    "nullable": false,
+    "collation": null,
+    "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLIST_PERGUNTAS",
+    "column": "CmoVersao",
+    "before": "int",
+    "after": "int",
+    "nullable": false,
+    "collation": null,
+    "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLIST_PERGUNTAS",
+    "column": "CpeOrdem",
+    "before": "int",
+    "after": "int",
+    "nullable": false,
+    "collation": null,
+    "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLIST_PERGUNTAS",
+    "column": "CpePerguntaId",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(36)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Identificador textual de pergunta/resposta; contrato UUID de 36 posições, sem converter ou reformatar históricos.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLIST_PERGUNTAS",
+    "column": "CpeTexto",
+    "before": "nvarchar(1000)",
+    "after": "nvarchar(1000)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Texto de pergunta: 500 caracteres Unicode podem ocupar 1000 unidades UTF-16; manter capacidade.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLIST_PROVIDENCIAS",
+    "column": "ChkId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": false,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLIST_PROVIDENCIAS",
+    "column": "CprPerguntaChave",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(36)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Identificador textual de pergunta/resposta; contrato UUID de 36 posições, sem converter ou reformatar históricos.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLIST_PROVIDENCIAS",
+    "column": "CprObservacoes",
+    "before": "nvarchar(1000)",
+    "after": "nvarchar(2000)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Preservar as 1000 posições Unicode do contrato de providência, inclusive caracteres suplementares.",
+    "characters": 1000
+  },
+  {
+    "table": "app.CHECKLIST_PROVIDENCIAS",
+    "column": "CprResponsavelNome",
+    "before": "nvarchar(120)",
+    "after": "nvarchar(120)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLIST_PROVIDENCIAS",
+    "column": "CprResponsavelId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": true,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLIST_PROVIDENCIAS",
+    "column": "CprResolvidoEm",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLIST_PROVIDENCIAS",
+    "column": "CprDataOriginal",
+    "before": "nvarchar(128)",
+    "after": "nvarchar(128)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLIST_RESPOSTAS",
+    "column": "ChkId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": false,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLIST_RESPOSTAS",
+    "column": "CreOrdem",
+    "before": "int",
+    "after": "int",
+    "nullable": false,
+    "collation": null,
+    "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLIST_RESPOSTAS",
+    "column": "CreRespostaIdLegado",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(36)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Identificador textual de pergunta/resposta; contrato UUID de 36 posições, sem converter ou reformatar históricos.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLIST_RESPOSTAS",
+    "column": "CrePerguntaId",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(36)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Identificador textual de pergunta/resposta; contrato UUID de 36 posições, sem converter ou reformatar históricos.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLIST_RESPOSTAS",
+    "column": "CrePerguntaTexto",
+    "before": "nvarchar(1000)",
+    "after": "nvarchar(1000)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Texto de pergunta: 500 caracteres Unicode podem ocupar 1000 unidades UTF-16; manter capacidade.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLIST_RESPOSTAS",
+    "column": "CreSituacao",
+    "before": "nvarchar(50)",
+    "after": "nvarchar(8)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Valor de domínio com rótulos conhecidos; preservar grafia e valor, sem transformar em número ou booleano.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLISTS",
+    "column": "ChkId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": false,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLISTS",
+    "column": "FroId",
+    "before": "int",
+    "after": "int",
+    "nullable": false,
+    "collation": null,
+    "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLISTS",
+    "column": "CmoVersao",
+    "before": "int",
+    "after": "int",
+    "nullable": false,
+    "collation": null,
+    "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLISTS",
+    "column": "UsuId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": false,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLISTS",
+    "column": "ChkOperadorNome",
+    "before": "nvarchar(120)",
+    "after": "nvarchar(120)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLISTS",
+    "column": "ChkCapturadoEm",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": false,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLISTS",
+    "column": "ChkRecebidoEm",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": false,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLISTS",
+    "column": "ChkClassificacao",
+    "before": "nvarchar(50)",
+    "after": "nvarchar(8)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Valor de domínio com rótulos conhecidos; preservar grafia e valor, sem transformar em número ou booleano.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLISTS",
+    "column": "ChkRespostasInformadas",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.CHECKLISTS",
+    "column": "ChkProvidenciasInformadas",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.CONFIGURACOES",
+    "column": "CfgId",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(64)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Chave interna do grupo de configurações; não é texto livre nem identificador offline.",
+    "characters": null
+  },
+  {
+    "table": "app.CONFIGURACOES",
+    "column": "CfgInformada",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.CONFIGURACOES",
+    "column": "CfgPermiteDataFutura",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.CONFIGURACOES",
+    "column": "CfgConfereMedidores",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.CONFIGURACOES",
+    "column": "CfgChecklistAtivo",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroCodApp",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(320)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Código externo/offline admite 320 no contrato; não reduzir a identidade pelos valores atuais.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroNome",
+    "before": "nvarchar(50)",
+    "after": "nvarchar(50)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroTipo",
+    "before": "varchar(15)",
+    "after": "varchar(15)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroAtivo",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroModeloDescricao",
+    "before": "nvarchar(120)",
+    "after": "nvarchar(120)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroTanqueLitros",
+    "before": "decimal(28,8)",
+    "after": "decimal(18,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Faixa já limitada por CHECK; manter oito casas e toda a faixa aceita, com precisão total suficiente e menor armazenamento.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroTeste",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroVersaoReferencia",
+    "before": "bigint",
+    "after": "bigint",
+    "nullable": false,
+    "collation": null,
+    "reason": "Versão/contador de auditoria: manter crescimento e concorrência.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroMedExiste",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroMedKm",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroMedMot",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroMedEle",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroRefExiste",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroRefKm",
+    "before": "decimal(28,8)",
+    "after": "decimal(28,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroRefMot",
+    "before": "decimal(28,8)",
+    "after": "decimal(28,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroRefEle",
+    "before": "decimal(28,8)",
+    "after": "decimal(28,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroRefOri",
+    "before": "nvarchar(max)",
+    "after": "nvarchar(max)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Origem, anotação ou conteúdo legado sem contrato fechado: não impor corte arbitrário.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroRefDat",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroRefDatTxt",
+    "before": "nvarchar(128)",
+    "after": "nvarchar(128)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroSimExiste",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroTanExiste",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroTanMan",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroTanObs",
+    "before": "nvarchar(max)",
+    "after": "nvarchar(max)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Origem, anotação ou conteúdo legado sem contrato fechado: não impor corte arbitrário.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroTanOri",
+    "before": "nvarchar(max)",
+    "after": "nvarchar(max)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Origem, anotação ou conteúdo legado sem contrato fechado: não impor corte arbitrário.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroTanLit",
+    "before": "decimal(28,8)",
+    "after": "decimal(28,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroTanDat",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroTanDatTxt",
+    "before": "nvarchar(128)",
+    "after": "nvarchar(128)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroTanPes",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroTanPesTxt",
+    "before": "nvarchar(128)",
+    "after": "nvarchar(128)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS",
+    "column": "FroId",
+    "before": "int",
+    "after": "int",
+    "nullable": false,
+    "collation": null,
+    "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS_MEDIDORES_SIMULADOS",
+    "column": "FroId",
+    "before": "int",
+    "after": "int",
+    "nullable": false,
+    "collation": null,
+    "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS_MEDIDORES_SIMULADOS",
+    "column": "FmsOrdem",
+    "before": "int",
+    "after": "int",
+    "nullable": false,
+    "collation": null,
+    "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+    "characters": null
+  },
+  {
+    "table": "app.FROTAS_MEDIDORES_SIMULADOS",
+    "column": "FmsMedidor",
+    "before": "nvarchar(30)",
+    "after": "nvarchar(8)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Valor de domínio com rótulos conhecidos; preservar grafia e valor, sem transformar em número ou booleano.",
+    "characters": null
+  },
+  {
+    "table": "app.LOCAIS_MATERIAIS",
+    "column": "LomLocalCodigoApp",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(30)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Código de catálogo e respectivas referências; manter texto, zeros à esquerda e até 30 posições.",
+    "characters": null
+  },
+  {
+    "table": "app.LOCAIS_MATERIAIS",
+    "column": "LomMaterialCodigoApp",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(30)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Código de catálogo e respectivas referências; manter texto, zeros à esquerda e até 30 posições.",
+    "characters": null
+  },
+  {
+    "table": "app.LOCAIS_MATERIAIS",
+    "column": "LomNome",
+    "before": "nvarchar(120)",
+    "after": "nvarchar(80)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Catálogo conforme descrição ERP; capacidade UTF-16 duplicada e CHECK por caracteres Unicode.",
+    "characters": 40
+  },
+  {
+    "table": "app.LOCAIS_MATERIAIS",
+    "column": "LomMaterialDescricao",
+    "before": "nvarchar(max)",
+    "after": "nvarchar(140)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Catálogo conforme descrição ERP; capacidade UTF-16 duplicada e CHECK por caracteres Unicode.",
+    "characters": 70
+  },
+  {
+    "table": "app.LOCAIS_MATERIAIS",
+    "column": "LomRegistradoraLeitura",
+    "before": "decimal(28,8)",
+    "after": "decimal(18,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Faixa já limitada por CHECK; manter oito casas e toda a faixa aceita, com precisão total suficiente e menor armazenamento.",
+    "characters": null
+  },
+  {
+    "table": "app.LOCAIS_MATERIAIS",
+    "column": "LomAtualizadoEm",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": false,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.LOCAIS_MATERIAIS",
+    "column": "LomRegistradoraConferida",
+    "before": "decimal(28,8)",
+    "after": "decimal(18,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Faixa já limitada por CHECK; manter oito casas e toda a faixa aceita, com precisão total suficiente e menor armazenamento.",
+    "characters": null
+  },
+  {
+    "table": "app.LOCAIS_MATERIAIS",
+    "column": "LomTeste",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.LOCAIS_MATERIAIS",
+    "column": "LomMedidorSimulado",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.LOCAIS_MATERIAIS",
+    "column": "LomVersaoReferencia",
+    "before": "bigint",
+    "after": "bigint",
+    "nullable": false,
+    "collation": null,
+    "reason": "Versão/contador de auditoria: manter crescimento e concorrência.",
+    "characters": null
+  },
+  {
+    "table": "app.MATERIAIS",
+    "column": "MatMaterialCodigoApp",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(30)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Código de catálogo e respectivas referências; manter texto, zeros à esquerda e até 30 posições.",
+    "characters": null
+  },
+  {
+    "table": "app.MATERIAIS",
+    "column": "MatMaterialDescricao",
+    "before": "nvarchar(max)",
+    "after": "nvarchar(140)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Catálogo conforme descrição ERP; capacidade UTF-16 duplicada e CHECK por caracteres Unicode.",
+    "characters": 70
+  },
+  {
+    "table": "app.MOVIMENTOS",
+    "column": "MovId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": false,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "app.MOVIMENTOS",
+    "column": "UsuId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": false,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "app.MOVIMENTOS",
+    "column": "MovOperadorNome",
+    "before": "nvarchar(120)",
+    "after": "nvarchar(120)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+    "characters": null
+  },
+  {
+    "table": "app.MOVIMENTOS",
+    "column": "MovTipo",
+    "before": "varchar(50)",
+    "after": "varchar(10)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Domínio transfer/occurrence: maior rótulo com 10 posições.",
+    "characters": null
+  },
+  {
+    "table": "app.MOVIMENTOS",
+    "column": "MovLocalCodigoApp",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(30)",
+    "nullable": true,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Código de catálogo e respectivas referências; manter texto, zeros à esquerda e até 30 posições.",
+    "characters": null
+  },
+  {
+    "table": "app.MOVIMENTOS",
+    "column": "MovMaterialCodigoApp",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(30)",
+    "nullable": true,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Código de catálogo e respectivas referências; manter texto, zeros à esquerda e até 30 posições.",
+    "characters": null
+  },
+  {
+    "table": "app.MOVIMENTOS",
+    "column": "MovDestinoCodigoApp",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(30)",
+    "nullable": true,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Código de catálogo e respectivas referências; manter texto, zeros à esquerda e até 30 posições.",
+    "characters": null
+  },
+  {
+    "table": "app.MOVIMENTOS",
+    "column": "MovObservacoes",
+    "before": "nvarchar(2000)",
+    "after": "nvarchar(4000)",
+    "nullable": true,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Preservar as 2000 posições Unicode do contrato de ocorrência, inclusive caracteres suplementares.",
+    "characters": 2000
+  },
+  {
+    "table": "app.MOVIMENTOS",
+    "column": "MovCapturadoEm",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": false,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.MOVIMENTOS",
+    "column": "MovRecebidoEm",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": false,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.MOVIMENTOS",
+    "column": "MovRegistradoraInicial",
+    "before": "decimal(28,8)",
+    "after": "decimal(28,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+    "characters": null
+  },
+  {
+    "table": "app.MOVIMENTOS",
+    "column": "MovRegistradoraFinal",
+    "before": "decimal(28,8)",
+    "after": "decimal(28,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+    "characters": null
+  },
+  {
+    "table": "app.MOVIMENTOS",
+    "column": "MovLitrosTransferidos",
+    "before": "decimal(28,8)",
+    "after": "decimal(28,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+    "characters": null
+  },
+  {
+    "table": "app.MOVIMENTOS",
+    "column": "MovTemFoto",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.MOVIMENTOS",
+    "column": "MovTeste",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.MOVIMENTOS",
+    "column": "MovRemovidoEm",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app.MOVIMENTOS",
+    "column": "MovRemovidoPorId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": true,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "app.MOVIMENTOS",
+    "column": "MovRemovidoPorNome",
+    "before": "nvarchar(120)",
+    "after": "nvarchar(120)",
+    "nullable": true,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+    "characters": null
+  },
+  {
+    "table": "app.MOVIMENTOS",
+    "column": "MovMotivoRemocao",
+    "before": "nvarchar(1000)",
+    "after": "nvarchar(1000)",
+    "nullable": true,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Texto livre: preservar limite publicado e capacidade Unicode; não tratar como nome.",
+    "characters": null
+  },
+  {
+    "table": "app.MOVIMENTOS",
+    "column": "FroId",
+    "before": "int",
+    "after": "int",
+    "nullable": true,
+    "collation": null,
+    "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+    "characters": null
+  },
+  {
+    "table": "app.USUARIOS_PERFIS",
+    "column": "PrfEmail",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(320)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "E-mail: preservar o limite 320 do contrato de autenticação.",
+    "characters": null
+  },
+  {
+    "table": "app.USUARIOS_PERFIS",
+    "column": "PrfNome",
+    "before": "nvarchar(120)",
+    "after": "nvarchar(120)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+    "characters": null
+  },
+  {
+    "table": "app.USUARIOS_PERFIS",
+    "column": "PrfPerfil",
+    "before": "nvarchar(50)",
+    "after": "nvarchar(8)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Valor de domínio com rótulos conhecidos; preservar grafia e valor, sem transformar em número ou booleano.",
+    "characters": null
+  },
+  {
+    "table": "app.USUARIOS_PERFIS",
+    "column": "PrfLogin",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(30)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Login e cópia histórica: domínio ASCII de 3 a 30 do contrato e perfil, sem mudar e-mails.",
+    "characters": null
+  },
+  {
+    "table": "app.USUARIOS_PERFIS",
+    "column": "PrfPermissoesInformadas",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.USUARIOS_PERFIS",
+    "column": "PrfPermiteAbastecimento",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.USUARIOS_PERFIS",
+    "column": "PrfPermiteTransferencia",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.USUARIOS_PERFIS",
+    "column": "PrfPermiteChecklist",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app.USUARIOS_PERFIS",
+    "column": "PrfPermiteOcorrencia",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app_auth.SESSOES",
+    "column": "SesTokenHash",
+    "before": "nvarchar(64)",
+    "after": "nvarchar(64)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Autenticação/segurança: preservar formato, tamanho e compatibilidade.",
+    "characters": null
+  },
+  {
+    "table": "app_auth.SESSOES",
+    "column": "UsuId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": false,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "app_auth.SESSOES",
+    "column": "SesExpiraEm",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": false,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "app_auth.USUARIOS",
+    "column": "UsuId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": false,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "app_auth.USUARIOS",
+    "column": "UsuEmail",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(320)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "E-mail: preservar o limite 320 do contrato de autenticação.",
+    "characters": null
+  },
+  {
+    "table": "app_auth.USUARIOS",
+    "column": "UsuSenhaHash",
+    "before": "nvarchar(300)",
+    "after": "nvarchar(300)",
+    "nullable": true,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Autenticação/segurança: preservar formato, tamanho e compatibilidade.",
+    "characters": null
+  },
+  {
+    "table": "app_auth.USUARIOS",
+    "column": "UsuTrocaSenhaObrigatoria",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "app_auth.USUARIOS",
+    "column": "UsuSenhaTemporariaExpiraEm",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.DISPOSITIVOS",
+    "column": "UsuId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": false,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "private.DISPOSITIVOS",
+    "column": "DisDispositivoId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": false,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "private.DISPOSITIVOS",
+    "column": "DisEmail",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(320)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "E-mail: preservar o limite 320 do contrato de autenticação.",
+    "characters": null
+  },
+  {
+    "table": "private.DISPOSITIVOS",
+    "column": "DisTokenHash",
+    "before": "varbinary(32)",
+    "after": "varbinary(32)",
+    "nullable": false,
+    "collation": null,
+    "reason": "Autenticação/segurança: preservar formato, tamanho e compatibilidade.",
+    "characters": null
+  },
+  {
+    "table": "private.DISPOSITIVOS",
+    "column": "DisExpiraEm",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": false,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.ENVIOS_AVISOS",
+    "column": "UsuId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": false,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "private.ENVIOS_AVISOS",
+    "column": "EnvComandoId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": false,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "private.ENVIOS_AVISOS",
+    "column": "EavOrdem",
+    "before": "int",
+    "after": "int",
+    "nullable": false,
+    "collation": null,
+    "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+    "characters": null
+  },
+  {
+    "table": "private.ENVIOS_AVISOS",
+    "column": "EavCodigo",
+    "before": "nvarchar(max)",
+    "after": "nvarchar(64)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Código técnico de aviso, separado de mensagem livre; novos códigos devem respeitar este limite.",
+    "characters": null
+  },
+  {
+    "table": "private.ENVIOS_RECIBOS",
+    "column": "UsuId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": false,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "private.ENVIOS_RECIBOS",
+    "column": "EnvComandoId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": false,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "private.ENVIOS_RECIBOS",
+    "column": "EnvOperacaoId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": false,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "private.ENVIOS_RECIBOS",
+    "column": "EnvTipo",
+    "before": "varchar(10)",
+    "after": "varchar(10)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.ENVIOS_RECIBOS",
+    "column": "EnvNormalizacaoVersao",
+    "before": "int",
+    "after": "int",
+    "nullable": false,
+    "collation": null,
+    "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+    "characters": null
+  },
+  {
+    "table": "private.ENVIOS_RECIBOS",
+    "column": "EnvComandoDigest",
+    "before": "varbinary(32)",
+    "after": "varbinary(32)",
+    "nullable": false,
+    "collation": null,
+    "reason": "Autenticação/segurança: preservar formato, tamanho e compatibilidade.",
+    "characters": null
+  },
+  {
+    "table": "private.ENVIOS_RECIBOS",
+    "column": "EnvRecebidoEm",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": false,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.ENVIOS_RECIBOS",
+    "column": "EnvAvisosInformados",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorId",
+    "before": "bigint",
+    "after": "bigint",
+    "nullable": false,
+    "collation": null,
+    "reason": "Versão/contador de auditoria: manter crescimento e concorrência.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorTipo",
+    "before": "varchar(8)",
+    "after": "varchar(8)",
+    "nullable": false,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "FroId",
+    "before": "int",
+    "after": "int",
+    "nullable": true,
+    "collation": null,
+    "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorLocalCodigoApp",
+    "before": "nvarchar(30)",
+    "after": "nvarchar(30)",
+    "nullable": true,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorMaterialCodigoApp",
+    "before": "nvarchar(30)",
+    "after": "nvarchar(30)",
+    "nullable": true,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorMotivo",
+    "before": "nvarchar(1000)",
+    "after": "nvarchar(1000)",
+    "nullable": false,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Texto livre: preservar limite publicado e capacidade Unicode; não tratar como nome.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorAutorId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": false,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorAutorNome",
+    "before": "nvarchar(120)",
+    "after": "nvarchar(120)",
+    "nullable": false,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorVersaoAnterior",
+    "before": "bigint",
+    "after": "bigint",
+    "nullable": false,
+    "collation": null,
+    "reason": "Versão/contador de auditoria: manter crescimento e concorrência.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorVersaoPosterior",
+    "before": "bigint",
+    "after": "bigint",
+    "nullable": false,
+    "collation": null,
+    "reason": "Versão/contador de auditoria: manter crescimento e concorrência.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorCapturadoEm",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": false,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorAntExiste",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorAntKm",
+    "before": "decimal(28,8)",
+    "after": "decimal(28,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorAntMot",
+    "before": "decimal(28,8)",
+    "after": "decimal(28,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorAntEle",
+    "before": "decimal(28,8)",
+    "after": "decimal(28,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorAntLoc",
+    "before": "decimal(28,8)",
+    "after": "decimal(28,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorAntOri",
+    "before": "nvarchar(max)",
+    "after": "nvarchar(max)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Origem, anotação ou conteúdo legado sem contrato fechado: não impor corte arbitrário.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorAntDat",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorAntDatTxt",
+    "before": "nvarchar(128)",
+    "after": "nvarchar(128)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorPosExiste",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorPosKm",
+    "before": "decimal(28,8)",
+    "after": "decimal(28,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorPosMot",
+    "before": "decimal(28,8)",
+    "after": "decimal(28,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorPosEle",
+    "before": "decimal(28,8)",
+    "after": "decimal(28,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorPosLoc",
+    "before": "decimal(28,8)",
+    "after": "decimal(28,8)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorPosOri",
+    "before": "nvarchar(max)",
+    "after": "nvarchar(max)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Origem, anotação ou conteúdo legado sem contrato fechado: não impor corte arbitrário.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorPosDat",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": true,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.MEDIDORES_CORRECOES",
+    "column": "CorPosDatTxt",
+    "before": "nvarchar(128)",
+    "after": "nvarchar(128)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.OCORRENCIAS_FOTOS_LEGADO",
+    "column": "MovId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": false,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "private.OCORRENCIAS_FOTOS_LEGADO",
+    "column": "ArqConteudoLegado",
+    "before": "nvarchar(max)",
+    "after": "nvarchar(max)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.REGISTROS_AUDITORIA",
+    "column": "AudId",
+    "before": "bigint",
+    "after": "bigint",
+    "nullable": false,
+    "collation": null,
+    "reason": "Versão/contador de auditoria: manter crescimento e concorrência.",
+    "characters": null
+  },
+  {
+    "table": "private.REGISTROS_AUDITORIA",
+    "column": "AudRegistroId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": false,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "private.REGISTROS_AUDITORIA",
+    "column": "AudTipo",
+    "before": "varchar(50)",
+    "after": "varchar(10)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Tipo da operação: refuel/transfer/occurrence/checklist.",
+    "characters": null
+  },
+  {
+    "table": "private.REGISTROS_AUDITORIA",
+    "column": "AudAcao",
+    "before": "nvarchar(50)",
+    "after": "nvarchar(50)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.REGISTROS_AUDITORIA",
+    "column": "AudMotivo",
+    "before": "nvarchar(1000)",
+    "after": "nvarchar(1000)",
+    "nullable": true,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Texto livre: preservar limite publicado e capacidade Unicode; não tratar como nome.",
+    "characters": null
+  },
+  {
+    "table": "private.REGISTROS_AUDITORIA",
+    "column": "AudAutorId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": false,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "private.REGISTROS_AUDITORIA",
+    "column": "AudAutorNome",
+    "before": "nvarchar(120)",
+    "after": "nvarchar(120)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+    "characters": null
+  },
+  {
+    "table": "private.REGISTROS_AUDITORIA",
+    "column": "AudCapturadoEm",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": false,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.TENTATIVAS_LOGIN",
+    "column": "TlgChaveControle",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(320)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Autenticação/segurança: preservar formato, tamanho e compatibilidade.",
+    "characters": null
+  },
+  {
+    "table": "private.TENTATIVAS_LOGIN",
+    "column": "TlgJanelaInicioEm",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": false,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.TENTATIVAS_LOGIN",
+    "column": "TlgTentativas",
+    "before": "int",
+    "after": "int",
+    "nullable": false,
+    "collation": null,
+    "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaId",
+    "before": "bigint",
+    "after": "bigint",
+    "nullable": false,
+    "collation": null,
+    "reason": "Versão/contador de auditoria: manter crescimento e concorrência.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaEmail",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(320)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "E-mail: preservar o limite 320 do contrato de autenticação.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaAutorId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": false,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaAutorNome",
+    "before": "nvarchar(120)",
+    "after": "nvarchar(120)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaCapturadoEm",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": false,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaAntExiste",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaAntId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": true,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaAntNome",
+    "before": "nvarchar(max)",
+    "after": "nvarchar(120)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Snapshot do nome do perfil, que já tem capacidade 120; preservar histórico.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaAntEmail",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(320)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "E-mail: preservar o limite 320 do contrato de autenticação.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaAntUsuario",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(30)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Login e cópia histórica: domínio ASCII de 3 a 30 do contrato e perfil, sem mudar e-mails.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaAntPerfil",
+    "before": "nvarchar(30)",
+    "after": "nvarchar(30)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaAntEstado",
+    "before": "nvarchar(30)",
+    "after": "nvarchar(30)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaAntAcao",
+    "before": "nvarchar(30)",
+    "after": "nvarchar(30)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaAntRemovido",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaAntPermAbas",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaAntPermTrans",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaAntPermChk",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaAntPermOcor",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaAntPermExiste",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaPosExiste",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaPosId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": true,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaPosNome",
+    "before": "nvarchar(max)",
+    "after": "nvarchar(120)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Snapshot do nome do perfil, que já tem capacidade 120; preservar histórico.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaPosEmail",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(320)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "E-mail: preservar o limite 320 do contrato de autenticação.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaPosUsuario",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(30)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Login e cópia histórica: domínio ASCII de 3 a 30 do contrato e perfil, sem mudar e-mails.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaPosPerfil",
+    "before": "nvarchar(30)",
+    "after": "nvarchar(30)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaPosEstado",
+    "before": "nvarchar(30)",
+    "after": "nvarchar(30)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaPosAcao",
+    "before": "nvarchar(30)",
+    "after": "nvarchar(30)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaPosRemovido",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaPosPermAbas",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaPosPermTrans",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaPosPermChk",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaPosPermOcor",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "column": "AuaPosPermExiste",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_REMOVIDOS",
+    "column": "UreEmail",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(320)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "E-mail: preservar o limite 320 do contrato de autenticação.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_REMOVIDOS",
+    "column": "UreRemovidoEm",
+    "before": "datetimeoffset(7)",
+    "after": "datetimeoffset(7)",
+    "nullable": false,
+    "collation": null,
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_REMOVIDOS",
+    "column": "UreRemovidoPorId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": false,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_REMOVIDOS",
+    "column": "UreRemovidoPorNome",
+    "before": "nvarchar(120)",
+    "after": "nvarchar(120)",
+    "nullable": false,
+    "collation": "Latin1_General_100_BIN2",
+    "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_REMOVIDOS",
+    "column": "UreHistoricoExiste",
+    "before": "bit",
+    "after": "bit",
+    "nullable": false,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_REMOVIDOS",
+    "column": "UreHistoricoId",
+    "before": "uniqueidentifier",
+    "after": "uniqueidentifier",
+    "nullable": true,
+    "collation": null,
+    "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_REMOVIDOS",
+    "column": "UreHistoricoNome",
+    "before": "nvarchar(max)",
+    "after": "nvarchar(120)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Snapshot do nome do perfil, que já tem capacidade 120; preservar histórico.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_REMOVIDOS",
+    "column": "UreHistoricoEmail",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(320)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "E-mail: preservar o limite 320 do contrato de autenticação.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_REMOVIDOS",
+    "column": "UreHistoricoUsuario",
+    "before": "nvarchar(320)",
+    "after": "nvarchar(30)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Login e cópia histórica: domínio ASCII de 3 a 30 do contrato e perfil, sem mudar e-mails.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_REMOVIDOS",
+    "column": "UreHistoricoPerfil",
+    "before": "nvarchar(30)",
+    "after": "nvarchar(30)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_REMOVIDOS",
+    "column": "UreHistoricoEstado",
+    "before": "nvarchar(30)",
+    "after": "nvarchar(30)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_REMOVIDOS",
+    "column": "UreHistoricoAcao",
+    "before": "nvarchar(30)",
+    "after": "nvarchar(30)",
+    "nullable": true,
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_REMOVIDOS",
+    "column": "UreHistoricoRemovido",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_REMOVIDOS",
+    "column": "UreHistoricoPermAbas",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_REMOVIDOS",
+    "column": "UreHistoricoPermTrans",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_REMOVIDOS",
+    "column": "UreHistoricoPermChk",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_REMOVIDOS",
+    "column": "UreHistoricoPermOcor",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  },
+  {
+    "table": "private.USUARIOS_REMOVIDOS",
+    "column": "UreHistoricoPermExiste",
+    "before": "bit",
+    "after": "bit",
+    "nullable": true,
+    "collation": null,
+    "reason": "Indicador lógico já usa bit; manter.",
+    "characters": null
+  }
+]

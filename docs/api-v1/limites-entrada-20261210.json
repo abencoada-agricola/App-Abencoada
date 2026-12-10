@@ -1,0 +1,51 @@
+{
+  "state": "SQL applied; API implementation pending",
+  "rules": {
+    "LocationMaterialInput": {
+      "local_name": 40,
+      "material_name": 70
+    },
+    "LocationMaterialDTO": {
+      "local_name": 40,
+      "material_name": 70,
+      "local_code": 30,
+      "material_code": 30
+    },
+    "MaterialDTO": {
+      "name": 70,
+      "code": 30
+    },
+    "RefuelData": {
+      "local_code": 30,
+      "material_code": 30
+    },
+    "TransferData": {
+      "local_code": 30,
+      "destination_code": 30,
+      "material_code": 30
+    },
+    "OccurrenceData": {
+      "local_code": 30,
+      "material_code": 30,
+      "notes": 2000
+    },
+    "ResolutionInput": {
+      "notes": 1000
+    },
+    "MemberCreateInput": {
+      "username": 30,
+      "name": 120,
+      "email": 320
+    },
+    "QuestionInput": {
+      "text": 500
+    }
+  },
+  "notes": [
+    "Valores são limites do domínio; verificar também a capacidade UTF-16 do campo no mapa SQL.",
+    "LocationMaterialInput: validar local_name e material_name antes de gravar e devolver erro em português, sem truncar.",
+    "Não alterar nomes de campos, rotas, IDs ou comandos offline.",
+    "O documento não altera o OpenAPI servido nem o código da API hospedada.",
+    "Ocorrência e providência mantêm 2000 e 1000 caracteres Unicode; armazenamento foi ampliado para suportar caracteres suplementares."
+  ]
+}

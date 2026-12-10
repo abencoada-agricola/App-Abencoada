@@ -1,7 +1,7 @@
 {
   "state": "applied",
   "migration": "20261210-gmais-naming-storage",
-  "tables": 24,
+  "tables": 23,
   "columns": [
     {
       "old_table": "app.diesel_checklist_templates",
@@ -17,7 +17,12 @@
       ],
       "default": null,
       "purpose": "Código textual da frota do aplicativo.",
-      "transition": "FK/referência interna int; resolver fleet_code por app.FROTAS.FroCodApp, sem CAST do código HTTP."
+      "transition": "FK/referência interna int; resolver fleet_code por app.FROTAS.FroCodApp, sem CAST do código HTTP.",
+      "size_review": {
+        "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+        "previous_type": "int",
+        "current_type": "int"
+      }
     },
     {
       "old_table": "app.diesel_checklist_templates",
@@ -31,7 +36,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Versão do questionário; deve ser positiva.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+        "previous_type": "int",
+        "current_type": "int"
+      }
     },
     {
       "old_table": "app.diesel_checklist_templates",
@@ -45,7 +55,12 @@
       "foreign_keys": [],
       "default": "(sysdatetimeoffset())",
       "purpose": "Data e hora de criação/captura do registro; preservar o fuso e a origem da captura.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "app.diesel_checklist_templates",
@@ -59,7 +74,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "UUID do responsável pela criação da versão.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "app.diesel_checklist_templates",
@@ -73,7 +93,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "1 quando a coleção original existe, inclusive vazia; 0 quando ausente. A API deve informar o indicador ao inserir o cabeçalho.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.diesel_checklists",
@@ -87,7 +112,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "UUID do checklist respondido.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "app.diesel_checklists",
@@ -103,7 +133,12 @@
       ],
       "default": null,
       "purpose": "Código textual da frota do aplicativo.",
-      "transition": "FK/referência interna int; resolver fleet_code por app.FROTAS.FroCodApp, sem CAST do código HTTP."
+      "transition": "FK/referência interna int; resolver fleet_code por app.FROTAS.FroCodApp, sem CAST do código HTTP.",
+      "size_review": {
+        "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+        "previous_type": "int",
+        "current_type": "int"
+      }
     },
     {
       "old_table": "app.diesel_checklists",
@@ -119,7 +154,12 @@
       ],
       "default": null,
       "purpose": "Versão exata do questionário respondido.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+        "previous_type": "int",
+        "current_type": "int"
+      }
     },
     {
       "old_table": "app.diesel_checklists",
@@ -133,7 +173,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "UUID do usuário autor ou titular. A API deve obter a identidade da autenticação, não confiar no autor enviado pelo cliente.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "app.diesel_checklists",
@@ -147,7 +192,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Nome do operador preservado no registro histórico.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+        "previous_type": "nvarchar(120)",
+        "current_type": "nvarchar(120)",
+        "maximum_utf16_units": 120
+      }
     },
     {
       "old_table": "app.diesel_checklists",
@@ -161,7 +212,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Data e hora de criação/captura do registro; preservar o fuso e a origem da captura.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "app.diesel_checklists",
@@ -175,21 +231,32 @@
       "foreign_keys": [],
       "default": "(sysdatetimeoffset())",
       "purpose": "Data e hora em que o servidor recebeu o registro.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "app.diesel_checklists",
       "old_column": "grade",
       "table": "app.CHECKLISTS",
       "column": "ChkClassificacao",
-      "type": "nvarchar(50)",
+      "type": "nvarchar(8)",
       "nullable": false,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Classificação do checklist. O SQL aceita PERFEITO, ATENCAO ou CRITICO.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Valor de domínio com rótulos conhecidos; preservar grafia e valor, sem transformar em número ou booleano.",
+        "previous_type": "nvarchar(50)",
+        "current_type": "nvarchar(8)",
+        "maximum_utf16_units": 8
+      }
     },
     {
       "old_table": "app.diesel_checklists",
@@ -203,7 +270,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "1 quando a coleção original existe, inclusive vazia; 0 quando ausente. A API deve informar o indicador ao inserir o cabeçalho.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.diesel_checklists",
@@ -217,77 +289,113 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "1 quando a coleção original existe, inclusive vazia; 0 quando ausente. A API deve informar o indicador ao inserir o cabeçalho.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.diesel_locations",
       "old_column": "local_code",
       "table": "app.LOCAIS_MATERIAIS",
       "column": "LomLocalCodigoApp",
-      "type": "nvarchar(320)",
+      "type": "nvarchar(30)",
       "nullable": false,
       "identity": false,
       "primary_key": true,
       "foreign_keys": [],
       "default": null,
       "purpose": "Código textual do local; os CHECKs de cadastro exigem código numérico de até 30 caracteres.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Código de catálogo e respectivas referências; manter texto, zeros à esquerda e até 30 posições.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      }
     },
     {
       "old_table": "app.diesel_locations",
       "old_column": "material_code",
       "table": "app.LOCAIS_MATERIAIS",
       "column": "LomMaterialCodigoApp",
-      "type": "nvarchar(320)",
+      "type": "nvarchar(30)",
       "nullable": false,
       "identity": false,
       "primary_key": true,
       "foreign_keys": [],
       "default": null,
       "purpose": "Código textual do material; os CHECKs de cadastro exigem código numérico de até 30 caracteres.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Código de catálogo e respectivas referências; manter texto, zeros à esquerda e até 30 posições.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      }
     },
     {
       "old_table": "app.diesel_locations",
       "old_column": "name",
       "table": "app.LOCAIS_MATERIAIS",
       "column": "LomNome",
-      "type": "nvarchar(120)",
+      "type": "nvarchar(80)",
       "nullable": false,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": "(N'')",
       "purpose": "Nome ou descrição do cadastro.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Catálogo conforme descrição ERP; capacidade UTF-16 duplicada e CHECK por caracteres Unicode.",
+        "previous_type": "nvarchar(120)",
+        "current_type": "nvarchar(80)",
+        "maximum_unicode_characters": 40,
+        "maximum_utf16_units": 80
+      }
     },
     {
       "old_table": "app.diesel_locations",
       "old_column": "material_name",
       "table": "app.LOCAIS_MATERIAIS",
       "column": "LomMaterialDescricao",
-      "type": "nvarchar(max)",
+      "type": "nvarchar(140)",
       "nullable": false,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": "(N'')",
       "purpose": "Descrição do material associada ao cadastro.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Catálogo conforme descrição ERP; capacidade UTF-16 duplicada e CHECK por caracteres Unicode.",
+        "previous_type": "nvarchar(max)",
+        "current_type": "nvarchar(140)",
+        "maximum_unicode_characters": 70,
+        "maximum_utf16_units": 140
+      }
     },
     {
       "old_table": "app.diesel_locations",
       "old_column": "last_meter",
       "table": "app.LOCAIS_MATERIAIS",
       "column": "LomRegistradoraLeitura",
-      "type": "decimal(28,8)",
+      "type": "decimal(18,8)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Leitura atual da registradora do par local/material.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Faixa já limitada por CHECK; manter oito casas e toda a faixa aceita, com precisão total suficiente e menor armazenamento.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(18,8)"
+      }
     },
     {
       "old_table": "app.diesel_locations",
@@ -301,21 +409,31 @@
       "foreign_keys": [],
       "default": "(sysdatetimeoffset())",
       "purpose": "Data e hora da atualização; a API deve definir quando atualizar, pois DEFAULT não é atualização automática.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "app.diesel_locations",
       "old_column": "last_verified_meter",
       "table": "app.LOCAIS_MATERIAIS",
       "column": "LomRegistradoraConferida",
-      "type": "decimal(28,8)",
+      "type": "decimal(18,8)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Última leitura verificada preservada pela trigger de registradora.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Faixa já limitada por CHECK; manter oito casas e toda a faixa aceita, com precisão total suficiente e menor armazenamento.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(18,8)"
+      }
     },
     {
       "old_table": "app.diesel_locations",
@@ -329,7 +447,12 @@
       "foreign_keys": [],
       "default": "((0))",
       "purpose": "Indicador de contexto de teste. Não promover referências ou movimentos de teste a dados oficiais.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.diesel_locations",
@@ -343,7 +466,12 @@
       "foreign_keys": [],
       "default": "((0))",
       "purpose": "Indica comportamento de registradora simulada no aplicativo.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.diesel_locations",
@@ -357,35 +485,53 @@
       "foreign_keys": [],
       "default": "((0))",
       "purpose": "Versão monotônica da referência para controle de concorrência. Ler a versão final após as triggers.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Versão/contador de auditoria: manter crescimento e concorrência.",
+        "previous_type": "bigint",
+        "current_type": "bigint"
+      }
     },
     {
       "old_table": "app.diesel_materials",
       "old_column": "material_code",
       "table": "app.MATERIAIS",
       "column": "MatMaterialCodigoApp",
-      "type": "nvarchar(320)",
+      "type": "nvarchar(30)",
       "nullable": false,
       "identity": false,
       "primary_key": true,
       "foreign_keys": [],
       "default": null,
       "purpose": "Código textual do material; os CHECKs de cadastro exigem código numérico de até 30 caracteres.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Código de catálogo e respectivas referências; manter texto, zeros à esquerda e até 30 posições.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      }
     },
     {
       "old_table": "app.diesel_materials",
       "old_column": "material_name",
       "table": "app.MATERIAIS",
       "column": "MatMaterialDescricao",
-      "type": "nvarchar(max)",
+      "type": "nvarchar(140)",
       "nullable": false,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Descrição do material associada ao cadastro.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Catálogo conforme descrição ERP; capacidade UTF-16 duplicada e CHECK por caracteres Unicode.",
+        "previous_type": "nvarchar(max)",
+        "current_type": "nvarchar(140)",
+        "maximum_unicode_characters": 70,
+        "maximum_utf16_units": 140
+      }
     },
     {
       "old_table": "app.diesel_operations",
@@ -399,7 +545,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "UUID do movimento de transferência ou ocorrência.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "app.diesel_operations",
@@ -413,7 +564,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "UUID do usuário autor ou titular. A API deve obter a identidade da autenticação, não confiar no autor enviado pelo cliente.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "app.diesel_operations",
@@ -427,77 +583,113 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Nome do operador preservado no registro histórico.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+        "previous_type": "nvarchar(120)",
+        "current_type": "nvarchar(120)",
+        "maximum_utf16_units": 120
+      }
     },
     {
       "old_table": "app.diesel_operations",
       "old_column": "kind",
       "table": "app.MOVIMENTOS",
       "column": "MovTipo",
-      "type": "varchar(50)",
+      "type": "varchar(10)",
       "nullable": false,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Tipo físico de operação desta tabela: transfer ou occurrence.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Domínio transfer/occurrence: maior rótulo com 10 posições.",
+        "previous_type": "varchar(50)",
+        "current_type": "varchar(10)"
+      }
     },
     {
       "old_table": "app.diesel_operations",
       "old_column": "local_code",
       "table": "app.MOVIMENTOS",
       "column": "MovLocalCodigoApp",
-      "type": "nvarchar(320)",
+      "type": "nvarchar(30)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Código textual do local; os CHECKs de cadastro exigem código numérico de até 30 caracteres.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Código de catálogo e respectivas referências; manter texto, zeros à esquerda e até 30 posições.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      }
     },
     {
       "old_table": "app.diesel_operations",
       "old_column": "material_code",
       "table": "app.MOVIMENTOS",
       "column": "MovMaterialCodigoApp",
-      "type": "nvarchar(320)",
+      "type": "nvarchar(30)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Código textual do material; os CHECKs de cadastro exigem código numérico de até 30 caracteres.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Código de catálogo e respectivas referências; manter texto, zeros à esquerda e até 30 posições.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      }
     },
     {
       "old_table": "app.diesel_operations",
       "old_column": "destination",
       "table": "app.MOVIMENTOS",
       "column": "MovDestinoCodigoApp",
-      "type": "nvarchar(320)",
+      "type": "nvarchar(30)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Código do local de destino da transferência.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Código de catálogo e respectivas referências; manter texto, zeros à esquerda e até 30 posições.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      }
     },
     {
       "old_table": "app.diesel_operations",
       "old_column": "notes",
       "table": "app.MOVIMENTOS",
       "column": "MovObservacoes",
-      "type": "nvarchar(2000)",
+      "type": "nvarchar(4000)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Observações do registro; conferir os limites da tabela e do contrato HTTP.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Preservar as 2000 posições Unicode do contrato de ocorrência, inclusive caracteres suplementares.",
+        "previous_type": "nvarchar(2000)",
+        "current_type": "nvarchar(4000)",
+        "maximum_unicode_characters": 2000,
+        "maximum_utf16_units": 4000
+      }
     },
     {
       "old_table": "app.diesel_operations",
@@ -511,7 +703,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Data e hora de criação/captura do registro; preservar o fuso e a origem da captura.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "app.diesel_operations",
@@ -525,7 +722,12 @@
       "foreign_keys": [],
       "default": "(sysdatetimeoffset())",
       "purpose": "Data e hora em que o servidor recebeu o registro.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "app.diesel_operations",
@@ -539,7 +741,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Leitura inicial da registradora no movimento.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(28,8)"
+      }
     },
     {
       "old_table": "app.diesel_operations",
@@ -553,7 +760,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Leitura final da registradora no movimento.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(28,8)"
+      }
     },
     {
       "old_table": "app.diesel_operations",
@@ -567,7 +779,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Volume calculado da transferência. O CHECK exige igualdade com recorder_end menos recorder_start.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(28,8)"
+      }
     },
     {
       "old_table": "app.diesel_operations",
@@ -581,7 +798,12 @@
       "foreign_keys": [],
       "default": "((0))",
       "purpose": "Indica foto associada à ocorrência; conferir o vínculo com private.diesel_occurrence_photos.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.diesel_operations",
@@ -595,7 +817,12 @@
       "foreign_keys": [],
       "default": "((0))",
       "purpose": "Indicador de contexto de teste. Não promover referências ou movimentos de teste a dados oficiais.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.diesel_operations",
@@ -609,7 +836,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Data e hora da remoção lógica.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "app.diesel_operations",
@@ -623,7 +855,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "UUID do responsável pela remoção.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "app.diesel_operations",
@@ -637,7 +874,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Nome do responsável preservado na remoção.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+        "previous_type": "nvarchar(120)",
+        "current_type": "nvarchar(120)",
+        "maximum_utf16_units": 120
+      }
     },
     {
       "old_table": "app.diesel_operations",
@@ -651,7 +894,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Motivo da remoção lógica.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Texto livre: preservar limite publicado e capacidade Unicode; não tratar como nome.",
+        "previous_type": "nvarchar(1000)",
+        "current_type": "nvarchar(1000)",
+        "maximum_utf16_units": 1000
+      }
     },
     {
       "old_table": "app.diesel_operations",
@@ -667,7 +916,12 @@
       ],
       "default": null,
       "purpose": "Código textual da frota do aplicativo.",
-      "transition": "FK/referência interna int; resolver fleet_code por app.FROTAS.FroCodApp, sem CAST do código HTTP."
+      "transition": "FK/referência interna int; resolver fleet_code por app.FROTAS.FroCodApp, sem CAST do código HTTP.",
+      "size_review": {
+        "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+        "previous_type": "int",
+        "current_type": "int"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -681,7 +935,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Código textual e chave primária da frota no app. Não substituir por um número de ERP sem uma tabela de correspondência.",
-      "transition": "Código textual original preservado e UNIQUE. Usar como fleet_code/code no HTTP; FroId é outra coluna, interna."
+      "transition": "Código textual original preservado e UNIQUE. Usar como fleet_code/code no HTTP; FroId é outra coluna, interna.",
+      "size_review": {
+        "reason": "Código externo/offline admite 320 no contrato; não reduzir a identidade pelos valores atuais.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(320)",
+        "maximum_utf16_units": 320
+      }
     },
     {
       "old_table": "app.fleets",
@@ -695,7 +955,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Nome ou descrição do cadastro.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+        "previous_type": "nvarchar(50)",
+        "current_type": "nvarchar(50)",
+        "maximum_utf16_units": 50
+      }
     },
     {
       "old_table": "app.fleets",
@@ -709,7 +975,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Tipo de veículo utilizado pelas regras de medidor; a trigger diferencia Trator e Colhedora dos demais tipos.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "varchar(15)",
+        "current_type": "varchar(15)"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -723,7 +994,12 @@
       "foreign_keys": [],
       "default": "((1))",
       "purpose": "Situação de disponibilidade da frota no aplicativo.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -737,21 +1013,32 @@
       "foreign_keys": [],
       "default": "(N'')",
       "purpose": "Descrição de modelo no aplicativo; não é automaticamente MODELO.ModCod.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(120)",
+        "current_type": "nvarchar(120)",
+        "maximum_utf16_units": 120
+      }
     },
     {
       "old_table": "app.fleets",
       "old_column": "tank_capacity",
       "table": "app.FROTAS",
       "column": "FroTanqueLitros",
-      "type": "decimal(28,8)",
+      "type": "decimal(18,8)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Capacidade do tanque em litros; pode ser desconhecida. O CHECK limita valores informados a mais de zero e até 100000.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Faixa já limitada por CHECK; manter oito casas e toda a faixa aceita, com precisão total suficiente e menor armazenamento.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(18,8)"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -765,7 +1052,12 @@
       "foreign_keys": [],
       "default": "((0))",
       "purpose": "Indicador de contexto de teste. Não promover referências ou movimentos de teste a dados oficiais.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -779,7 +1071,12 @@
       "foreign_keys": [],
       "default": "((0))",
       "purpose": "Versão monotônica da referência para controle de concorrência. Ler a versão final após as triggers.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Versão/contador de auditoria: manter crescimento e concorrência.",
+        "previous_type": "bigint",
+        "current_type": "bigint"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -793,7 +1090,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "1 quando o estado anteriormente guardado em meter_fields existe; 0 quando era ausente. Campo obrigatório sem DEFAULT.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -807,7 +1109,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Habilita a leitura de quilometragem neste conjunto.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -821,7 +1128,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Habilita a leitura do horímetro do motor.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -835,7 +1147,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Habilita o horímetro do elevador, sujeito à regra do tipo de veículo.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -849,7 +1166,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "1 quando o estado anteriormente guardado em gmais_readings existe; 0 quando era ausente. Campo obrigatório sem DEFAULT.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -863,7 +1185,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Valor de referência de quilometragem neste estado, sem substituir NULL por zero.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(28,8)"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -877,7 +1204,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Valor de referência do horímetro do motor neste estado.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(28,8)"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -891,7 +1223,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Valor de referência do horímetro do elevador neste estado.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(28,8)"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -905,7 +1242,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Origem descritiva da referência; não comprova por si só que o valor foi homologado no ERP.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Origem, anotação ou conteúdo legado sem contrato fechado: não impor corte arbitrário.",
+        "previous_type": "nvarchar(max)",
+        "current_type": "nvarchar(max)"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -919,7 +1261,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Data e hora tipada de recordedAt; interpretar junto ao texto original quando necessário.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -933,7 +1280,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Texto ISO original de recordedAt, preservando a informação recebida, inclusive data sem hora.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(128)",
+        "current_type": "nvarchar(128)",
+        "maximum_utf16_units": 128
+      }
     },
     {
       "old_table": "app.fleets",
@@ -947,7 +1300,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Indica a existência de simulatedFields no estado anterior; distingue ausência de um conjunto existente.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -961,7 +1319,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "1 quando o estado anteriormente guardado em tank_reference existe; 0 quando era ausente. Campo obrigatório sem DEFAULT.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -975,7 +1338,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Indica referência de capacidade ajustada manualmente.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -989,7 +1357,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Observação ou justificativa da referência de capacidade.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Origem, anotação ou conteúdo legado sem contrato fechado: não impor corte arbitrário.",
+        "previous_type": "nvarchar(max)",
+        "current_type": "nvarchar(max)"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -1003,7 +1376,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Origem descritiva da referência; não comprova por si só que o valor foi homologado no ERP.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Origem, anotação ou conteúdo legado sem contrato fechado: não impor corte arbitrário.",
+        "previous_type": "nvarchar(max)",
+        "current_type": "nvarchar(max)"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -1017,7 +1395,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Capacidade de referência em litros; não representa capacidade de carga em kg ou m3.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(28,8)"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -1031,7 +1414,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Data e hora tipada de updatedAt; interpretar junto ao texto original quando necessário.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -1045,7 +1433,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Texto ISO original de updatedAt, preservando a informação recebida, inclusive data sem hora.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(128)",
+        "current_type": "nvarchar(128)",
+        "maximum_utf16_units": 128
+      }
     },
     {
       "old_table": "app.fleets",
@@ -1059,7 +1453,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Data e hora tipada de researchedAt; interpretar junto ao texto original quando necessário.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "app.fleets",
@@ -1073,7 +1472,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Texto ISO original de researchedAt, preservando a informação recebida, inclusive data sem hora.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(128)",
+        "current_type": "nvarchar(128)",
+        "maximum_utf16_units": 128
+      }
     },
     {
       "old_table": "app.members",
@@ -1087,7 +1492,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "E-mail que identifica o perfil ou a conta; não equivale ao UUID de usuário.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "E-mail: preservar o limite 320 do contrato de autenticação.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(320)",
+        "maximum_utf16_units": 320
+      }
     },
     {
       "old_table": "app.members",
@@ -1101,35 +1512,53 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Nome ou descrição do cadastro.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+        "previous_type": "nvarchar(120)",
+        "current_type": "nvarchar(120)",
+        "maximum_utf16_units": 120
+      }
     },
     {
       "old_table": "app.members",
       "old_column": "role",
       "table": "app.USUARIOS_PERFIS",
       "column": "PrfPerfil",
-      "type": "nvarchar(50)",
+      "type": "nvarchar(8)",
       "nullable": false,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Perfil de acesso. O SQL aceita admin ou operator.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Valor de domínio com rótulos conhecidos; preservar grafia e valor, sem transformar em número ou booleano.",
+        "previous_type": "nvarchar(50)",
+        "current_type": "nvarchar(8)",
+        "maximum_utf16_units": 8
+      }
     },
     {
       "old_table": "app.members",
       "old_column": "username",
       "table": "app.USUARIOS_PERFIS",
       "column": "PrfLogin",
-      "type": "nvarchar(320)",
+      "type": "nvarchar(30)",
       "nullable": false,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Nome de login; o CHECK exige 3 a 30 caracteres e o padrão permitido.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Login e cópia histórica: domínio ASCII de 3 a 30 do contrato e perfil, sem mudar e-mails.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      }
     },
     {
       "old_table": "app.members",
@@ -1143,7 +1572,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "1 quando o estado anteriormente guardado em permissions existe; 0 quando era ausente. Campo obrigatório sem DEFAULT.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.members",
@@ -1157,7 +1591,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Autoriza a função refuel para o usuário. O CHECK exige um bit não nulo.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.members",
@@ -1171,7 +1610,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Autoriza a função transfer para o usuário. O CHECK exige um bit não nulo.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.members",
@@ -1185,7 +1629,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Autoriza a função checklist para o usuário. O CHECK exige um bit não nulo.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.members",
@@ -1199,7 +1648,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Autoriza a função occurrence para o usuário. O CHECK exige um bit não nulo.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.records",
@@ -1213,7 +1667,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "UUID do registro de abastecimento. Preservar o vínculo com operation_id dos recibos.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "app.records",
@@ -1229,7 +1688,12 @@
       ],
       "default": null,
       "purpose": "Código textual da frota do aplicativo.",
-      "transition": "FK/referência interna int; resolver fleet_code por app.FROTAS.FroCodApp, sem CAST do código HTTP."
+      "transition": "FK/referência interna int; resolver fleet_code por app.FROTAS.FroCodApp, sem CAST do código HTTP.",
+      "size_review": {
+        "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+        "previous_type": "int",
+        "current_type": "int"
+      }
     },
     {
       "old_table": "app.records",
@@ -1243,7 +1707,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Data operacional do abastecimento, sem componente de hora ou fuso.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "date",
+        "current_type": "date"
+      }
     },
     {
       "old_table": "app.records",
@@ -1257,7 +1726,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Nome do operador preservado no registro histórico.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+        "previous_type": "nvarchar(120)",
+        "current_type": "nvarchar(120)",
+        "maximum_utf16_units": 120
+      }
     },
     {
       "old_table": "app.records",
@@ -1273,91 +1748,126 @@
       ],
       "default": null,
       "purpose": "UUID do usuário autor ou titular. A API deve obter a identidade da autenticação, não confiar no autor enviado pelo cliente.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "app.records",
       "old_column": "engine",
       "table": "app.ABASTECIMENTOS",
       "column": "AbaHorimetroMotor",
-      "type": "decimal(28,8)",
+      "type": "decimal(18,8)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Leitura do horímetro do motor preservada no abastecimento.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Faixa já limitada por CHECK; manter oito casas e toda a faixa aceita, com precisão total suficiente e menor armazenamento.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(18,8)"
+      }
     },
     {
       "old_table": "app.records",
       "old_column": "elevator",
       "table": "app.ABASTECIMENTOS",
       "column": "AbaHorimetroElevador",
-      "type": "decimal(28,8)",
+      "type": "decimal(18,8)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Leitura do horímetro do elevador preservada no abastecimento.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Faixa já limitada por CHECK; manter oito casas e toda a faixa aceita, com precisão total suficiente e menor armazenamento.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(18,8)"
+      }
     },
     {
       "old_table": "app.records",
       "old_column": "km",
       "table": "app.ABASTECIMENTOS",
       "column": "AbaQuilometragem",
-      "type": "decimal(28,8)",
+      "type": "decimal(18,8)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Leitura de quilometragem preservada no abastecimento.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Faixa já limitada por CHECK; manter oito casas e toda a faixa aceita, com precisão total suficiente e menor armazenamento.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(18,8)"
+      }
     },
     {
       "old_table": "app.records",
       "old_column": "start",
       "table": "app.ABASTECIMENTOS",
       "column": "AbaInicioLegado",
-      "type": "decimal(28,8)",
+      "type": "decimal(18,8)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Leitura inicial do formato legado de captura full; não confundir com recorder_start do contrato atual.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Faixa já limitada por CHECK; manter oito casas e toda a faixa aceita, com precisão total suficiente e menor armazenamento.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(18,8)"
+      }
     },
     {
       "old_table": "app.records",
       "old_column": "end",
       "table": "app.ABASTECIMENTOS",
       "column": "AbaFimLegado",
-      "type": "decimal(28,8)",
+      "type": "decimal(18,8)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Leitura final do formato legado full; deve superar start quando informado.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Faixa já limitada por CHECK; manter oito casas e toda a faixa aceita, com precisão total suficiente e menor armazenamento.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(18,8)"
+      }
     },
     {
       "old_table": "app.records",
       "old_column": "liters",
       "table": "app.ABASTECIMENTOS",
       "column": "AbaLitros",
-      "type": "decimal(28,8)",
+      "type": "decimal(18,8)",
       "nullable": false,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Quantidade abastecida em litros; maior que zero e até 1000000000.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Faixa já limitada por CHECK; manter oito casas e toda a faixa aceita, com precisão total suficiente e menor armazenamento.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(18,8)"
+      }
     },
     {
       "old_table": "app.records",
@@ -1371,7 +1881,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Conteúdo histórico de assinatura ou identificação; interpretar com signature_source.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Origem, anotação ou conteúdo legado sem contrato fechado: não impor corte arbitrário.",
+        "previous_type": "nvarchar(max)",
+        "current_type": "nvarchar(max)"
+      }
     },
     {
       "old_table": "app.records",
@@ -1385,7 +1900,13 @@
       "foreign_keys": [],
       "default": "(N'')",
       "purpose": "Observação histórica do abastecimento, limitada a 1000 caracteres pelo CHECK.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Texto livre: preservar limite publicado e capacidade Unicode; não tratar como nome.",
+        "previous_type": "nvarchar(2000)",
+        "current_type": "nvarchar(2000)",
+        "maximum_utf16_units": 2000
+      }
     },
     {
       "old_table": "app.records",
@@ -1399,7 +1920,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Data e hora de criação/captura do registro; preservar o fuso e a origem da captura.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "app.records",
@@ -1413,21 +1939,32 @@
       "foreign_keys": [],
       "default": "(sysdatetimeoffset())",
       "purpose": "Data e hora em que o servidor recebeu o registro.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "app.records",
       "old_column": "signature_source",
       "table": "app.ABASTECIMENTOS",
       "column": "AbaOrigemAssinaturaLegada",
-      "type": "nvarchar(50)",
+      "type": "nvarchar(8)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": "(N'account')",
       "purpose": "Origem da identificação: account ou declared, com regras de user_id e submission_key.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Valor de domínio com rótulos conhecidos; preservar grafia e valor, sem transformar em número ou booleano.",
+        "previous_type": "nvarchar(50)",
+        "current_type": "nvarchar(8)",
+        "maximum_utf16_units": 8
+      }
     },
     {
       "old_table": "app.records",
@@ -1441,21 +1978,32 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Chave do fluxo legado declared. Não substituir automaticamente por submission_id de private.submissions.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "app.records",
       "old_column": "capture_mode",
       "table": "app.ABASTECIMENTOS",
       "column": "AbaModoCapturaLegado",
-      "type": "nvarchar(50)",
+      "type": "nvarchar(5)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": "(N'full')",
       "purpose": "Formato legado full ou quick; possui CHECKs próprios. Não equivale ao modo manual/recorder da API.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Valor de domínio com rótulos conhecidos; preservar grafia e valor, sem transformar em número ou booleano.",
+        "previous_type": "nvarchar(50)",
+        "current_type": "nvarchar(5)",
+        "maximum_utf16_units": 5
+      }
     },
     {
       "old_table": "app.records",
@@ -1471,35 +2019,52 @@
       ],
       "default": null,
       "purpose": "UUID do registro anterior associado ao snapshot histórico; FK opcional para app.records.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "app.records",
       "old_column": "local_code",
       "table": "app.ABASTECIMENTOS",
       "column": "AbaLocalCodigoApp",
-      "type": "nvarchar(320)",
+      "type": "nvarchar(30)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Código textual do local; os CHECKs de cadastro exigem código numérico de até 30 caracteres.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Código de catálogo e respectivas referências; manter texto, zeros à esquerda e até 30 posições.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      }
     },
     {
       "old_table": "app.records",
       "old_column": "material_code",
       "table": "app.ABASTECIMENTOS",
       "column": "AbaMaterialCodigoApp",
-      "type": "nvarchar(320)",
+      "type": "nvarchar(30)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Código textual do material; os CHECKs de cadastro exigem código numérico de até 30 caracteres.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Código de catálogo e respectivas referências; manter texto, zeros à esquerda e até 30 posições.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      }
     },
     {
       "old_table": "app.records",
@@ -1513,7 +2078,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Leitura inicial da registradora no movimento.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(28,8)"
+      }
     },
     {
       "old_table": "app.records",
@@ -1527,7 +2097,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Leitura final da registradora no movimento.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(28,8)"
+      }
     },
     {
       "old_table": "app.records",
@@ -1541,7 +2116,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Capacidade conhecida no momento do lançamento; preservar o valor histórico.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(28,8)"
+      }
     },
     {
       "old_table": "app.records",
@@ -1555,7 +2135,12 @@
       "foreign_keys": [],
       "default": "((0))",
       "purpose": "Confirmação do operador para aviso de capacidade no lançamento.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.records",
@@ -1569,7 +2154,12 @@
       "foreign_keys": [],
       "default": "((0))",
       "purpose": "Indicador de contexto de teste. Não promover referências ou movimentos de teste a dados oficiais.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.records",
@@ -1583,7 +2173,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Data e hora da remoção lógica.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "app.records",
@@ -1597,7 +2192,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "UUID do responsável pela remoção.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "app.records",
@@ -1611,7 +2211,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Nome do responsável preservado na remoção.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+        "previous_type": "nvarchar(120)",
+        "current_type": "nvarchar(120)",
+        "maximum_utf16_units": 120
+      }
     },
     {
       "old_table": "app.records",
@@ -1625,7 +2231,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Motivo da remoção lógica.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Texto livre: preservar limite publicado e capacidade Unicode; não tratar como nome.",
+        "previous_type": "nvarchar(1000)",
+        "current_type": "nvarchar(1000)",
+        "maximum_utf16_units": 1000
+      }
     },
     {
       "old_table": "app.records",
@@ -1639,7 +2251,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Modo da API para abastecimento, separado do campo legado capture_mode; mapear manual/recorder conforme o contrato.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "varchar(8)",
+        "current_type": "varchar(8)"
+      }
     },
     {
       "old_table": "app.records",
@@ -1653,7 +2270,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Descrição textual da Frente de Trabalho. Ainda não é uma chave externa do catálogo oficial do GMAIS.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(120)",
+        "current_type": "nvarchar(120)",
+        "maximum_utf16_units": 120
+      }
     },
     {
       "old_table": "app.records",
@@ -1667,7 +2290,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "1 quando o estado anteriormente guardado em measured_fields existe; 0 quando era ausente. Campo obrigatório sem DEFAULT.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.records",
@@ -1681,7 +2309,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Habilita a leitura de quilometragem neste conjunto.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.records",
@@ -1695,7 +2328,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Habilita a leitura do horímetro do motor.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.records",
@@ -1709,7 +2347,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Habilita o horímetro do elevador, sujeito à regra do tipo de veículo.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.records",
@@ -1723,7 +2366,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "1 quando o estado anteriormente guardado em previous_readings existe; 0 quando era ausente. Campo obrigatório sem DEFAULT.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.records",
@@ -1737,7 +2385,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Valor de referência de quilometragem neste estado, sem substituir NULL por zero.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(28,8)"
+      }
     },
     {
       "old_table": "app.records",
@@ -1751,7 +2404,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Valor de referência do horímetro do motor neste estado.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(28,8)"
+      }
     },
     {
       "old_table": "app.records",
@@ -1765,7 +2423,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Valor de referência do horímetro do elevador neste estado.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(28,8)"
+      }
     },
     {
       "old_table": "app.records",
@@ -1779,7 +2442,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Data e hora tipada de recordedAt; interpretar junto ao texto original quando necessário.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "app.records",
@@ -1793,21 +2461,33 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Texto ISO original de recordedAt, preservando a informação recebida, inclusive data sem hora.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(128)",
+        "current_type": "nvarchar(128)",
+        "maximum_utf16_units": 128
+      }
     },
     {
       "old_table": "app.settings",
       "old_column": "id",
       "table": "app.CONFIGURACOES",
       "column": "CfgId",
-      "type": "nvarchar(320)",
+      "type": "nvarchar(64)",
       "nullable": false,
       "identity": false,
       "primary_key": true,
       "foreign_keys": [],
       "default": null,
       "purpose": "Identificador textual do grupo de regras; o backend anterior utiliza rules.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Chave interna do grupo de configurações; não é texto livre nem identificador offline.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(64)",
+        "maximum_utf16_units": 64
+      }
     },
     {
       "old_table": "app.settings",
@@ -1821,7 +2501,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "1 quando o estado anteriormente guardado em value existe; 0 quando era ausente. Campo obrigatório sem DEFAULT.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.settings",
@@ -1835,7 +2520,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Regra de permissão de data futura no aplicativo.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.settings",
@@ -1849,7 +2539,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Regra de conferência de medidores; confirmar sua aplicação no contrato da API.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app.settings",
@@ -1863,7 +2558,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Regra de habilitação de checklist; o contrato HTTP deve definir sua exposição.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app_auth.sessions",
@@ -1877,7 +2577,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Hash da credencial de sessão ou dispositivo; não é o token utilizável e não deve ser exposto.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Autenticação/segurança: preservar formato, tamanho e compatibilidade.",
+        "previous_type": "nvarchar(64)",
+        "current_type": "nvarchar(64)",
+        "maximum_utf16_units": 64
+      }
     },
     {
       "old_table": "app_auth.sessions",
@@ -1893,7 +2599,12 @@
       ],
       "default": null,
       "purpose": "UUID do usuário autor ou titular. A API deve obter a identidade da autenticação, não confiar no autor enviado pelo cliente.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "app_auth.sessions",
@@ -1907,7 +2618,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Data e hora limite da credencial.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "app_auth.users",
@@ -1921,7 +2637,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "UUID estável da conta autenticada, usado nos registros e recibos.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "app_auth.users",
@@ -1935,7 +2656,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "E-mail que identifica o perfil ou a conta; não equivale ao UUID de usuário.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "E-mail: preservar o limite 320 do contrato de autenticação.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(320)",
+        "maximum_utf16_units": 320
+      }
     },
     {
       "old_table": "app_auth.users",
@@ -1949,7 +2676,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Hash da senha, a verificar no servidor com o algoritmo vigente. Nunca devolver ao cliente.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Autenticação/segurança: preservar formato, tamanho e compatibilidade.",
+        "previous_type": "nvarchar(300)",
+        "current_type": "nvarchar(300)",
+        "maximum_utf16_units": 300
+      }
     },
     {
       "old_table": "app_auth.users",
@@ -1963,7 +2696,12 @@
       "foreign_keys": [],
       "default": "((0))",
       "purpose": "Exige troca da senha; quando vale 1, a data de expiração temporária deve estar informada.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "app_auth.users",
@@ -1977,7 +2715,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Validade da senha temporária; deve ser NULL quando não há troca obrigatória.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "dbo.APPCHKACO",
@@ -1993,35 +2736,53 @@
       ],
       "default": null,
       "purpose": "UUID do checklist respondido.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "dbo.APPCHKACO",
       "old_column": "PerChave",
       "table": "app.CHECKLIST_PROVIDENCIAS",
       "column": "CprPerguntaChave",
-      "type": "nvarchar(320)",
+      "type": "nvarchar(36)",
       "nullable": false,
       "identity": false,
       "primary_key": true,
       "foreign_keys": [],
       "default": null,
       "purpose": "Chave textual da pergunta no conjunto de resoluções.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Identificador textual de pergunta/resposta; contrato UUID de 36 posições, sem converter ou reformatar históricos.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(36)",
+        "maximum_utf16_units": 36
+      }
     },
     {
       "old_table": "dbo.APPCHKACO",
       "old_column": "AcoObs",
       "table": "app.CHECKLIST_PROVIDENCIAS",
       "column": "CprObservacoes",
-      "type": "nvarchar(1000)",
+      "type": "nvarchar(2000)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Descrição da providência executada.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Preservar as 1000 posições Unicode do contrato de providência, inclusive caracteres suplementares.",
+        "previous_type": "nvarchar(1000)",
+        "current_type": "nvarchar(2000)",
+        "maximum_unicode_characters": 1000,
+        "maximum_utf16_units": 2000
+      }
     },
     {
       "old_table": "dbo.APPCHKACO",
@@ -2035,7 +2796,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Nome do responsável preservado na resolução.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+        "previous_type": "nvarchar(120)",
+        "current_type": "nvarchar(120)",
+        "maximum_utf16_units": 120
+      }
     },
     {
       "old_table": "dbo.APPCHKACO",
@@ -2049,7 +2816,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "UUID do responsável pela resolução.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "dbo.APPCHKACO",
@@ -2063,7 +2835,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Data e hora tipada da resolução.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "dbo.APPCHKACO",
@@ -2077,7 +2854,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Texto original da data da resolução.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(128)",
+        "current_type": "nvarchar(128)",
+        "maximum_utf16_units": 128
+      }
     },
     {
       "old_table": "dbo.APPCHKPER",
@@ -2093,7 +2876,12 @@
       ],
       "default": null,
       "purpose": "Código textual da frota do aplicativo; respeitar sua collation e o vínculo com o cabeçalho.",
-      "transition": "FK/referência interna int; resolver fleet_code por app.FROTAS.FroCodApp, sem CAST do código HTTP."
+      "transition": "FK/referência interna int; resolver fleet_code por app.FROTAS.FroCodApp, sem CAST do código HTTP.",
+      "size_review": {
+        "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+        "previous_type": "int",
+        "current_type": "int"
+      }
     },
     {
       "old_table": "dbo.APPCHKPER",
@@ -2109,7 +2897,12 @@
       ],
       "default": null,
       "purpose": "Versão do cabeçalho do questionário.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+        "previous_type": "int",
+        "current_type": "int"
+      }
     },
     {
       "old_table": "dbo.APPCHKPER",
@@ -2123,21 +2916,32 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Ordem original do item, iniciando em 1.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+        "previous_type": "int",
+        "current_type": "int"
+      }
     },
     {
       "old_table": "dbo.APPCHKPER",
       "old_column": "PerId",
       "table": "app.CHECKLIST_PERGUNTAS",
       "column": "CpePerguntaId",
-      "type": "nvarchar(320)",
+      "type": "nvarchar(36)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Identificador textual da pergunta preservado no detalhe.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Identificador textual de pergunta/resposta; contrato UUID de 36 posições, sem converter ou reformatar históricos.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(36)",
+        "maximum_utf16_units": 36
+      }
     },
     {
       "old_table": "dbo.APPCHKPER",
@@ -2151,7 +2955,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Texto histórico da pergunta.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Texto de pergunta: 500 caracteres Unicode podem ocupar 1000 unidades UTF-16; manter capacidade.",
+        "previous_type": "nvarchar(1000)",
+        "current_type": "nvarchar(1000)",
+        "maximum_utf16_units": 1000
+      }
     },
     {
       "old_table": "dbo.APPCHKRES",
@@ -2167,7 +2977,12 @@
       ],
       "default": null,
       "purpose": "UUID do checklist respondido.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "dbo.APPCHKRES",
@@ -2181,35 +2996,52 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Ordem original do item, iniciando em 1.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+        "previous_type": "int",
+        "current_type": "int"
+      }
     },
     {
       "old_table": "dbo.APPCHKRES",
       "old_column": "ResId",
       "table": "app.CHECKLIST_RESPOSTAS",
       "column": "CreRespostaIdLegado",
-      "type": "nvarchar(320)",
+      "type": "nvarchar(36)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Identificador da resposta/pergunta do formato histórico id; preservar junto de PerId.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Identificador textual de pergunta/resposta; contrato UUID de 36 posições, sem converter ou reformatar históricos.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(36)",
+        "maximum_utf16_units": 36
+      }
     },
     {
       "old_table": "dbo.APPCHKRES",
       "old_column": "PerId",
       "table": "app.CHECKLIST_RESPOSTAS",
       "column": "CrePerguntaId",
-      "type": "nvarchar(320)",
+      "type": "nvarchar(36)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Identificador textual da pergunta preservado no detalhe.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Identificador textual de pergunta/resposta; contrato UUID de 36 posições, sem converter ou reformatar históricos.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(36)",
+        "maximum_utf16_units": 36
+      }
     },
     {
       "old_table": "dbo.APPCHKRES",
@@ -2223,21 +3055,33 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Texto histórico da pergunta.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Texto de pergunta: 500 caracteres Unicode podem ocupar 1000 unidades UTF-16; manter capacidade.",
+        "previous_type": "nvarchar(1000)",
+        "current_type": "nvarchar(1000)",
+        "maximum_utf16_units": 1000
+      }
     },
     {
       "old_table": "dbo.APPCHKRES",
       "old_column": "ResSituacao",
       "table": "app.CHECKLIST_RESPOSTAS",
       "column": "CreSituacao",
-      "type": "nvarchar(50)",
+      "type": "nvarchar(8)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Situação respondida; validar os valores com o contrato HTTP e o histórico.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Valor de domínio com rótulos conhecidos; preservar grafia e valor, sem transformar em número ou booleano.",
+        "previous_type": "nvarchar(50)",
+        "current_type": "nvarchar(8)",
+        "maximum_utf16_units": 8
+      }
     },
     {
       "old_table": "dbo.APPENVAVI",
@@ -2253,7 +3097,12 @@
       ],
       "default": null,
       "purpose": "UUID do usuário titular do recibo.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "dbo.APPENVAVI",
@@ -2269,7 +3118,12 @@
       ],
       "default": null,
       "purpose": "submission_id do recibo.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "dbo.APPENVAVI",
@@ -2283,21 +3137,32 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Ordem original do item, iniciando em 1.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+        "previous_type": "int",
+        "current_type": "int"
+      }
     },
     {
       "old_table": "dbo.APPENVAVI",
       "old_column": "AviCodigo",
       "table": "private.ENVIOS_AVISOS",
       "column": "EavCodigo",
-      "type": "nvarchar(max)",
+      "type": "nvarchar(64)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Código do aviso do recibo.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Código técnico de aviso, separado de mensagem livre; novos códigos devem respeitar este limite.",
+        "previous_type": "nvarchar(max)",
+        "current_type": "nvarchar(64)",
+        "maximum_utf16_units": 64
+      }
     },
     {
       "old_table": "dbo.APPFROSIM",
@@ -2313,7 +3178,12 @@
       ],
       "default": null,
       "purpose": "Código textual da frota do aplicativo; respeitar sua collation e o vínculo com o cabeçalho.",
-      "transition": "FK/referência interna int; resolver fleet_code por app.FROTAS.FroCodApp, sem CAST do código HTTP."
+      "transition": "FK/referência interna int; resolver fleet_code por app.FROTAS.FroCodApp, sem CAST do código HTTP.",
+      "size_review": {
+        "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+        "previous_type": "int",
+        "current_type": "int"
+      }
     },
     {
       "old_table": "dbo.APPFROSIM",
@@ -2327,21 +3197,32 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Ordem original do item, iniciando em 1.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+        "previous_type": "int",
+        "current_type": "int"
+      }
     },
     {
       "old_table": "dbo.APPFROSIM",
       "old_column": "SimMed",
       "table": "app.FROTAS_MEDIDORES_SIMULADOS",
       "column": "FmsMedidor",
-      "type": "nvarchar(30)",
+      "type": "nvarchar(8)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Nome do medidor simulado, como km, engine ou elevator; preservar a ordem e validar o domínio na API.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Valor de domínio com rótulos conhecidos; preservar grafia e valor, sem transformar em número ou booleano.",
+        "previous_type": "nvarchar(30)",
+        "current_type": "nvarchar(8)",
+        "maximum_utf16_units": 8
+      }
     },
     {
       "old_table": "private.diesel_devices",
@@ -2355,7 +3236,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "UUID do usuário autor ou titular. A API deve obter a identidade da autenticação, não confiar no autor enviado pelo cliente.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "private.diesel_devices",
@@ -2369,7 +3255,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "UUID do dispositivo vinculado ao usuário.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "private.diesel_devices",
@@ -2383,7 +3274,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "E-mail que identifica o perfil ou a conta; não equivale ao UUID de usuário.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "E-mail: preservar o limite 320 do contrato de autenticação.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(320)",
+        "maximum_utf16_units": 320
+      }
     },
     {
       "old_table": "private.diesel_devices",
@@ -2397,7 +3294,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Hash da credencial de sessão ou dispositivo; não é o token utilizável e não deve ser exposto.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Autenticação/segurança: preservar formato, tamanho e compatibilidade.",
+        "previous_type": "varbinary(32)",
+        "current_type": "varbinary(32)"
+      }
     },
     {
       "old_table": "private.diesel_devices",
@@ -2411,37 +3313,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Data e hora limite da credencial.",
-      "transition": "Renomeação; valor preservado."
-    },
-    {
-      "old_table": "private.diesel_occurrence_photos",
-      "old_column": "operation_id",
-      "table": "private.OCORRENCIAS_FOTOS_LEGADO",
-      "column": "MovId",
-      "type": "uniqueidentifier",
-      "nullable": false,
-      "identity": false,
-      "primary_key": true,
-      "foreign_keys": [
-        "app.MOVIMENTOS.MovId"
-      ],
-      "default": null,
-      "purpose": "UUID da operação associada ao recibo ou à foto. O destino lógico depende do tipo de operação.",
-      "transition": "Legado vazio e bloqueado por CHECK; não usar para novas imagens. S3 pendente."
-    },
-    {
-      "old_table": "private.diesel_occurrence_photos",
-      "old_column": "data_url",
-      "table": "private.OCORRENCIAS_FOTOS_LEGADO",
-      "column": "ArqConteudoLegado",
-      "type": "nvarchar(max)",
-      "nullable": false,
-      "identity": false,
-      "primary_key": false,
-      "foreign_keys": [],
-      "default": null,
-      "purpose": "Conteúdo existente da foto em data URL; o CHECK limita 280000 caracteres pela função text_length.",
-      "transition": "Legado vazio e bloqueado por CHECK; não usar para novas imagens. S3 pendente."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "private.login_attempts",
@@ -2455,7 +3332,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Chave de agrupamento de tentativas de login definida pela API.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Autenticação/segurança: preservar formato, tamanho e compatibilidade.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(320)",
+        "maximum_utf16_units": 320
+      }
     },
     {
       "old_table": "private.login_attempts",
@@ -2469,7 +3352,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Início da janela de contagem de tentativas.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "private.login_attempts",
@@ -2483,7 +3371,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Quantidade de tentativas da janela.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+        "previous_type": "int",
+        "current_type": "int"
+      }
     },
     {
       "old_table": "private.record_control_audit",
@@ -2497,7 +3390,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Identificador sequencial gerado pelo SQL Server; não substituir por um UUID nem preencher manualmente.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Versão/contador de auditoria: manter crescimento e concorrência.",
+        "previous_type": "bigint",
+        "current_type": "bigint"
+      }
     },
     {
       "old_table": "private.record_control_audit",
@@ -2511,21 +3409,31 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "UUID do registro auditado; vínculo lógico dependente de kind.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "private.record_control_audit",
       "old_column": "kind",
       "table": "private.REGISTROS_AUDITORIA",
       "column": "AudTipo",
-      "type": "varchar(50)",
+      "type": "varchar(10)",
       "nullable": false,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Tipo do registro; conferir os valores aceitos no CHECK específico da tabela.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Tipo da operação: refuel/transfer/occurrence/checklist.",
+        "previous_type": "varchar(50)",
+        "current_type": "varchar(10)"
+      }
     },
     {
       "old_table": "private.record_control_audit",
@@ -2539,7 +3447,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Ação auditada sobre o registro.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(50)",
+        "current_type": "nvarchar(50)",
+        "maximum_utf16_units": 50
+      }
     },
     {
       "old_table": "private.record_control_audit",
@@ -2553,7 +3467,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Motivo da ação ou correção.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Texto livre: preservar limite publicado e capacidade Unicode; não tratar como nome.",
+        "previous_type": "nvarchar(1000)",
+        "current_type": "nvarchar(1000)",
+        "maximum_utf16_units": 1000
+      }
     },
     {
       "old_table": "private.record_control_audit",
@@ -2567,7 +3487,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "UUID do responsável autenticado pela ação.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "private.record_control_audit",
@@ -2581,7 +3506,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Nome do responsável preservado para auditoria.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+        "previous_type": "nvarchar(120)",
+        "current_type": "nvarchar(120)",
+        "maximum_utf16_units": 120
+      }
     },
     {
       "old_table": "private.record_control_audit",
@@ -2595,7 +3526,12 @@
       "foreign_keys": [],
       "default": "(sysdatetimeoffset())",
       "purpose": "Data e hora de criação/captura do registro; preservar o fuso e a origem da captura.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2609,7 +3545,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Identificador sequencial gerado pelo SQL Server; não substituir por um UUID nem preencher manualmente.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Versão/contador de auditoria: manter crescimento e concorrência.",
+        "previous_type": "bigint",
+        "current_type": "bigint"
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2623,7 +3564,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Alvo da correção: fleet ou location, com preenchimento de chaves mutuamente exclusivo.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "varchar(8)",
+        "current_type": "varchar(8)"
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2637,7 +3583,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Código textual da frota corrigida, presente quando kind é fleet.",
-      "transition": "FK/referência interna int; resolver fleet_code por app.FROTAS.FroCodApp, sem CAST do código HTTP."
+      "transition": "FK/referência interna int; resolver fleet_code por app.FROTAS.FroCodApp, sem CAST do código HTTP.",
+      "size_review": {
+        "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+        "previous_type": "int",
+        "current_type": "int"
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2651,7 +3602,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Código textual do local; os CHECKs de cadastro exigem código numérico de até 30 caracteres.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(30)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2665,7 +3622,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Código textual do material; os CHECKs de cadastro exigem código numérico de até 30 caracteres.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(30)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2679,7 +3642,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Motivo da ação ou correção.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Texto livre: preservar limite publicado e capacidade Unicode; não tratar como nome.",
+        "previous_type": "nvarchar(1000)",
+        "current_type": "nvarchar(1000)",
+        "maximum_utf16_units": 1000
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2693,7 +3662,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "UUID do responsável autenticado pela ação.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2707,7 +3681,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Nome do responsável preservado para auditoria.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+        "previous_type": "nvarchar(120)",
+        "current_type": "nvarchar(120)",
+        "maximum_utf16_units": 120
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2721,7 +3701,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Versão anterior à correção.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Versão/contador de auditoria: manter crescimento e concorrência.",
+        "previous_type": "bigint",
+        "current_type": "bigint"
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2735,7 +3720,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Versão final real posterior à anterior; não exige avanço exatamente igual a 1.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Versão/contador de auditoria: manter crescimento e concorrência.",
+        "previous_type": "bigint",
+        "current_type": "bigint"
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2749,7 +3739,12 @@
       "foreign_keys": [],
       "default": "(sysdatetimeoffset())",
       "purpose": "Data e hora de criação/captura do registro; preservar o fuso e a origem da captura.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2763,7 +3758,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "1 quando o estado anteriormente guardado em before_value existe; 0 quando era ausente. Campo obrigatório sem DEFAULT.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2777,7 +3777,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Valor de referência de quilometragem neste estado, sem substituir NULL por zero.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(28,8)"
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2791,7 +3796,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Valor de referência do horímetro do motor neste estado.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(28,8)"
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2805,7 +3815,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Valor de referência do horímetro do elevador neste estado.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(28,8)"
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2819,7 +3834,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Leitura de referência de registradora/local neste estado da correção.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(28,8)"
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2833,7 +3853,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Origem descritiva da referência; não comprova por si só que o valor foi homologado no ERP.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Origem, anotação ou conteúdo legado sem contrato fechado: não impor corte arbitrário.",
+        "previous_type": "nvarchar(max)",
+        "current_type": "nvarchar(max)"
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2847,7 +3872,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Data e hora tipada de recordedAt; interpretar junto ao texto original quando necessário.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2861,7 +3891,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Texto ISO original de recordedAt, preservando a informação recebida, inclusive data sem hora.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(128)",
+        "current_type": "nvarchar(128)",
+        "maximum_utf16_units": 128
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2875,7 +3911,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "1 quando o estado anteriormente guardado em after_value existe; 0 quando era ausente. Campo obrigatório sem DEFAULT.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2889,7 +3930,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Valor de referência de quilometragem neste estado, sem substituir NULL por zero.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(28,8)"
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2903,7 +3949,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Valor de referência do horímetro do motor neste estado.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(28,8)"
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2917,7 +3968,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Valor de referência do horímetro do elevador neste estado.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(28,8)"
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2931,7 +3987,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Leitura de referência de registradora/local neste estado da correção.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Leitura, referência ou snapshot sem limite SQL suficiente para redução: manter precisão e escala.",
+        "previous_type": "decimal(28,8)",
+        "current_type": "decimal(28,8)"
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2945,7 +4006,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Origem descritiva da referência; não comprova por si só que o valor foi homologado no ERP.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Origem, anotação ou conteúdo legado sem contrato fechado: não impor corte arbitrário.",
+        "previous_type": "nvarchar(max)",
+        "current_type": "nvarchar(max)"
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2959,7 +4025,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Data e hora tipada de recordedAt; interpretar junto ao texto original quando necessário.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "private.reference_corrections",
@@ -2973,7 +4044,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Texto ISO original de recordedAt, preservando a informação recebida, inclusive data sem hora.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(128)",
+        "current_type": "nvarchar(128)",
+        "maximum_utf16_units": 128
+      }
     },
     {
       "old_table": "private.removed_members",
@@ -2987,7 +4064,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "E-mail que identifica o perfil ou a conta; não equivale ao UUID de usuário.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "E-mail: preservar o limite 320 do contrato de autenticação.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(320)",
+        "maximum_utf16_units": 320
+      }
     },
     {
       "old_table": "private.removed_members",
@@ -3001,7 +4084,12 @@
       "foreign_keys": [],
       "default": "(sysdatetimeoffset())",
       "purpose": "Data e hora da remoção lógica.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "private.removed_members",
@@ -3015,7 +4103,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "UUID do responsável pela remoção.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "private.removed_members",
@@ -3029,7 +4122,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Nome do responsável preservado na remoção.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+        "previous_type": "nvarchar(120)",
+        "current_type": "nvarchar(120)",
+        "maximum_utf16_units": 120
+      }
     },
     {
       "old_table": "private.removed_members",
@@ -3043,7 +4142,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "1 quando o estado anteriormente guardado em member_data existe; 0 quando era ausente. Campo obrigatório sem DEFAULT.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "private.removed_members",
@@ -3057,21 +4161,32 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "UUID preservado no estado histórico do perfil.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "private.removed_members",
       "old_column": "MemRemNome",
       "table": "private.USUARIOS_REMOVIDOS",
       "column": "UreHistoricoNome",
-      "type": "nvarchar(max)",
+      "type": "nvarchar(120)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Nome preservado no estado histórico.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Snapshot do nome do perfil, que já tem capacidade 120; preservar histórico.",
+        "previous_type": "nvarchar(max)",
+        "current_type": "nvarchar(120)",
+        "maximum_utf16_units": 120
+      }
     },
     {
       "old_table": "private.removed_members",
@@ -3085,21 +4200,33 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "E-mail preservado no estado histórico.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "E-mail: preservar o limite 320 do contrato de autenticação.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(320)",
+        "maximum_utf16_units": 320
+      }
     },
     {
       "old_table": "private.removed_members",
       "old_column": "MemRemUsuario",
       "table": "private.USUARIOS_REMOVIDOS",
       "column": "UreHistoricoUsuario",
-      "type": "nvarchar(320)",
+      "type": "nvarchar(30)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Username preservado no estado histórico.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Login e cópia histórica: domínio ASCII de 3 a 30 do contrato e perfil, sem mudar e-mails.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      }
     },
     {
       "old_table": "private.removed_members",
@@ -3113,7 +4240,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Perfil preservado no estado histórico.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(30)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      }
     },
     {
       "old_table": "private.removed_members",
@@ -3127,7 +4260,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Estado histórico, quando informado; não há enum SQL definido para esta coluna.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(30)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      }
     },
     {
       "old_table": "private.removed_members",
@@ -3141,7 +4280,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Ação histórica, quando informada; não há enum SQL definido para esta coluna.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(30)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      }
     },
     {
       "old_table": "private.removed_members",
@@ -3155,7 +4300,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Indicação histórica de remoção, quando informada.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "private.removed_members",
@@ -3169,7 +4319,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Permissão histórica de refuel neste snapshot; NULL pode representar informação não existente no estado anterior.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "private.removed_members",
@@ -3183,7 +4338,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Permissão histórica de transfer neste snapshot; NULL pode representar informação não existente no estado anterior.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "private.removed_members",
@@ -3197,7 +4357,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Permissão histórica de checklist neste snapshot; NULL pode representar informação não existente no estado anterior.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "private.removed_members",
@@ -3211,7 +4376,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Permissão histórica de occurrence neste snapshot; NULL pode representar informação não existente no estado anterior.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "private.removed_members",
@@ -3225,7 +4395,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Indica a existência de permissions no estado anterior; distingue ausência de um conjunto existente.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "private.submissions",
@@ -3241,7 +4416,12 @@
       ],
       "default": null,
       "purpose": "UUID do usuário autor ou titular. A API deve obter a identidade da autenticação, não confiar no autor enviado pelo cliente.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "private.submissions",
@@ -3255,7 +4435,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "UUID do comando emitido pelo cliente, único dentro do usuário. Preservar nos reenvios.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "private.submissions",
@@ -3269,7 +4454,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "UUID da operação associada ao recibo ou à foto. O destino lógico depende do tipo de operação.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "private.submissions",
@@ -3283,7 +4473,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Tipo lógico do recibo: refuel, transfer, occurrence ou checklist.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "varchar(10)",
+        "current_type": "varchar(10)"
+      }
     },
     {
       "old_table": "private.submissions",
@@ -3297,7 +4492,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Versão positiva da normalização usada no digest do comando.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+        "previous_type": "int",
+        "current_type": "int"
+      }
     },
     {
       "old_table": "private.submissions",
@@ -3311,7 +4511,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Digest de 32 bytes do comando normalizado. Não recalcular comandos antigos ao migrar a API.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Autenticação/segurança: preservar formato, tamanho e compatibilidade.",
+        "previous_type": "varbinary(32)",
+        "current_type": "varbinary(32)"
+      }
     },
     {
       "old_table": "private.submissions",
@@ -3325,7 +4530,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Data e hora em que o servidor recebeu o registro.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "private.submissions",
@@ -3339,7 +4549,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "1 quando a coleção original existe, inclusive vazia; 0 quando ausente. A API deve informar o indicador ao inserir o cabeçalho.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3353,7 +4568,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Identificador sequencial gerado pelo SQL Server; não substituir por um UUID nem preencher manualmente.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Versão/contador de auditoria: manter crescimento e concorrência.",
+        "previous_type": "bigint",
+        "current_type": "bigint"
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3367,7 +4587,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "E-mail que identifica o perfil ou a conta; não equivale ao UUID de usuário.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "E-mail: preservar o limite 320 do contrato de autenticação.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(320)",
+        "maximum_utf16_units": 320
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3381,7 +4607,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "UUID do responsável autenticado pela ação.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3395,7 +4626,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Nome do responsável preservado para auditoria.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+        "previous_type": "nvarchar(120)",
+        "current_type": "nvarchar(120)",
+        "maximum_utf16_units": 120
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3409,7 +4646,12 @@
       "foreign_keys": [],
       "default": "(sysdatetimeoffset())",
       "purpose": "Data e hora de criação/captura do registro; preservar o fuso e a origem da captura.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3423,7 +4665,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "1 quando o estado anteriormente guardado em previous_access existe; 0 quando era ausente. Campo obrigatório sem DEFAULT.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3437,21 +4684,32 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "UUID preservado no estado histórico do perfil.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "private.user_access_audit",
       "old_column": "AcsAntNome",
       "table": "private.USUARIOS_ACESSOS_AUDITORIA",
       "column": "AuaAntNome",
-      "type": "nvarchar(max)",
+      "type": "nvarchar(120)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Nome preservado no estado histórico.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Snapshot do nome do perfil, que já tem capacidade 120; preservar histórico.",
+        "previous_type": "nvarchar(max)",
+        "current_type": "nvarchar(120)",
+        "maximum_utf16_units": 120
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3465,21 +4723,33 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "E-mail preservado no estado histórico.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "E-mail: preservar o limite 320 do contrato de autenticação.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(320)",
+        "maximum_utf16_units": 320
+      }
     },
     {
       "old_table": "private.user_access_audit",
       "old_column": "AcsAntUsuario",
       "table": "private.USUARIOS_ACESSOS_AUDITORIA",
       "column": "AuaAntUsuario",
-      "type": "nvarchar(320)",
+      "type": "nvarchar(30)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Username preservado no estado histórico.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Login e cópia histórica: domínio ASCII de 3 a 30 do contrato e perfil, sem mudar e-mails.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3493,7 +4763,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Perfil preservado no estado histórico.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(30)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3507,7 +4783,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Estado histórico, quando informado; não há enum SQL definido para esta coluna.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(30)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3521,7 +4803,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Ação histórica, quando informada; não há enum SQL definido para esta coluna.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(30)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3535,7 +4823,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Indicação histórica de remoção, quando informada.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3549,7 +4842,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Permissão histórica de refuel neste snapshot; NULL pode representar informação não existente no estado anterior.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3563,7 +4861,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Permissão histórica de transfer neste snapshot; NULL pode representar informação não existente no estado anterior.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3577,7 +4880,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Permissão histórica de checklist neste snapshot; NULL pode representar informação não existente no estado anterior.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3591,7 +4899,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Permissão histórica de occurrence neste snapshot; NULL pode representar informação não existente no estado anterior.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3605,7 +4918,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Indica a existência de permissions no estado anterior; distingue ausência de um conjunto existente.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3619,7 +4937,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "1 quando o estado anteriormente guardado em new_access existe; 0 quando era ausente. Campo obrigatório sem DEFAULT.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3633,21 +4956,32 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "UUID preservado no estado histórico do perfil.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      }
     },
     {
       "old_table": "private.user_access_audit",
       "old_column": "AcsPosNome",
       "table": "private.USUARIOS_ACESSOS_AUDITORIA",
       "column": "AuaPosNome",
-      "type": "nvarchar(max)",
+      "type": "nvarchar(120)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Nome preservado no estado histórico.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Snapshot do nome do perfil, que já tem capacidade 120; preservar histórico.",
+        "previous_type": "nvarchar(max)",
+        "current_type": "nvarchar(120)",
+        "maximum_utf16_units": 120
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3661,21 +4995,33 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "E-mail preservado no estado histórico.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "E-mail: preservar o limite 320 do contrato de autenticação.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(320)",
+        "maximum_utf16_units": 320
+      }
     },
     {
       "old_table": "private.user_access_audit",
       "old_column": "AcsPosUsuario",
       "table": "private.USUARIOS_ACESSOS_AUDITORIA",
       "column": "AuaPosUsuario",
-      "type": "nvarchar(320)",
+      "type": "nvarchar(30)",
       "nullable": true,
       "identity": false,
       "primary_key": false,
       "foreign_keys": [],
       "default": null,
       "purpose": "Username preservado no estado histórico.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Login e cópia histórica: domínio ASCII de 3 a 30 do contrato e perfil, sem mudar e-mails.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3689,7 +5035,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Perfil preservado no estado histórico.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(30)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3703,7 +5055,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Estado histórico, quando informado; não há enum SQL definido para esta coluna.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(30)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3717,7 +5075,13 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Ação histórica, quando informada; não há enum SQL definido para esta coluna.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(30)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3731,7 +5095,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Indicação histórica de remoção, quando informada.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3745,7 +5114,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Permissão histórica de refuel neste snapshot; NULL pode representar informação não existente no estado anterior.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3759,7 +5133,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Permissão histórica de transfer neste snapshot; NULL pode representar informação não existente no estado anterior.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3773,7 +5152,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Permissão histórica de checklist neste snapshot; NULL pode representar informação não existente no estado anterior.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3787,7 +5171,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Permissão histórica de occurrence neste snapshot; NULL pode representar informação não existente no estado anterior.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": "private.user_access_audit",
@@ -3801,7 +5190,12 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Indica a existência de permissions no estado anterior; distingue ausência de um conjunto existente.",
-      "transition": "Renomeação; valor preservado."
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      }
     },
     {
       "old_table": null,
@@ -3815,7 +5209,64 @@
       "foreign_keys": [],
       "default": null,
       "purpose": "Chave interna numérica da frota, gerada pelo SQL Server.",
-      "transition": "Nova coluna; não é código ERP e não substitui FroCodApp nas mensagens HTTP."
+      "transition": "Nova coluna; não é código ERP e não substitui FroCodApp nas mensagens HTTP.",
+      "size_review": {
+        "reason": "Chave, sequência ou contagem: faixa de int atende o contrato; amostra pequena não justifica smallint.",
+        "previous_type": "int",
+        "current_type": "int"
+      }
+    }
+  ],
+  "migrations": [
+    "20261210-gmais-naming-storage",
+    "20261210-zz-field-sizes",
+    "20261210-zzz-retire-legacy-photos"
+  ],
+  "checks": 53,
+  "retired_columns": [
+    {
+      "old_table": "private.diesel_occurrence_photos",
+      "old_column": "operation_id",
+      "table": "private.OCORRENCIAS_FOTOS_LEGADO",
+      "column": "MovId",
+      "type": "uniqueidentifier",
+      "nullable": false,
+      "identity": false,
+      "primary_key": true,
+      "foreign_keys": [
+        "app.MOVIMENTOS.MovId"
+      ],
+      "default": null,
+      "purpose": "UUID da operação associada ao recibo ou à foto. O destino lógico depende do tipo de operação.",
+      "transition": "Legado vazio e bloqueado por CHECK; não usar para novas imagens. S3 pendente.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      },
+      "retired_by": "20261210-zzz-retire-legacy-photos",
+      "reason": "Tabela vazia retirada; imagens no S3, sem tabela substituta nesta etapa."
+    },
+    {
+      "old_table": "private.diesel_occurrence_photos",
+      "old_column": "data_url",
+      "table": "private.OCORRENCIAS_FOTOS_LEGADO",
+      "column": "ArqConteudoLegado",
+      "type": "nvarchar(max)",
+      "nullable": false,
+      "identity": false,
+      "primary_key": false,
+      "foreign_keys": [],
+      "default": null,
+      "purpose": "Conteúdo existente da foto em data URL; o CHECK limita 280000 caracteres pela função text_length.",
+      "transition": "Legado vazio e bloqueado por CHECK; não usar para novas imagens. S3 pendente.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(max)",
+        "current_type": "nvarchar(max)"
+      },
+      "retired_by": "20261210-zzz-retire-legacy-photos",
+      "reason": "Tabela vazia retirada; imagens no S3, sem tabela substituta nesta etapa."
     }
   ]
 }

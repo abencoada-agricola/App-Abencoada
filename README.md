@@ -1,3 +1,9 @@
+## 2026-12-10 — Tamanhos e persistência atual conferidos
+
+Estado atual: 23 tabelas, 268 colunas, 13 FKs, 53 CHECKs, 32 índices e cinco triggers. Revisados 270 campos e aplicados 43 ajustes de capacidade; retirada somente a tabela vazia de fotos legadas (duas colunas). Dados das tabelas mantidas preservados. Materiais aceitam 70 caracteres Unicode e locais 40; nove decimais limitados passam a decimal(18,8), sem reduzir escala. Imagens ficam no S3, cuja integração ainda depende da API.
+
+O [mapa da API](docs/api-v1/persistencia-20261210.md) foi atualizado. Conferências no APP_ABENCOADA passaram com rollback, quatro operações, Unicode, decimais, versões e SHA-256 das 23 tabelas. Testes locais do contrato e histórico também passaram. Nenhuma alteração ou cópia de registros do GMAIS. Não houve alteração no protocolo do aplicativo; a API do provedor precisa implementar o novo mapeamento. Relatos de 24 tabelas/270 colunas abaixo são históricos.
+
 # App Abençoada
 
 Aplicativo Android para abastecimentos, transferências, ocorrências e checklists, com painel web de gestão.
