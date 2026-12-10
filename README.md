@@ -33,6 +33,8 @@ O ambiente adotado para as próximas versões é a API acima. Os arquivos de Sup
 
 ## Padronização do banco com o GMAIS
 
+O [padrão de construção documentado em 10/12](docs/padrao-gmais/padrao-construcao.md) orienta futuras tabelas, campos, updates e funcionalidades. O levantamento consultou somente catálogos do GMAIS: 573 tabelas e 10.572 colunas, sem registros de negócio e sem alterar nenhum banco. Consulte as [40 referências próximas ao app](docs/padrao-gmais/referencias-app.md), o [inventário estrutural](docs/padrao-gmais/inventario-estrutural.csv) e o [modelo de especificação de nova feature](docs/padrao-gmais/modelo-nova-funcionalidade.md). A revisão dos nomes do app continua como proposta não aplicada.
+
 O [guia de padronização do APP_ABENCOADA](docs/padronizacao-banco-gmais.md) reúne o levantamento estrutural realizado em 08/12/2026, as chaves e os tipos utilizados pelo GMAIS e o mapeamento proposto para os cadastros e movimentos do aplicativo.
 
 As 16 tabelas vazias criadas como referência foram [retiradas após revisão e autorização](docs/retirada-estrutura-gmais.md). Posteriormente, os 16 campos JSON do aplicativo foram [convertidos para armazenamento relacional](docs/api-v1/armazenamento-relacional.md), preservando os dados e as 19 tabelas originais e acrescentando cinco tabelas de detalhes necessárias. O banco atual contém 24 tabelas e 269 colunas.

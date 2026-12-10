@@ -1,3 +1,5 @@
+> Referência vigente para futuras alterações: [padrão de construção observado no GMAIS](../padrao-gmais/padrao-construcao.md). Os nomes e tipos propostos devem ser reconciliados com essa referência antes da migração; nenhuma renomeação foi aplicada.
+
 # Revisão funcional e proposta de nomes do APP_ABENCOADA
 
 Revisão de 10/12/2026. Este documento é uma proposta de migração e mapeamento para a API, não uma alteração aplicada ao banco. Foram conferidas as 24 tabelas e 269 colunas no SQL Server por consultas somente leitura, as 14 chaves estrangeiras, as regras e o contrato usado pelos clientes disponíveis. O código da API hospedada não está neste checkout; não é possível provar que um campo nunca é usado por esse serviço só por sua ausência no código local.

@@ -28,3 +28,10 @@ Rules:
 
 - User preference: app versions must never contain the digits **1** or **3**, anywhere in the displayed version or Android versionCode. Skip all such numbers; do not merely skip the substring 13. This applies to future versions, not historical releases or dependency/tool versions.
 - Use `app-version.json` and `node scripts/app-version.mjs <workflow-run-number>` for release numbering. Keep the APK version, login footer and release tag consistent, and preserve strictly increasing Android version codes. The login version label stays very small near the bottom edge.
+
+## Padrão estrutural para o banco do aplicativo
+
+- Antes de criar ou alterar tabelas/campos para uma feature, ler `docs/padrao-gmais/padrao-construcao.md` e consultar `docs/padrao-gmais/referencias-app.md`. Preencher `docs/padrao-gmais/modelo-nova-funcionalidade.md` na especificação da feature.
+- Usar a lógica observada no ERP: entidade/prefixo consistente, escopo correto, cadastro separado de movimento/detalhe/histórico, tipos com unidade e auditoria explícita. Distinguir evidência estrutural, vínculo lógico e correspondência funcional confirmada.
+- Não copiar indiscriminadamente tipos, nomes abreviados, poucas FKs ou rotinas legadas. Preservar UUIDs, códigos usados offline, precisão decimal, fuso, recibos e credenciais. Chave interna int não substitui automaticamente a chave externa empresa/código.
+- Registrar mapa SQL/HTTP/ERP e a migração ordenada com validação. Novas leituras de produção ou alterações/cópias de dados do GMAIS exigem escopo e autorização próprios; a documentação não as autoriza.

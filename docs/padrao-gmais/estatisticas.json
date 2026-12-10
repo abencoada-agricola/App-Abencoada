@@ -1,0 +1,95 @@
+{
+  "captured_at": "2026-12-10T13:02:50.2933063Z",
+  "scope": "System catalogs only; no business rows; no module source exported",
+  "tables": 573,
+  "columns": 10572,
+  "primary_keys": 573,
+  "composite_primary_keys": 385,
+  "pk_first_empcod": 306,
+  "pk_contains_filcod": 257,
+  "foreign_keys": 17,
+  "indexes": 1495,
+  "checks": 1,
+  "defaults": 75,
+  "nullable_columns": 8639,
+  "identity_columns": 21,
+  "types": [
+    [
+      "smallint",
+      3117
+    ],
+    [
+      "char",
+      2577
+    ],
+    [
+      "datetime",
+      1334
+    ],
+    [
+      "int",
+      1331
+    ],
+    [
+      "money",
+      1096
+    ],
+    [
+      "smallmoney",
+      447
+    ],
+    [
+      "decimal",
+      310
+    ],
+    [
+      "varchar",
+      108
+    ],
+    [
+      "nchar",
+      104
+    ],
+    [
+      "nvarchar",
+      104
+    ],
+    [
+      "varbinary",
+      19
+    ],
+    [
+      "datetime2",
+      8
+    ],
+    [
+      "numeric",
+      7
+    ],
+    [
+      "bit",
+      7
+    ],
+    [
+      "uniqueidentifier",
+      2
+    ],
+    [
+      "bigint",
+      1
+    ]
+  ],
+  "modules": [
+    [
+      "SQL_TRIGGER",
+      324
+    ],
+    [
+      "SQL_STORED_PROCEDURE",
+      71
+    ]
+  ],
+  "uppercase_tables": 538,
+  "six_character_table_names": 444,
+  "selected_reference_tables": 40
+}

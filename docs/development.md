@@ -1,3 +1,7 @@
+## 2026-12-10 — Referência estrutural do ERP
+
+Novas features seguem `docs/padrao-gmais/padrao-construcao.md` e o modelo de especificação do mesmo diretório. O coletor `scripts/inspect-gmais-structure.ps1` é separado do Graphify, recebe configuração local protegida e consulta somente catálogos do GMAIS_ABENCOADA; exige autorização para a investigação de produção. Guardar o catálogo bruto em pasta temporária local, fora do Git. O repositório contém apenas inventário de nomes/chaves/contagens, estatísticas e exemplos de estrutura; não contém definições de rotinas, credenciais ou registros. Não executar procedures ou triggers para produzir o mapa.
+
 ## 2026-12-09 — Testes da auditoria de versões
 
 `./scripts/verify-reference-audit.ps1 -SettingsPath <configuracao-local> -Mode Validate` executa a nova migração e a fixture SQL com rollback, comparando SHA-256 das 24 tabelas. `Apply` valida e aplica somente a migração em transação separada; `Reproduce` demonstra a falha no esquema anterior. Não rodar testes concorrentes no mesmo banco; preservar o arquivo de credencial protegido e não versionar dados. O teste valida UPDATE com versão antiga, mas a concorrência real de duas requisições deve ser homologada na API do provedor.

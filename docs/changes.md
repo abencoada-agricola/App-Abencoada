@@ -1,3 +1,7 @@
+## 2026-12-10 — Padrão estrutural do GMAIS para futuras funcionalidades
+
+Consultados somente catálogos sys do GMAIS_ABENCOADA, sem registros ou execução de rotinas: 573 tabelas, 10.572 colunas, 573 PKs (385 compostas), 17 FKs, 1.495 índices e metadados de módulos/dependências. Documentadas 40 referências para o app, convenções de prefixos, chaves com escopo, tipos, auditoria e distinção entre vínculo lógico e FK. Incluídos inventário estrutural e modelo de especificação; AGENTS.md passa a apontar para a referência nas futuras features. Não foram alterados bancos nem copiados dados ao APP_ABENCOADA. Definições de procedures/triggers e registros de produção ficaram fora da publicação.
+
 ## 2026-12-10 — Revisão funcional e proposta de nomes e tipos
 
 Conferidas por leitura as 24 tabelas e 269 colunas atuais, com perfis agregados de comprimento e presença de frações. Registrada proposta completa de nomes, tipos e transição para a API, distinguindo chaves internas dos códigos ERP e preservando as filas offline. Identificada duplicidade estrutural de dois índices de checklist. As 23 tabelas com função identificada permanecem; a tabela legada de fotos é candidata a substituição por metadados S3. O mapa contém propostas, não migração executada; nenhum objeto ou dado SQL foi alterado nesta revisão.

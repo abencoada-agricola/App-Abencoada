@@ -1,3 +1,5 @@
+> Referência vigente para futuras alterações: [padrão de construção observado no GMAIS](padrao-gmais/padrao-construcao.md). Os nomes e tipos propostos devem ser reconciliados com essa referência antes da migração; nenhuma renomeação foi aplicada.
+
 # Padronização do APP_ABENCOADA com o GMAIS
 
 Referência técnica para alinhar nomes, tipos e relacionamentos do banco do aplicativo ao padrão utilizado pelo provedor no GMAIS.
