@@ -2,10 +2,12 @@
 
 Aplicativo Android para abastecimentos, transferências, ocorrências e checklists, com painel web de gestão.
 
-**Estado de 09/12/2026:** o APP_ABENCOADA usa armazenamento relacional, com 24 tabelas e 269 colunas. O conflito de versões da auditoria dos medidores foi corrigido e testado. As seis fotos legadas foram retiradas do SQL, com cópia local preservada. A API ainda precisa ser adaptada e homologada; o armazenamento de novas imagens no S3 está definido, mas não foi implementado. Preserve filas, rascunhos e recibos dos aparelhos.
+**Estado de 10/12/2026:** a padronização do APP_ABENCOADA foi aplicada, com 24 tabelas e 270 colunas. Tabelas e campos receberam nomes por entidade; a frota possui chave interna int e preserva o código antigo em FroCodApp. Dados e permissões foram conferidos antes/depois, e os testes SQL passaram com rollback. A API hospedada ainda precisa ser adaptada e homologada; S3 continua pendente. Preserve filas, rascunhos e recibos dos aparelhos.
 
-- [Instruções de adaptação da API em PDF](docs/api-v1/downloads/instrucoes-adaptacao-api.pdf)
-- [Instruções editáveis em Word](docs/api-v1/downloads/instrucoes-adaptacao-api.docx)
+- [Persistência atual e instruções da API após a padronização](docs/api-v1/persistencia-20261210.md)
+- [Mapeamento aplicado das 270 colunas](docs/api-v1/mapeamento-persistencia-20261210.csv)
+- [Guia conceitual anterior de 09/12 em PDF](docs/api-v1/downloads/instrucoes-adaptacao-api.pdf)
+- [Guia anterior de 09/12 editável em Word](docs/api-v1/downloads/instrucoes-adaptacao-api.docx)
 - [Manual completo do banco e da adaptação da API](docs/api-v1/manual-banco-APP_ABENCOADA.md)
 - [Adendo vigente de medidores e imagens](docs/api-v1/correcao-versoes-20261209.md)
 - [Painel web](https://abencoada-agricola.github.io/App-Abencoada/)
@@ -22,7 +24,9 @@ Aplicativo Android para abastecimentos, transferências, ocorrências e checklis
 | Prefixo das rotas | /api/v1 |
 | Banco SQL Server definido para o aplicativo | APP_ABENCOADA |
 | Servidor SQL do aplicativo, acessado pelo provedor da API | 177.234.159.74 |
-| Estrutura relacional conferida em 09/12/2026 | 24 tabelas, 269 colunas, 14 FKs e 49 CHECKs |
+| Estrutura aplicada em 10/12/2026 | 24 tabelas, 270 colunas, 14 FKs e 50 CHECKs |
+| Identidade interna da frota | app.FROTAS.FroId, int IDENTITY |
+| Código de frota preservado para HTTP/QR/offline | app.FROTAS.FroCodApp, texto único |
 | Destino definido para novas imagens de ocorrências | S3; bucket, metadados e fluxo da API pendentes |
 | Hospedagem e conexão ao SQL Server | Administradas pelo provedor da API |
 | Repositório | abencoada-agricola/App-Abencoada |
@@ -33,46 +37,52 @@ O ambiente adotado para as próximas versões é a API acima. Os arquivos de Sup
 
 ## Padronização do banco com o GMAIS
 
-O [padrão de construção documentado em 10/12](docs/padrao-gmais/padrao-construcao.md) orienta futuras tabelas, campos, updates e funcionalidades. O levantamento consultou somente catálogos do GMAIS: 573 tabelas e 10.572 colunas, sem registros de negócio e sem alterar nenhum banco. Consulte as [40 referências próximas ao app](docs/padrao-gmais/referencias-app.md), o [inventário estrutural](docs/padrao-gmais/inventario-estrutural.csv) e o [modelo de especificação de nova feature](docs/padrao-gmais/modelo-nova-funcionalidade.md). A revisão dos nomes do app continua como proposta não aplicada.
+O [padrão de construção documentado em 10/12](docs/padrao-gmais/padrao-construcao.md) orienta futuras tabelas, campos, updates e funcionalidades. O levantamento consultou somente catálogos do GMAIS: 573 tabelas e 10.572 colunas, sem registros de negócio e sem alterar nenhum banco. Consulte as [40 referências próximas ao app](docs/padrao-gmais/referencias-app.md), o [inventário estrutural](docs/padrao-gmais/inventario-estrutural.csv) e o [modelo de especificação de nova feature](docs/padrao-gmais/modelo-nova-funcionalidade.md). A padronização dos nomes foi aplicada em 10/12 conforme a [persistência atual](docs/api-v1/persistencia-20261210.md). A revisão anterior permanece como histórico de proposta.
 
 O [guia de padronização do APP_ABENCOADA](docs/padronizacao-banco-gmais.md) reúne o levantamento estrutural realizado em 08/12/2026, as chaves e os tipos utilizados pelo GMAIS e o mapeamento proposto para os cadastros e movimentos do aplicativo.
 
-As 16 tabelas vazias criadas como referência foram [retiradas após revisão e autorização](docs/retirada-estrutura-gmais.md). Posteriormente, os 16 campos JSON do aplicativo foram [convertidos para armazenamento relacional](docs/api-v1/armazenamento-relacional.md), preservando os dados e as 19 tabelas originais e acrescentando cinco tabelas de detalhes necessárias. O banco atual contém 24 tabelas e 269 colunas.
+As 16 tabelas vazias criadas como referência foram [retiradas após revisão e autorização](docs/retirada-estrutura-gmais.md). Posteriormente, os 16 campos JSON do aplicativo foram [convertidos para armazenamento relacional](docs/api-v1/armazenamento-relacional.md), preservando os dados e as 19 tabelas originais e acrescentando cinco tabelas de detalhes necessárias. Na etapa de 08/12 eram 24 tabelas e 269 colunas. A migração de nomes de 10/12 mantém as 24 tabelas e acrescenta a identidade interna da frota, totalizando 270 colunas.
 
 Os medidores e as referências da frota agora usam [colunas normais graváveis](docs/colunas-simples-frotas.md). Os campos JSON foram removidos; não há mais projeções calculadas nem rotinas SQL dependentes de JSON. A normalização do armazenamento não importa dados do GMAIS nem conclui o mapeamento dos códigos oficiais do ERP.
 
-**A API hospedada aguarda adaptação para essa estrutura.** A última tentativa de login relatada após a conversão respondeu HTTP 503. Em 09/12/2026, /health/live e /health/ready responderam HTTP 200; isso não comprova login, bootstrap ou gravações funcionais. O site e o APK continuam com o contrato HTTP anterior. O responsável pela API precisa revisar seus modelos, consultas, gravações e migrations usando o [dicionário do modelo relacional](docs/api-v1/armazenamento-relacional.md). Não limpar filas, rascunhos ou recibos dos aparelhos durante a transição.
+**A API hospedada aguarda adaptação para os nomes atuais.** A última tentativa de login relatada após a conversão respondeu HTTP 503. Em 09/12/2026, /health/live e /health/ready responderam HTTP 200; isso não comprova login, bootstrap ou gravações funcionais. O site e o APK continuam com o contrato HTTP anterior. O responsável pela API precisa revisar seus modelos, consultas, gravações e migrations usando o [mapeamento aplicado](docs/api-v1/mapeamento-persistencia-20261210.csv) e as [instruções atuais](docs/api-v1/persistencia-20261210.md). Não limpar filas, rascunhos ou recibos dos aparelhos durante a transição.
+
+## Padronização aplicada em 10/12
+
+A migração [20261210-gmais-naming-storage.sql](sqlserver/migrations/20261210-gmais-naming-storage.sql) renomeou tabelas e campos, atualizou regras, defaults, índices e triggers e converteu as referências de frota para FroId int. FroCodApp preserva os códigos anteriores, sem alterar QR Codes, UUIDs e comandos offline. Os dados das 24 tabelas foram conferidos por projeções SHA-256 e as permissões efetivas dos usuários próprios foram preservadas. GMAIS não foi acessado nesta execução.
+
+Backup COPY_ONLY/CHECKSUM e VERIFYONLY aprovados; simulação com rollback, preflight contra perda de texto e testes das quatro operações, versões, recibos e foto legada passaram antes/depois. O S3 não foi implementado. Para conferir o banco atual, usar PowerShell 7.2 ou posterior com `scripts/migrate-naming-storage.ps1 -Mode Check -SettingsPath <configuracao-protegida>`. Não executar instaladores ou backends SQL históricos sobre essa estrutura.
 
 ## Correções de medidores e auditoria
 
 A migração ordenada [20261209-reference-audit-monotonic.sql](sqlserver/migrations/20261209-reference-audit-monotonic.sql) foi aplicada ao APP_ABENCOADA. A regra de auditoria passou a exigir:
 
 ```sql
-before_version >= 0 AND after_version > before_version
+CorVersaoAnterior >= 0 AND CorVersaoPosterior > CorVersaoAnterior
 ```
 
-Uma correção pode executar várias alterações na frota e nos detalhes dbo.APPFROSIM, avançando a versão mais de uma vez. A API deve conferir a versão esperada, executar a correção e a auditoria na mesma transação e consultar a versão final depois das triggers. Não calcular after_version como before_version + 1. As triggers continuam habilitadas.
+Uma correção pode executar várias alterações na frota e nos detalhes app.FROTAS_MEDIDORES_SIMULADOS, avançando a versão mais de uma vez. A API deve conferir a versão esperada, executar a correção e a auditoria na mesma transação e consultar a versão final depois das triggers. Não calcular a versão final como a versão anterior mais 1. As triggers continuam habilitadas.
 
 O conflito anterior foi reproduzido e os testes SQL com rollback validaram o avanço real até a versão 4, avanços de 1 e 2, rejeição de versões inválidas e UPDATE condicionado a uma versão antiga. A comparação SHA-256 das 24 tabelas confirmou a preservação dos dados. A concorrência real de duas requisições ainda precisa ser homologada na API. Consulte o [adendo vigente](docs/api-v1/correcao-versoes-20261209.md).
 
 ## Imagens das ocorrências no S3
 
-As seis imagens que estavam no SQL foram retiradas em 09/12/2026 após cópia local, fora do repositório. Os indicadores has_photo correspondentes foram desligados; ocorrências e recibos foram preservados. A tabela private.diesel_occurrence_photos permanece vazia, ainda com a coluna legada data_url.
+As seis imagens que estavam no SQL foram retiradas em 09/12/2026 após cópia local, fora do repositório. Os indicadores has_photo correspondentes foram desligados; ocorrências e recibos foram preservados. Após a migração de 10/12, a estrutura se chama private.OCORRENCIAS_FOTOS_LEGADO. Está vazia, e um CHECK impede novas linhas. A coluna histórica ArqConteudoLegado não é uma estrutura S3.
 
-**Novas imagens devem ficar no S3.** A integração ainda exige configuração do bucket, nova migração para os metadados de arquivo e vínculo com a ocorrência, envio, confirmação e acesso autorizado pela API. Não gravar novas imagens em data_url nem tratar a tabela legada como se já estivesse adaptada ao S3. Guardar a identificação permanente do objeto, não uma URL temporária. Credenciais AWS ficam no servidor e fora do Git e do aplicativo. Fotos de frotas continuam fora desta etapa.
+**Novas imagens devem ficar no S3.** A integração ainda exige configuração do bucket, nova migração para os metadados de arquivo e vínculo com a ocorrência, envio, confirmação e acesso autorizado pela API. Não gravar novas imagens na tabela legada nem tratar a tabela legada como se já estivesse adaptada ao S3. Guardar a identificação permanente do objeto, não uma URL temporária. Credenciais AWS ficam no servidor e fora do Git e do aplicativo. Fotos de frotas continuam fora desta etapa.
 
 ## O que falta adaptar na API
 
 1. Atualizar modelos e consultas para as colunas tipadas e as cinco tabelas de detalhes; não recriar os 16 campos JSON excluídos.
-2. Usar app_auth.users e app.members no login, preservando os hashes existentes. Ler as quatro permissões em UsuPermAbas, UsuPermTrans, UsuPermChk e UsuPermOcor; preencher os indicadores obrigatórios ...Existe nas gravações.
+2. Usar app_auth.USUARIOS e app.USUARIOS_PERFIS no login, preservando os hashes existentes. Ler PrfPermiteAbastecimento, PrfPermiteTransferencia, PrfPermiteChecklist e PrfPermiteOcorrencia; preencher os indicadores obrigatórios do mapeamento atual.
 3. Adaptar bootstrap, abastecimentos, transferências, ocorrências, checklists, recibos e avisos. Preservar precisão decimal, UUIDs, históricos e versões de questionários.
 4. Aplicar o fluxo de correção de medidores descrito acima e implementar o S3 em conjunto com o contrato dos clientes.
-5. Preservar a idempotência por user_id/submission_id e os command_digest existentes. Confirmar operação e recibo na mesma transação; permitir reconciliar resposta perdida sem duplicar lançamento.
+5. Preservar a idempotência por UsuId/EnvComandoId e os EnvComandoDigest existentes. Confirmar operação e recibo na mesma transação; permitir reconciliar resposta perdida sem duplicar lançamento.
 6. Homologar login e bootstrap, permissões, quatro tipos de operação, fotos no S3, concorrência e reenvio offline antes de liberar o aplicativo.
 
 O JSON pode continuar sendo usado nas mensagens HTTP, composto em memória pela API; a retirada ocorreu no armazenamento SQL. A integração com os cadastros do GMAIS e o catálogo oficial de Frente de Trabalho continuam pendentes de mapeamento e interface autorizada. Não há integração de escrita com o GMAIS implementada nesta etapa.
 
-Os [arquivos de estrutura de 08/12](docs/database/README.md) são snapshots históricos. Para a regra de versões e a retirada das fotos, prevalece o [adendo de 09/12](docs/api-v1/correcao-versoes-20261209.md). Não reaplicar scripts antigos sobre produção.
+Os [arquivos de estrutura de 08/12](docs/database/README.md) são snapshots históricos. Para os nomes atuais, versões e fotos, prevalece a [persistência aplicada de 10/12](docs/api-v1/persistencia-20261210.md). Os guias PDF/Word anteriores precisam ser lidos junto desse documento e do mapa atual. Não reaplicar scripts antigos sobre produção.
 
 ## Login e permissões
 
@@ -146,11 +156,11 @@ Mantenha rascunhos, registros pendentes e recibos ao atualizar o aplicativo. A t
 
 ## Documentação técnica
 
-- [Revisão de tabelas e tipos de 10/12 - proposta ainda não aplicada](docs/revisao-modelo-20261210/revisao.md)
-- [Mapa proposto das 269 colunas para a API](docs/revisao-modelo-20261210/mapeamento-campos.csv)
+- [Histórico da revisão de tabelas e tipos de 10/12](docs/revisao-modelo-20261210/revisao.md)
+- [Histórico do mapa proposto das 269 colunas](docs/revisao-modelo-20261210/mapeamento-campos.csv)
 
 - [Instruções de adaptação da API em PDF](docs/api-v1/downloads/instrucoes-adaptacao-api.pdf)
-- [Instruções editáveis em Word](docs/api-v1/downloads/instrucoes-adaptacao-api.docx)
+- [Guia anterior de 09/12 editável em Word](docs/api-v1/downloads/instrucoes-adaptacao-api.docx)
 - [Adendo de 09/12 com regra de versões e situação do S3](docs/api-v1/correcao-versoes-20261209.md)
 
 - [Padronização do banco com o GMAIS](docs/padronizacao-banco-gmais.md)

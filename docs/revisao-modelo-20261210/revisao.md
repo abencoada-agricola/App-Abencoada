@@ -1,3 +1,5 @@
+> **Aplicação concluída em 10/12/2026.** Este arquivo preserva a proposta anterior. Consulte a [estrutura e regras atuais](../api-v1/persistencia-20261210.md) e o [mapa aplicado](../api-v1/mapeamento-persistencia-20261210.csv); o GMAIS não foi acessado na execução.
+
 > Referência vigente para futuras alterações: [padrão de construção observado no GMAIS](../padrao-gmais/padrao-construcao.md). Os nomes e tipos propostos devem ser reconciliados com essa referência antes da migração; nenhuma renomeação foi aplicada.
 
 # Revisão funcional e proposta de nomes do APP_ABENCOADA

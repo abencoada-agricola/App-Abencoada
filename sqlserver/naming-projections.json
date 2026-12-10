@@ -1,0 +1,146 @@
+[
+  {
+    "old": "app.diesel_checklist_templates",
+    "target": "app.CHECKLIST_MODELOS",
+    "before": "SELECT * FROM (SELECT t.[fleet] AS [fleet],t.[version] AS [version],t.[created_at] AS [created_at],t.[created_by] AS [created_by],t.[ChkPerExiste] AS [ChkPerExiste] FROM [app].[diesel_checklist_templates] t) original ORDER BY original.[fleet],original.[version] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT f.FroCodApp AS [fleet],t.[CmoVersao] AS [version],t.[CmoCriadoEm] AS [created_at],t.[CmoCriadorId] AS [created_by],t.[CmoPerguntasInformadas] AS [ChkPerExiste] FROM [app].[CHECKLIST_MODELOS] t LEFT JOIN app.FROTAS f ON f.FroId=t.[FroId]) original ORDER BY original.[fleet],original.[version] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "old": "app.diesel_checklists",
+    "target": "app.CHECKLISTS",
+    "before": "SELECT * FROM (SELECT t.[id] AS [id],t.[fleet] AS [fleet],t.[template_version] AS [template_version],t.[user_id] AS [user_id],t.[operator] AS [operator],t.[created_at] AS [created_at],t.[received_at] AS [received_at],t.[grade] AS [grade],t.[ChkResExiste] AS [ChkResExiste],t.[ChkAcoExiste] AS [ChkAcoExiste] FROM [app].[diesel_checklists] t) original ORDER BY original.[id] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT t.[ChkId] AS [id],f.FroCodApp AS [fleet],t.[CmoVersao] AS [template_version],t.[UsuId] AS [user_id],CONVERT(nvarchar(max),t.[ChkOperadorNome]) AS [operator],t.[ChkCapturadoEm] AS [created_at],t.[ChkRecebidoEm] AS [received_at],CONVERT(nvarchar(max),t.[ChkClassificacao]) AS [grade],t.[ChkRespostasInformadas] AS [ChkResExiste],t.[ChkProvidenciasInformadas] AS [ChkAcoExiste] FROM [app].[CHECKLISTS] t LEFT JOIN app.FROTAS f ON f.FroId=t.[FroId]) original ORDER BY original.[id] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "old": "app.diesel_locations",
+    "target": "app.LOCAIS_MATERIAIS",
+    "before": "SELECT * FROM (SELECT t.[local_code] AS [local_code],t.[material_code] AS [material_code],t.[name] AS [name],t.[material_name] AS [material_name],t.[last_meter] AS [last_meter],t.[updated_at] AS [updated_at],t.[last_verified_meter] AS [last_verified_meter],t.[is_test] AS [is_test],t.[simulated_meter] AS [simulated_meter],t.[reference_version] AS [reference_version] FROM [app].[diesel_locations] t) original ORDER BY original.[local_code],original.[material_code] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT CONVERT(nvarchar(max),t.[LomLocalCodigoApp]) AS [local_code],CONVERT(nvarchar(max),t.[LomMaterialCodigoApp]) AS [material_code],CONVERT(nvarchar(max),t.[LomNome]) AS [name],CONVERT(nvarchar(max),t.[LomMaterialDescricao]) AS [material_name],t.[LomRegistradoraLeitura] AS [last_meter],t.[LomAtualizadoEm] AS [updated_at],t.[LomRegistradoraConferida] AS [last_verified_meter],t.[LomTeste] AS [is_test],t.[LomMedidorSimulado] AS [simulated_meter],t.[LomVersaoReferencia] AS [reference_version] FROM [app].[LOCAIS_MATERIAIS] t) original ORDER BY original.[local_code],original.[material_code] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "old": "app.diesel_materials",
+    "target": "app.MATERIAIS",
+    "before": "SELECT * FROM (SELECT t.[material_code] AS [material_code],t.[material_name] AS [material_name] FROM [app].[diesel_materials] t) original ORDER BY original.[material_code] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT CONVERT(nvarchar(max),t.[MatMaterialCodigoApp]) AS [material_code],CONVERT(nvarchar(max),t.[MatMaterialDescricao]) AS [material_name] FROM [app].[MATERIAIS] t) original ORDER BY original.[material_code] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "old": "app.diesel_operations",
+    "target": "app.MOVIMENTOS",
+    "before": "SELECT * FROM (SELECT t.[id] AS [id],t.[user_id] AS [user_id],t.[operator] AS [operator],t.[kind] AS [kind],t.[local_code] AS [local_code],t.[material_code] AS [material_code],t.[destination] AS [destination],t.[notes] AS [notes],t.[created_at] AS [created_at],t.[received_at] AS [received_at],t.[recorder_start] AS [recorder_start],t.[recorder_end] AS [recorder_end],t.[recorder_liters] AS [recorder_liters],t.[has_photo] AS [has_photo],t.[is_test] AS [is_test],t.[removed_at] AS [removed_at],t.[removed_by] AS [removed_by],t.[removed_by_name] AS [removed_by_name],t.[removal_reason] AS [removal_reason],t.[fleet] AS [fleet] FROM [app].[diesel_operations] t) original ORDER BY original.[id] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT t.[MovId] AS [id],t.[UsuId] AS [user_id],CONVERT(nvarchar(max),t.[MovOperadorNome]) AS [operator],CONVERT(nvarchar(max),t.[MovTipo]) AS [kind],CONVERT(nvarchar(max),t.[MovLocalCodigoApp]) AS [local_code],CONVERT(nvarchar(max),t.[MovMaterialCodigoApp]) AS [material_code],CONVERT(nvarchar(max),t.[MovDestinoCodigoApp]) AS [destination],CONVERT(nvarchar(max),t.[MovObservacoes]) AS [notes],t.[MovCapturadoEm] AS [created_at],t.[MovRecebidoEm] AS [received_at],t.[MovRegistradoraInicial] AS [recorder_start],t.[MovRegistradoraFinal] AS [recorder_end],t.[MovLitrosTransferidos] AS [recorder_liters],t.[MovTemFoto] AS [has_photo],t.[MovTeste] AS [is_test],t.[MovRemovidoEm] AS [removed_at],t.[MovRemovidoPorId] AS [removed_by],CONVERT(nvarchar(max),t.[MovRemovidoPorNome]) AS [removed_by_name],CONVERT(nvarchar(max),t.[MovMotivoRemocao]) AS [removal_reason],f.FroCodApp AS [fleet] FROM [app].[MOVIMENTOS] t LEFT JOIN app.FROTAS f ON f.FroId=t.[FroId]) original ORDER BY original.[id] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "old": "app.fleets",
+    "target": "app.FROTAS",
+    "before": "SELECT * FROM (SELECT t.[id] AS [id],t.[name] AS [name],t.[type] AS [type],t.[active] AS [active],t.[model] AS [model],t.[tank_capacity] AS [tank_capacity],t.[is_test] AS [is_test],t.[reference_version] AS [reference_version],t.[FroMedExiste] AS [FroMedExiste],t.[FroMedKm] AS [FroMedKm],t.[FroMedMot] AS [FroMedMot],t.[FroMedEle] AS [FroMedEle],t.[FroRefExiste] AS [FroRefExiste],t.[FroRefKm] AS [FroRefKm],t.[FroRefMot] AS [FroRefMot],t.[FroRefEle] AS [FroRefEle],t.[FroRefOri] AS [FroRefOri],t.[FroRefDat] AS [FroRefDat],t.[FroRefDatTxt] AS [FroRefDatTxt],t.[FroSimExiste] AS [FroSimExiste],t.[FroTanExiste] AS [FroTanExiste],t.[FroTanMan] AS [FroTanMan],t.[FroTanObs] AS [FroTanObs],t.[FroTanOri] AS [FroTanOri],t.[FroTanLit] AS [FroTanLit],t.[FroTanDat] AS [FroTanDat],t.[FroTanDatTxt] AS [FroTanDatTxt],t.[FroTanPes] AS [FroTanPes],t.[FroTanPesTxt] AS [FroTanPesTxt] FROM [app].[fleets] t) original ORDER BY original.[id] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT CONVERT(nvarchar(max),t.[FroCodApp]) AS [id],CONVERT(nvarchar(max),t.[FroNome]) AS [name],CONVERT(nvarchar(max),t.[FroTipo]) AS [type],t.[FroAtivo] AS [active],CONVERT(nvarchar(max),t.[FroModeloDescricao]) AS [model],t.[FroTanqueLitros] AS [tank_capacity],t.[FroTeste] AS [is_test],t.[FroVersaoReferencia] AS [reference_version],t.[FroMedExiste] AS [FroMedExiste],t.[FroMedKm] AS [FroMedKm],t.[FroMedMot] AS [FroMedMot],t.[FroMedEle] AS [FroMedEle],t.[FroRefExiste] AS [FroRefExiste],t.[FroRefKm] AS [FroRefKm],t.[FroRefMot] AS [FroRefMot],t.[FroRefEle] AS [FroRefEle],CONVERT(nvarchar(max),t.[FroRefOri]) AS [FroRefOri],t.[FroRefDat] AS [FroRefDat],CONVERT(nvarchar(max),t.[FroRefDatTxt]) AS [FroRefDatTxt],t.[FroSimExiste] AS [FroSimExiste],t.[FroTanExiste] AS [FroTanExiste],t.[FroTanMan] AS [FroTanMan],CONVERT(nvarchar(max),t.[FroTanObs]) AS [FroTanObs],CONVERT(nvarchar(max),t.[FroTanOri]) AS [FroTanOri],t.[FroTanLit] AS [FroTanLit],t.[FroTanDat] AS [FroTanDat],CONVERT(nvarchar(max),t.[FroTanDatTxt]) AS [FroTanDatTxt],t.[FroTanPes] AS [FroTanPes],CONVERT(nvarchar(max),t.[FroTanPesTxt]) AS [FroTanPesTxt] FROM [app].[FROTAS] t) original ORDER BY original.[id] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "old": "app.members",
+    "target": "app.USUARIOS_PERFIS",
+    "before": "SELECT * FROM (SELECT t.[email] AS [email],t.[name] AS [name],t.[role] AS [role],t.[username] AS [username],t.[UsuPermExiste] AS [UsuPermExiste],t.[UsuPermAbas] AS [UsuPermAbas],t.[UsuPermTrans] AS [UsuPermTrans],t.[UsuPermChk] AS [UsuPermChk],t.[UsuPermOcor] AS [UsuPermOcor] FROM [app].[members] t) original ORDER BY original.[email] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT CONVERT(nvarchar(max),t.[PrfEmail]) AS [email],CONVERT(nvarchar(max),t.[PrfNome]) AS [name],CONVERT(nvarchar(max),t.[PrfPerfil]) AS [role],CONVERT(nvarchar(max),t.[PrfLogin]) AS [username],t.[PrfPermissoesInformadas] AS [UsuPermExiste],t.[PrfPermiteAbastecimento] AS [UsuPermAbas],t.[PrfPermiteTransferencia] AS [UsuPermTrans],t.[PrfPermiteChecklist] AS [UsuPermChk],t.[PrfPermiteOcorrencia] AS [UsuPermOcor] FROM [app].[USUARIOS_PERFIS] t) original ORDER BY original.[email] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "old": "app.records",
+    "target": "app.ABASTECIMENTOS",
+    "before": "SELECT * FROM (SELECT t.[id] AS [id],t.[fleet] AS [fleet],t.[date] AS [date],t.[operator] AS [operator],t.[user_id] AS [user_id],t.[engine] AS [engine],t.[elevator] AS [elevator],t.[km] AS [km],t.[start] AS [start],t.[end] AS [end],t.[liters] AS [liters],t.[signature] AS [signature],t.[notes] AS [notes],t.[created_at] AS [created_at],t.[received_at] AS [received_at],t.[signature_source] AS [signature_source],t.[submission_key] AS [submission_key],t.[capture_mode] AS [capture_mode],t.[previous_record_id] AS [previous_record_id],t.[local_code] AS [local_code],t.[material_code] AS [material_code],t.[recorder_start] AS [recorder_start],t.[recorder_end] AS [recorder_end],t.[tank_capacity_at_record] AS [tank_capacity_at_record],t.[capacity_warning_confirmed] AS [capacity_warning_confirmed],t.[is_test] AS [is_test],t.[removed_at] AS [removed_at],t.[removed_by] AS [removed_by],t.[removed_by_name] AS [removed_by_name],t.[removal_reason] AS [removal_reason],t.[api_mode] AS [api_mode],t.[work_front] AS [work_front],t.[RegMedExiste] AS [RegMedExiste],t.[RegMedKm] AS [RegMedKm],t.[RegMedMot] AS [RegMedMot],t.[RegMedEle] AS [RegMedEle],t.[RegAntExiste] AS [RegAntExiste],t.[RegAntKm] AS [RegAntKm],t.[RegAntMot] AS [RegAntMot],t.[RegAntEle] AS [RegAntEle],t.[RegAntDat] AS [RegAntDat],t.[RegAntDatTxt] AS [RegAntDatTxt] FROM [app].[records] t) original ORDER BY original.[id] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT t.[AbaId] AS [id],f.FroCodApp AS [fleet],t.[AbaData] AS [date],CONVERT(nvarchar(max),t.[AbaOperadorNome]) AS [operator],t.[UsuId] AS [user_id],t.[AbaHorimetroMotor] AS [engine],t.[AbaHorimetroElevador] AS [elevator],t.[AbaQuilometragem] AS [km],t.[AbaInicioLegado] AS [start],t.[AbaFimLegado] AS [end],t.[AbaLitros] AS [liters],CONVERT(nvarchar(max),t.[AbaAssinaturaLegada]) AS [signature],CONVERT(nvarchar(max),t.[AbaObservacoes]) AS [notes],t.[AbaCapturadoEm] AS [created_at],t.[AbaRecebidoEm] AS [received_at],CONVERT(nvarchar(max),t.[AbaOrigemAssinaturaLegada]) AS [signature_source],t.[AbaChaveEnvioLegada] AS [submission_key],CONVERT(nvarchar(max),t.[AbaModoCapturaLegado]) AS [capture_mode],t.[AbaAbastecimentoAnteriorId] AS [previous_record_id],CONVERT(nvarchar(max),t.[AbaLocalCodigoApp]) AS [local_code],CONVERT(nvarchar(max),t.[AbaMaterialCodigoApp]) AS [material_code],t.[AbaRegistradoraInicial] AS [recorder_start],t.[AbaRegistradoraFinal] AS [recorder_end],t.[AbaTanqueLitrosNaCaptura] AS [tank_capacity_at_record],t.[AbaExcessoTanqueConfirmado] AS [capacity_warning_confirmed],t.[AbaTeste] AS [is_test],t.[AbaRemovidoEm] AS [removed_at],t.[AbaRemovidoPorId] AS [removed_by],CONVERT(nvarchar(max),t.[AbaRemovidoPorNome]) AS [removed_by_name],CONVERT(nvarchar(max),t.[AbaMotivoRemocao]) AS [removal_reason],t.[AbaModoAbastecimento] AS [api_mode],CONVERT(nvarchar(max),t.[AbaFrenteTrabalhoDescricao]) AS [work_front],t.[AbaMedExiste] AS [RegMedExiste],t.[AbaMedKm] AS [RegMedKm],t.[AbaMedMot] AS [RegMedMot],t.[AbaMedEle] AS [RegMedEle],t.[AbaAntExiste] AS [RegAntExiste],t.[AbaAntKm] AS [RegAntKm],t.[AbaAntMot] AS [RegAntMot],t.[AbaAntEle] AS [RegAntEle],t.[AbaAntDat] AS [RegAntDat],CONVERT(nvarchar(max),t.[AbaAntDatTxt]) AS [RegAntDatTxt] FROM [app].[ABASTECIMENTOS] t LEFT JOIN app.FROTAS f ON f.FroId=t.[FroId]) original ORDER BY original.[id] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "old": "app.settings",
+    "target": "app.CONFIGURACOES",
+    "before": "SELECT * FROM (SELECT t.[id] AS [id],t.[CfgExiste] AS [CfgExiste],t.[CfgDatFut] AS [CfgDatFut],t.[CfgConfMed] AS [CfgConfMed],t.[CfgChkAtv] AS [CfgChkAtv] FROM [app].[settings] t) original ORDER BY original.[id] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT CONVERT(nvarchar(max),t.[CfgId]) AS [id],t.[CfgInformada] AS [CfgExiste],t.[CfgPermiteDataFutura] AS [CfgDatFut],t.[CfgConfereMedidores] AS [CfgConfMed],t.[CfgChecklistAtivo] AS [CfgChkAtv] FROM [app].[CONFIGURACOES] t) original ORDER BY original.[id] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "old": "app_auth.sessions",
+    "target": "app_auth.SESSOES",
+    "before": "SELECT * FROM (SELECT t.[token_hash] AS [token_hash],t.[user_id] AS [user_id],t.[expires_at] AS [expires_at] FROM [app_auth].[sessions] t) original ORDER BY original.[token_hash] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT CONVERT(nvarchar(max),t.[SesTokenHash]) AS [token_hash],t.[UsuId] AS [user_id],t.[SesExpiraEm] AS [expires_at] FROM [app_auth].[SESSOES] t) original ORDER BY original.[token_hash] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "old": "app_auth.users",
+    "target": "app_auth.USUARIOS",
+    "before": "SELECT * FROM (SELECT t.[id] AS [id],t.[email] AS [email],t.[password_hash] AS [password_hash],t.[password_change_required] AS [password_change_required],t.[temporary_password_expires_at] AS [temporary_password_expires_at] FROM [app_auth].[users] t) original ORDER BY original.[id] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT t.[UsuId] AS [id],CONVERT(nvarchar(max),t.[UsuEmail]) AS [email],CONVERT(nvarchar(max),t.[UsuSenhaHash]) AS [password_hash],t.[UsuTrocaSenhaObrigatoria] AS [password_change_required],t.[UsuSenhaTemporariaExpiraEm] AS [temporary_password_expires_at] FROM [app_auth].[USUARIOS] t) original ORDER BY original.[id] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "old": "dbo.APPCHKACO",
+    "target": "app.CHECKLIST_PROVIDENCIAS",
+    "before": "SELECT * FROM (SELECT t.[ChkId] AS [ChkId],t.[PerChave] AS [PerChave],t.[AcoObs] AS [AcoObs],t.[AcoOperador] AS [AcoOperador],t.[AcoUsuId] AS [AcoUsuId],t.[AcoDat] AS [AcoDat],t.[AcoDatTxt] AS [AcoDatTxt] FROM [dbo].[APPCHKACO] t) original ORDER BY original.[ChkId],original.[PerChave] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT t.[ChkId] AS [ChkId],CONVERT(nvarchar(max),t.[CprPerguntaChave]) AS [PerChave],CONVERT(nvarchar(max),t.[CprObservacoes]) AS [AcoObs],CONVERT(nvarchar(max),t.[CprResponsavelNome]) AS [AcoOperador],t.[CprResponsavelId] AS [AcoUsuId],t.[CprResolvidoEm] AS [AcoDat],CONVERT(nvarchar(max),t.[CprDataOriginal]) AS [AcoDatTxt] FROM [app].[CHECKLIST_PROVIDENCIAS] t) original ORDER BY original.[ChkId],original.[PerChave] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "old": "dbo.APPCHKPER",
+    "target": "app.CHECKLIST_PERGUNTAS",
+    "before": "SELECT * FROM (SELECT t.[FroId] AS [FroId],t.[ChkVer] AS [ChkVer],t.[IteSeq] AS [IteSeq],t.[PerId] AS [PerId],t.[PerTexto] AS [PerTexto] FROM [dbo].[APPCHKPER] t) original ORDER BY original.[FroId],original.[ChkVer],original.[IteSeq] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT f.FroCodApp AS [FroId],t.[CmoVersao] AS [ChkVer],t.[CpeOrdem] AS [IteSeq],CONVERT(nvarchar(max),t.[CpePerguntaId]) AS [PerId],CONVERT(nvarchar(max),t.[CpeTexto]) AS [PerTexto] FROM [app].[CHECKLIST_PERGUNTAS] t LEFT JOIN app.FROTAS f ON f.FroId=t.[FroId]) original ORDER BY original.[FroId],original.[ChkVer],original.[IteSeq] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "old": "dbo.APPCHKRES",
+    "target": "app.CHECKLIST_RESPOSTAS",
+    "before": "SELECT * FROM (SELECT t.[ChkId] AS [ChkId],t.[IteSeq] AS [IteSeq],t.[ResId] AS [ResId],t.[PerId] AS [PerId],t.[PerTexto] AS [PerTexto],t.[ResSituacao] AS [ResSituacao] FROM [dbo].[APPCHKRES] t) original ORDER BY original.[ChkId],original.[IteSeq] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT t.[ChkId] AS [ChkId],t.[CreOrdem] AS [IteSeq],CONVERT(nvarchar(max),t.[CreRespostaIdLegado]) AS [ResId],CONVERT(nvarchar(max),t.[CrePerguntaId]) AS [PerId],CONVERT(nvarchar(max),t.[CrePerguntaTexto]) AS [PerTexto],CONVERT(nvarchar(max),t.[CreSituacao]) AS [ResSituacao] FROM [app].[CHECKLIST_RESPOSTAS] t) original ORDER BY original.[ChkId],original.[IteSeq] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "old": "dbo.APPENVAVI",
+    "target": "private.ENVIOS_AVISOS",
+    "before": "SELECT * FROM (SELECT t.[UsuId] AS [UsuId],t.[EnvId] AS [EnvId],t.[IteSeq] AS [IteSeq],t.[AviCodigo] AS [AviCodigo] FROM [dbo].[APPENVAVI] t) original ORDER BY original.[UsuId],original.[EnvId],original.[IteSeq] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT t.[UsuId] AS [UsuId],t.[EnvComandoId] AS [EnvId],t.[EavOrdem] AS [IteSeq],CONVERT(nvarchar(max),t.[EavCodigo]) AS [AviCodigo] FROM [private].[ENVIOS_AVISOS] t) original ORDER BY original.[UsuId],original.[EnvId],original.[IteSeq] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "old": "dbo.APPFROSIM",
+    "target": "app.FROTAS_MEDIDORES_SIMULADOS",
+    "before": "SELECT * FROM (SELECT t.[FroId] AS [FroId],t.[IteSeq] AS [IteSeq],t.[SimMed] AS [SimMed] FROM [dbo].[APPFROSIM] t) original ORDER BY original.[FroId],original.[IteSeq] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT f.FroCodApp AS [FroId],t.[FmsOrdem] AS [IteSeq],CONVERT(nvarchar(max),t.[FmsMedidor]) AS [SimMed] FROM [app].[FROTAS_MEDIDORES_SIMULADOS] t LEFT JOIN app.FROTAS f ON f.FroId=t.[FroId]) original ORDER BY original.[FroId],original.[IteSeq] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "old": "private.diesel_devices",
+    "target": "private.DISPOSITIVOS",
+    "before": "SELECT * FROM (SELECT t.[user_id] AS [user_id],t.[device_id] AS [device_id],t.[email] AS [email],t.[token_hash] AS [token_hash],t.[expires_at] AS [expires_at] FROM [private].[diesel_devices] t) original ORDER BY original.[user_id],original.[device_id] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT t.[UsuId] AS [user_id],t.[DisDispositivoId] AS [device_id],CONVERT(nvarchar(max),t.[DisEmail]) AS [email],t.[DisTokenHash] AS [token_hash],t.[DisExpiraEm] AS [expires_at] FROM [private].[DISPOSITIVOS] t) original ORDER BY original.[user_id],original.[device_id] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "old": "private.diesel_occurrence_photos",
+    "target": "private.OCORRENCIAS_FOTOS_LEGADO",
+    "before": "SELECT * FROM (SELECT t.[operation_id] AS [operation_id],t.[data_url] AS [data_url] FROM [private].[diesel_occurrence_photos] t) original ORDER BY original.[operation_id] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT t.[MovId] AS [operation_id],CONVERT(nvarchar(max),t.[ArqConteudoLegado]) AS [data_url] FROM [private].[OCORRENCIAS_FOTOS_LEGADO] t) original ORDER BY original.[operation_id] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "old": "private.login_attempts",
+    "target": "private.TENTATIVAS_LOGIN",
+    "before": "SELECT * FROM (SELECT t.[bucket] AS [bucket],t.[window_start] AS [window_start],t.[attempts] AS [attempts] FROM [private].[login_attempts] t) original ORDER BY original.[bucket] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT CONVERT(nvarchar(max),t.[TlgChaveControle]) AS [bucket],t.[TlgJanelaInicioEm] AS [window_start],t.[TlgTentativas] AS [attempts] FROM [private].[TENTATIVAS_LOGIN] t) original ORDER BY original.[bucket] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "old": "private.record_control_audit",
+    "target": "private.REGISTROS_AUDITORIA",
+    "before": "SELECT * FROM (SELECT t.[id] AS [id],t.[record_id] AS [record_id],t.[kind] AS [kind],t.[action] AS [action],t.[reason] AS [reason],t.[actor_id] AS [actor_id],t.[actor_name] AS [actor_name],t.[created_at] AS [created_at] FROM [private].[record_control_audit] t) original ORDER BY original.[id] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT t.[AudId] AS [id],t.[AudRegistroId] AS [record_id],CONVERT(nvarchar(max),t.[AudTipo]) AS [kind],CONVERT(nvarchar(max),t.[AudAcao]) AS [action],CONVERT(nvarchar(max),t.[AudMotivo]) AS [reason],t.[AudAutorId] AS [actor_id],CONVERT(nvarchar(max),t.[AudAutorNome]) AS [actor_name],t.[AudCapturadoEm] AS [created_at] FROM [private].[REGISTROS_AUDITORIA] t) original ORDER BY original.[id] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "old": "private.reference_corrections",
+    "target": "private.MEDIDORES_CORRECOES",
+    "before": "SELECT * FROM (SELECT t.[id] AS [id],t.[kind] AS [kind],t.[fleet_code] AS [fleet_code],t.[local_code] AS [local_code],t.[material_code] AS [material_code],t.[reason] AS [reason],t.[actor_id] AS [actor_id],t.[actor_name] AS [actor_name],t.[before_version] AS [before_version],t.[after_version] AS [after_version],t.[created_at] AS [created_at],t.[CorAntExiste] AS [CorAntExiste],t.[CorAntKm] AS [CorAntKm],t.[CorAntMot] AS [CorAntMot],t.[CorAntEle] AS [CorAntEle],t.[CorAntLoc] AS [CorAntLoc],t.[CorAntOri] AS [CorAntOri],t.[CorAntDat] AS [CorAntDat],t.[CorAntDatTxt] AS [CorAntDatTxt],t.[CorPosExiste] AS [CorPosExiste],t.[CorPosKm] AS [CorPosKm],t.[CorPosMot] AS [CorPosMot],t.[CorPosEle] AS [CorPosEle],t.[CorPosLoc] AS [CorPosLoc],t.[CorPosOri] AS [CorPosOri],t.[CorPosDat] AS [CorPosDat],t.[CorPosDatTxt] AS [CorPosDatTxt] FROM [private].[reference_corrections] t) original ORDER BY original.[id] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT t.[CorId] AS [id],t.[CorTipo] AS [kind],f.FroCodApp AS [fleet_code],CONVERT(nvarchar(max),t.[CorLocalCodigoApp]) AS [local_code],CONVERT(nvarchar(max),t.[CorMaterialCodigoApp]) AS [material_code],CONVERT(nvarchar(max),t.[CorMotivo]) AS [reason],t.[CorAutorId] AS [actor_id],CONVERT(nvarchar(max),t.[CorAutorNome]) AS [actor_name],t.[CorVersaoAnterior] AS [before_version],t.[CorVersaoPosterior] AS [after_version],t.[CorCapturadoEm] AS [created_at],t.[CorAntExiste] AS [CorAntExiste],t.[CorAntKm] AS [CorAntKm],t.[CorAntMot] AS [CorAntMot],t.[CorAntEle] AS [CorAntEle],t.[CorAntLoc] AS [CorAntLoc],CONVERT(nvarchar(max),t.[CorAntOri]) AS [CorAntOri],t.[CorAntDat] AS [CorAntDat],CONVERT(nvarchar(max),t.[CorAntDatTxt]) AS [CorAntDatTxt],t.[CorPosExiste] AS [CorPosExiste],t.[CorPosKm] AS [CorPosKm],t.[CorPosMot] AS [CorPosMot],t.[CorPosEle] AS [CorPosEle],t.[CorPosLoc] AS [CorPosLoc],CONVERT(nvarchar(max),t.[CorPosOri]) AS [CorPosOri],t.[CorPosDat] AS [CorPosDat],CONVERT(nvarchar(max),t.[CorPosDatTxt]) AS [CorPosDatTxt] FROM [private].[MEDIDORES_CORRECOES] t LEFT JOIN app.FROTAS f ON f.FroId=t.[FroId]) original ORDER BY original.[id] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "old": "private.removed_members",
+    "target": "private.USUARIOS_REMOVIDOS",
+    "before": "SELECT * FROM (SELECT t.[email] AS [email],t.[removed_at] AS [removed_at],t.[removed_by] AS [removed_by],t.[removed_by_name] AS [removed_by_name],t.[MemRemExiste] AS [MemRemExiste],t.[MemRemId] AS [MemRemId],t.[MemRemNome] AS [MemRemNome],t.[MemRemEmail] AS [MemRemEmail],t.[MemRemUsuario] AS [MemRemUsuario],t.[MemRemPerfil] AS [MemRemPerfil],t.[MemRemEstado] AS [MemRemEstado],t.[MemRemAcao] AS [MemRemAcao],t.[MemRemRemovido] AS [MemRemRemovido],t.[MemRemPermAbas] AS [MemRemPermAbas],t.[MemRemPermTrans] AS [MemRemPermTrans],t.[MemRemPermChk] AS [MemRemPermChk],t.[MemRemPermOcor] AS [MemRemPermOcor],t.[MemRemPermExiste] AS [MemRemPermExiste] FROM [private].[removed_members] t) original ORDER BY original.[email] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT CONVERT(nvarchar(max),t.[UreEmail]) AS [email],t.[UreRemovidoEm] AS [removed_at],t.[UreRemovidoPorId] AS [removed_by],CONVERT(nvarchar(max),t.[UreRemovidoPorNome]) AS [removed_by_name],t.[UreHistoricoExiste] AS [MemRemExiste],t.[UreHistoricoId] AS [MemRemId],CONVERT(nvarchar(max),t.[UreHistoricoNome]) AS [MemRemNome],CONVERT(nvarchar(max),t.[UreHistoricoEmail]) AS [MemRemEmail],CONVERT(nvarchar(max),t.[UreHistoricoUsuario]) AS [MemRemUsuario],CONVERT(nvarchar(max),t.[UreHistoricoPerfil]) AS [MemRemPerfil],CONVERT(nvarchar(max),t.[UreHistoricoEstado]) AS [MemRemEstado],CONVERT(nvarchar(max),t.[UreHistoricoAcao]) AS [MemRemAcao],t.[UreHistoricoRemovido] AS [MemRemRemovido],t.[UreHistoricoPermAbas] AS [MemRemPermAbas],t.[UreHistoricoPermTrans] AS [MemRemPermTrans],t.[UreHistoricoPermChk] AS [MemRemPermChk],t.[UreHistoricoPermOcor] AS [MemRemPermOcor],t.[UreHistoricoPermExiste] AS [MemRemPermExiste] FROM [private].[USUARIOS_REMOVIDOS] t) original ORDER BY original.[email] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "old": "private.submissions",
+    "target": "private.ENVIOS_RECIBOS",
+    "before": "SELECT * FROM (SELECT t.[user_id] AS [user_id],t.[submission_id] AS [submission_id],t.[operation_id] AS [operation_id],t.[kind] AS [kind],t.[normalization_version] AS [normalization_version],t.[command_digest] AS [command_digest],t.[received_at] AS [received_at],t.[EnvAviExiste] AS [EnvAviExiste] FROM [private].[submissions] t) original ORDER BY original.[user_id],original.[submission_id] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT t.[UsuId] AS [user_id],t.[EnvComandoId] AS [submission_id],t.[EnvOperacaoId] AS [operation_id],t.[EnvTipo] AS [kind],t.[EnvNormalizacaoVersao] AS [normalization_version],t.[EnvComandoDigest] AS [command_digest],t.[EnvRecebidoEm] AS [received_at],t.[EnvAvisosInformados] AS [EnvAviExiste] FROM [private].[ENVIOS_RECIBOS] t) original ORDER BY original.[user_id],original.[submission_id] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  },
+  {
+    "old": "private.user_access_audit",
+    "target": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "before": "SELECT * FROM (SELECT t.[id] AS [id],t.[email] AS [email],t.[actor_id] AS [actor_id],t.[actor_name] AS [actor_name],t.[created_at] AS [created_at],t.[AcsAntExiste] AS [AcsAntExiste],t.[AcsAntId] AS [AcsAntId],t.[AcsAntNome] AS [AcsAntNome],t.[AcsAntEmail] AS [AcsAntEmail],t.[AcsAntUsuario] AS [AcsAntUsuario],t.[AcsAntPerfil] AS [AcsAntPerfil],t.[AcsAntEstado] AS [AcsAntEstado],t.[AcsAntAcao] AS [AcsAntAcao],t.[AcsAntRemovido] AS [AcsAntRemovido],t.[AcsAntPermAbas] AS [AcsAntPermAbas],t.[AcsAntPermTrans] AS [AcsAntPermTrans],t.[AcsAntPermChk] AS [AcsAntPermChk],t.[AcsAntPermOcor] AS [AcsAntPermOcor],t.[AcsAntPermExiste] AS [AcsAntPermExiste],t.[AcsPosExiste] AS [AcsPosExiste],t.[AcsPosId] AS [AcsPosId],t.[AcsPosNome] AS [AcsPosNome],t.[AcsPosEmail] AS [AcsPosEmail],t.[AcsPosUsuario] AS [AcsPosUsuario],t.[AcsPosPerfil] AS [AcsPosPerfil],t.[AcsPosEstado] AS [AcsPosEstado],t.[AcsPosAcao] AS [AcsPosAcao],t.[AcsPosRemovido] AS [AcsPosRemovido],t.[AcsPosPermAbas] AS [AcsPosPermAbas],t.[AcsPosPermTrans] AS [AcsPosPermTrans],t.[AcsPosPermChk] AS [AcsPosPermChk],t.[AcsPosPermOcor] AS [AcsPosPermOcor],t.[AcsPosPermExiste] AS [AcsPosPermExiste] FROM [private].[user_access_audit] t) original ORDER BY original.[id] FOR JSON PATH,INCLUDE_NULL_VALUES",
+    "after": "SELECT * FROM (SELECT t.[AuaId] AS [id],CONVERT(nvarchar(max),t.[AuaEmail]) AS [email],t.[AuaAutorId] AS [actor_id],CONVERT(nvarchar(max),t.[AuaAutorNome]) AS [actor_name],t.[AuaCapturadoEm] AS [created_at],t.[AuaAntExiste] AS [AcsAntExiste],t.[AuaAntId] AS [AcsAntId],CONVERT(nvarchar(max),t.[AuaAntNome]) AS [AcsAntNome],CONVERT(nvarchar(max),t.[AuaAntEmail]) AS [AcsAntEmail],CONVERT(nvarchar(max),t.[AuaAntUsuario]) AS [AcsAntUsuario],CONVERT(nvarchar(max),t.[AuaAntPerfil]) AS [AcsAntPerfil],CONVERT(nvarchar(max),t.[AuaAntEstado]) AS [AcsAntEstado],CONVERT(nvarchar(max),t.[AuaAntAcao]) AS [AcsAntAcao],t.[AuaAntRemovido] AS [AcsAntRemovido],t.[AuaAntPermAbas] AS [AcsAntPermAbas],t.[AuaAntPermTrans] AS [AcsAntPermTrans],t.[AuaAntPermChk] AS [AcsAntPermChk],t.[AuaAntPermOcor] AS [AcsAntPermOcor],t.[AuaAntPermExiste] AS [AcsAntPermExiste],t.[AuaPosExiste] AS [AcsPosExiste],t.[AuaPosId] AS [AcsPosId],CONVERT(nvarchar(max),t.[AuaPosNome]) AS [AcsPosNome],CONVERT(nvarchar(max),t.[AuaPosEmail]) AS [AcsPosEmail],CONVERT(nvarchar(max),t.[AuaPosUsuario]) AS [AcsPosUsuario],CONVERT(nvarchar(max),t.[AuaPosPerfil]) AS [AcsPosPerfil],CONVERT(nvarchar(max),t.[AuaPosEstado]) AS [AcsPosEstado],CONVERT(nvarchar(max),t.[AuaPosAcao]) AS [AcsPosAcao],t.[AuaPosRemovido] AS [AcsPosRemovido],t.[AuaPosPermAbas] AS [AcsPosPermAbas],t.[AuaPosPermTrans] AS [AcsPosPermTrans],t.[AuaPosPermChk] AS [AcsPosPermChk],t.[AuaPosPermOcor] AS [AcsPosPermOcor],t.[AuaPosPermExiste] AS [AcsPosPermExiste] FROM [private].[USUARIOS_ACESSOS_AUDITORIA] t) original ORDER BY original.[id] FOR JSON PATH,INCLUDE_NULL_VALUES"
+  }
+]

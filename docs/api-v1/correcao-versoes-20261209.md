@@ -1,3 +1,5 @@
+> **Estrutura padronizada aplicada em 10/12/2026:** consulte a [persistência atual](persistencia-20261210.md) e o [mapa aplicado de 270 colunas](mapeamento-persistencia-20261210.csv). Os nomes anteriores neste documento são históricos.
+
 # Correções de medidores — atualização de 09/12/2026
 
 ## Estado aplicado

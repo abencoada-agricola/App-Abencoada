@@ -1,3 +1,5 @@
+> **Estrutura padronizada aplicada em 10/12/2026:** consulte a [persistência atual](persistencia-20261210.md) e o [mapa aplicado de 270 colunas](mapeamento-persistencia-20261210.csv). Os nomes anteriores neste documento são históricos.
+
 > Atualização de 09/12/2026: a regra de versões da auditoria foi corrigida e as seis fotos legadas foram retiradas do SQL. Consulte o [adendo vigente](correcao-versoes-20261209.md). O conteúdo datado de 08/12 abaixo é histórico.
 
 ## Manual atualizado do banco — 08/12/2026

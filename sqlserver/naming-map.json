@@ -1,0 +1,2154 @@
+[
+  {
+    "table": "app.diesel_checklist_templates",
+    "column": "fleet",
+    "target_table": "app.CHECKLIST_MODELOS",
+    "target_column": "FroId",
+    "target_type": "int",
+    "purpose": "Código textual da frota do aplicativo."
+  },
+  {
+    "table": "app.diesel_checklist_templates",
+    "column": "version",
+    "target_table": "app.CHECKLIST_MODELOS",
+    "target_column": "CmoVersao",
+    "target_type": "int",
+    "purpose": "Versão do questionário; deve ser positiva."
+  },
+  {
+    "table": "app.diesel_checklist_templates",
+    "column": "created_at",
+    "target_table": "app.CHECKLIST_MODELOS",
+    "target_column": "CmoCriadoEm",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora de criação/captura do registro; preservar o fuso e a origem da captura."
+  },
+  {
+    "table": "app.diesel_checklist_templates",
+    "column": "created_by",
+    "target_table": "app.CHECKLIST_MODELOS",
+    "target_column": "CmoCriadorId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do responsável pela criação da versão."
+  },
+  {
+    "table": "app.diesel_checklist_templates",
+    "column": "ChkPerExiste",
+    "target_table": "app.CHECKLIST_MODELOS",
+    "target_column": "CmoPerguntasInformadas",
+    "target_type": "bit",
+    "purpose": "1 quando a coleção original existe, inclusive vazia; 0 quando ausente. A API deve informar o indicador ao inserir o cabeçalho."
+  },
+  {
+    "table": "app.diesel_checklists",
+    "column": "id",
+    "target_table": "app.CHECKLISTS",
+    "target_column": "ChkId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do checklist respondido."
+  },
+  {
+    "table": "app.diesel_checklists",
+    "column": "fleet",
+    "target_table": "app.CHECKLISTS",
+    "target_column": "FroId",
+    "target_type": "int",
+    "purpose": "Código textual da frota do aplicativo."
+  },
+  {
+    "table": "app.diesel_checklists",
+    "column": "template_version",
+    "target_table": "app.CHECKLISTS",
+    "target_column": "CmoVersao",
+    "target_type": "int",
+    "purpose": "Versão exata do questionário respondido."
+  },
+  {
+    "table": "app.diesel_checklists",
+    "column": "user_id",
+    "target_table": "app.CHECKLISTS",
+    "target_column": "UsuId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do usuário autor ou titular. A API deve obter a identidade da autenticação, não confiar no autor enviado pelo cliente."
+  },
+  {
+    "table": "app.diesel_checklists",
+    "column": "operator",
+    "target_table": "app.CHECKLISTS",
+    "target_column": "ChkOperadorNome",
+    "target_type": "nvarchar(120)",
+    "purpose": "Nome do operador preservado no registro histórico."
+  },
+  {
+    "table": "app.diesel_checklists",
+    "column": "created_at",
+    "target_table": "app.CHECKLISTS",
+    "target_column": "ChkCapturadoEm",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora de criação/captura do registro; preservar o fuso e a origem da captura."
+  },
+  {
+    "table": "app.diesel_checklists",
+    "column": "received_at",
+    "target_table": "app.CHECKLISTS",
+    "target_column": "ChkRecebidoEm",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora em que o servidor recebeu o registro."
+  },
+  {
+    "table": "app.diesel_checklists",
+    "column": "grade",
+    "target_table": "app.CHECKLISTS",
+    "target_column": "ChkClassificacao",
+    "target_type": "nvarchar(50)",
+    "purpose": "Classificação do checklist. O SQL aceita PERFEITO, ATENCAO ou CRITICO."
+  },
+  {
+    "table": "app.diesel_checklists",
+    "column": "ChkResExiste",
+    "target_table": "app.CHECKLISTS",
+    "target_column": "ChkRespostasInformadas",
+    "target_type": "bit",
+    "purpose": "1 quando a coleção original existe, inclusive vazia; 0 quando ausente. A API deve informar o indicador ao inserir o cabeçalho."
+  },
+  {
+    "table": "app.diesel_checklists",
+    "column": "ChkAcoExiste",
+    "target_table": "app.CHECKLISTS",
+    "target_column": "ChkProvidenciasInformadas",
+    "target_type": "bit",
+    "purpose": "1 quando a coleção original existe, inclusive vazia; 0 quando ausente. A API deve informar o indicador ao inserir o cabeçalho."
+  },
+  {
+    "table": "app.diesel_locations",
+    "column": "local_code",
+    "target_table": "app.LOCAIS_MATERIAIS",
+    "target_column": "LomLocalCodigoApp",
+    "target_type": "nvarchar(320)",
+    "purpose": "Código textual do local; os CHECKs de cadastro exigem código numérico de até 30 caracteres."
+  },
+  {
+    "table": "app.diesel_locations",
+    "column": "material_code",
+    "target_table": "app.LOCAIS_MATERIAIS",
+    "target_column": "LomMaterialCodigoApp",
+    "target_type": "nvarchar(320)",
+    "purpose": "Código textual do material; os CHECKs de cadastro exigem código numérico de até 30 caracteres."
+  },
+  {
+    "table": "app.diesel_locations",
+    "column": "name",
+    "target_table": "app.LOCAIS_MATERIAIS",
+    "target_column": "LomNome",
+    "target_type": "nvarchar(120)",
+    "purpose": "Nome ou descrição do cadastro."
+  },
+  {
+    "table": "app.diesel_locations",
+    "column": "material_name",
+    "target_table": "app.LOCAIS_MATERIAIS",
+    "target_column": "LomMaterialDescricao",
+    "target_type": "nvarchar(max)",
+    "purpose": "Descrição do material associada ao cadastro."
+  },
+  {
+    "table": "app.diesel_locations",
+    "column": "last_meter",
+    "target_table": "app.LOCAIS_MATERIAIS",
+    "target_column": "LomRegistradoraLeitura",
+    "target_type": "decimal(28,8)",
+    "purpose": "Leitura atual da registradora do par local/material."
+  },
+  {
+    "table": "app.diesel_locations",
+    "column": "updated_at",
+    "target_table": "app.LOCAIS_MATERIAIS",
+    "target_column": "LomAtualizadoEm",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora da atualização; a API deve definir quando atualizar, pois DEFAULT não é atualização automática."
+  },
+  {
+    "table": "app.diesel_locations",
+    "column": "last_verified_meter",
+    "target_table": "app.LOCAIS_MATERIAIS",
+    "target_column": "LomRegistradoraConferida",
+    "target_type": "decimal(28,8)",
+    "purpose": "Última leitura verificada preservada pela trigger de registradora."
+  },
+  {
+    "table": "app.diesel_locations",
+    "column": "is_test",
+    "target_table": "app.LOCAIS_MATERIAIS",
+    "target_column": "LomTeste",
+    "target_type": "bit",
+    "purpose": "Indicador de contexto de teste. Não promover referências ou movimentos de teste a dados oficiais."
+  },
+  {
+    "table": "app.diesel_locations",
+    "column": "simulated_meter",
+    "target_table": "app.LOCAIS_MATERIAIS",
+    "target_column": "LomMedidorSimulado",
+    "target_type": "bit",
+    "purpose": "Indica comportamento de registradora simulada no aplicativo."
+  },
+  {
+    "table": "app.diesel_locations",
+    "column": "reference_version",
+    "target_table": "app.LOCAIS_MATERIAIS",
+    "target_column": "LomVersaoReferencia",
+    "target_type": "bigint",
+    "purpose": "Versão monotônica da referência para controle de concorrência. Ler a versão final após as triggers."
+  },
+  {
+    "table": "app.diesel_materials",
+    "column": "material_code",
+    "target_table": "app.MATERIAIS",
+    "target_column": "MatMaterialCodigoApp",
+    "target_type": "nvarchar(320)",
+    "purpose": "Código textual do material; os CHECKs de cadastro exigem código numérico de até 30 caracteres."
+  },
+  {
+    "table": "app.diesel_materials",
+    "column": "material_name",
+    "target_table": "app.MATERIAIS",
+    "target_column": "MatMaterialDescricao",
+    "target_type": "nvarchar(max)",
+    "purpose": "Descrição do material associada ao cadastro."
+  },
+  {
+    "table": "app.diesel_operations",
+    "column": "id",
+    "target_table": "app.MOVIMENTOS",
+    "target_column": "MovId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do movimento de transferência ou ocorrência."
+  },
+  {
+    "table": "app.diesel_operations",
+    "column": "user_id",
+    "target_table": "app.MOVIMENTOS",
+    "target_column": "UsuId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do usuário autor ou titular. A API deve obter a identidade da autenticação, não confiar no autor enviado pelo cliente."
+  },
+  {
+    "table": "app.diesel_operations",
+    "column": "operator",
+    "target_table": "app.MOVIMENTOS",
+    "target_column": "MovOperadorNome",
+    "target_type": "nvarchar(120)",
+    "purpose": "Nome do operador preservado no registro histórico."
+  },
+  {
+    "table": "app.diesel_operations",
+    "column": "kind",
+    "target_table": "app.MOVIMENTOS",
+    "target_column": "MovTipo",
+    "target_type": "varchar(50)",
+    "purpose": "Tipo físico de operação desta tabela: transfer ou occurrence."
+  },
+  {
+    "table": "app.diesel_operations",
+    "column": "local_code",
+    "target_table": "app.MOVIMENTOS",
+    "target_column": "MovLocalCodigoApp",
+    "target_type": "nvarchar(320)",
+    "purpose": "Código textual do local; os CHECKs de cadastro exigem código numérico de até 30 caracteres."
+  },
+  {
+    "table": "app.diesel_operations",
+    "column": "material_code",
+    "target_table": "app.MOVIMENTOS",
+    "target_column": "MovMaterialCodigoApp",
+    "target_type": "nvarchar(320)",
+    "purpose": "Código textual do material; os CHECKs de cadastro exigem código numérico de até 30 caracteres."
+  },
+  {
+    "table": "app.diesel_operations",
+    "column": "destination",
+    "target_table": "app.MOVIMENTOS",
+    "target_column": "MovDestinoCodigoApp",
+    "target_type": "nvarchar(320)",
+    "purpose": "Código do local de destino da transferência."
+  },
+  {
+    "table": "app.diesel_operations",
+    "column": "notes",
+    "target_table": "app.MOVIMENTOS",
+    "target_column": "MovObservacoes",
+    "target_type": "nvarchar(2000)",
+    "purpose": "Observações do registro; conferir os limites da tabela e do contrato HTTP."
+  },
+  {
+    "table": "app.diesel_operations",
+    "column": "created_at",
+    "target_table": "app.MOVIMENTOS",
+    "target_column": "MovCapturadoEm",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora de criação/captura do registro; preservar o fuso e a origem da captura."
+  },
+  {
+    "table": "app.diesel_operations",
+    "column": "received_at",
+    "target_table": "app.MOVIMENTOS",
+    "target_column": "MovRecebidoEm",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora em que o servidor recebeu o registro."
+  },
+  {
+    "table": "app.diesel_operations",
+    "column": "recorder_start",
+    "target_table": "app.MOVIMENTOS",
+    "target_column": "MovRegistradoraInicial",
+    "target_type": "decimal(28,8)",
+    "purpose": "Leitura inicial da registradora no movimento."
+  },
+  {
+    "table": "app.diesel_operations",
+    "column": "recorder_end",
+    "target_table": "app.MOVIMENTOS",
+    "target_column": "MovRegistradoraFinal",
+    "target_type": "decimal(28,8)",
+    "purpose": "Leitura final da registradora no movimento."
+  },
+  {
+    "table": "app.diesel_operations",
+    "column": "recorder_liters",
+    "target_table": "app.MOVIMENTOS",
+    "target_column": "MovLitrosTransferidos",
+    "target_type": "decimal(28,8)",
+    "purpose": "Volume calculado da transferência. O CHECK exige igualdade com recorder_end menos recorder_start."
+  },
+  {
+    "table": "app.diesel_operations",
+    "column": "has_photo",
+    "target_table": "app.MOVIMENTOS",
+    "target_column": "MovTemFoto",
+    "target_type": "bit",
+    "purpose": "Indica foto associada à ocorrência; conferir o vínculo com private.diesel_occurrence_photos."
+  },
+  {
+    "table": "app.diesel_operations",
+    "column": "is_test",
+    "target_table": "app.MOVIMENTOS",
+    "target_column": "MovTeste",
+    "target_type": "bit",
+    "purpose": "Indicador de contexto de teste. Não promover referências ou movimentos de teste a dados oficiais."
+  },
+  {
+    "table": "app.diesel_operations",
+    "column": "removed_at",
+    "target_table": "app.MOVIMENTOS",
+    "target_column": "MovRemovidoEm",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora da remoção lógica."
+  },
+  {
+    "table": "app.diesel_operations",
+    "column": "removed_by",
+    "target_table": "app.MOVIMENTOS",
+    "target_column": "MovRemovidoPorId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do responsável pela remoção."
+  },
+  {
+    "table": "app.diesel_operations",
+    "column": "removed_by_name",
+    "target_table": "app.MOVIMENTOS",
+    "target_column": "MovRemovidoPorNome",
+    "target_type": "nvarchar(120)",
+    "purpose": "Nome do responsável preservado na remoção."
+  },
+  {
+    "table": "app.diesel_operations",
+    "column": "removal_reason",
+    "target_table": "app.MOVIMENTOS",
+    "target_column": "MovMotivoRemocao",
+    "target_type": "nvarchar(1000)",
+    "purpose": "Motivo da remoção lógica."
+  },
+  {
+    "table": "app.diesel_operations",
+    "column": "fleet",
+    "target_table": "app.MOVIMENTOS",
+    "target_column": "FroId",
+    "target_type": "int",
+    "purpose": "Código textual da frota do aplicativo."
+  },
+  {
+    "table": "app.fleets",
+    "column": "id",
+    "target_table": "app.FROTAS",
+    "target_column": "FroId",
+    "target_type": "int",
+    "purpose": "Código textual e chave primária da frota no app. Não substituir por um número de ERP sem uma tabela de correspondência."
+  },
+  {
+    "table": "app.fleets",
+    "column": "name",
+    "target_table": "app.FROTAS",
+    "target_column": "FroNome",
+    "target_type": "nvarchar(50)",
+    "purpose": "Nome ou descrição do cadastro."
+  },
+  {
+    "table": "app.fleets",
+    "column": "type",
+    "target_table": "app.FROTAS",
+    "target_column": "FroTipo",
+    "target_type": "varchar(15)",
+    "purpose": "Tipo de veículo utilizado pelas regras de medidor; a trigger diferencia Trator e Colhedora dos demais tipos."
+  },
+  {
+    "table": "app.fleets",
+    "column": "active",
+    "target_table": "app.FROTAS",
+    "target_column": "FroAtivo",
+    "target_type": "bit",
+    "purpose": "Situação de disponibilidade da frota no aplicativo."
+  },
+  {
+    "table": "app.fleets",
+    "column": "model",
+    "target_table": "app.FROTAS",
+    "target_column": "FroModeloDescricao",
+    "target_type": "nvarchar(120)",
+    "purpose": "Descrição de modelo no aplicativo; não é automaticamente MODELO.ModCod."
+  },
+  {
+    "table": "app.fleets",
+    "column": "tank_capacity",
+    "target_table": "app.FROTAS",
+    "target_column": "FroTanqueLitros",
+    "target_type": "decimal(28,8)",
+    "purpose": "Capacidade do tanque em litros; pode ser desconhecida. O CHECK limita valores informados a mais de zero e até 100000."
+  },
+  {
+    "table": "app.fleets",
+    "column": "is_test",
+    "target_table": "app.FROTAS",
+    "target_column": "FroTeste",
+    "target_type": "bit",
+    "purpose": "Indicador de contexto de teste. Não promover referências ou movimentos de teste a dados oficiais."
+  },
+  {
+    "table": "app.fleets",
+    "column": "reference_version",
+    "target_table": "app.FROTAS",
+    "target_column": "FroVersaoReferencia",
+    "target_type": "bigint",
+    "purpose": "Versão monotônica da referência para controle de concorrência. Ler a versão final após as triggers."
+  },
+  {
+    "table": "app.fleets",
+    "column": "FroMedExiste",
+    "target_table": "app.FROTAS",
+    "target_column": "FroMedExiste",
+    "target_type": "bit",
+    "purpose": "1 quando o estado anteriormente guardado em meter_fields existe; 0 quando era ausente. Campo obrigatório sem DEFAULT."
+  },
+  {
+    "table": "app.fleets",
+    "column": "FroMedKm",
+    "target_table": "app.FROTAS",
+    "target_column": "FroMedKm",
+    "target_type": "bit",
+    "purpose": "Habilita a leitura de quilometragem neste conjunto."
+  },
+  {
+    "table": "app.fleets",
+    "column": "FroMedMot",
+    "target_table": "app.FROTAS",
+    "target_column": "FroMedMot",
+    "target_type": "bit",
+    "purpose": "Habilita a leitura do horímetro do motor."
+  },
+  {
+    "table": "app.fleets",
+    "column": "FroMedEle",
+    "target_table": "app.FROTAS",
+    "target_column": "FroMedEle",
+    "target_type": "bit",
+    "purpose": "Habilita o horímetro do elevador, sujeito à regra do tipo de veículo."
+  },
+  {
+    "table": "app.fleets",
+    "column": "FroRefExiste",
+    "target_table": "app.FROTAS",
+    "target_column": "FroRefExiste",
+    "target_type": "bit",
+    "purpose": "1 quando o estado anteriormente guardado em gmais_readings existe; 0 quando era ausente. Campo obrigatório sem DEFAULT."
+  },
+  {
+    "table": "app.fleets",
+    "column": "FroRefKm",
+    "target_table": "app.FROTAS",
+    "target_column": "FroRefKm",
+    "target_type": "decimal(28,8)",
+    "purpose": "Valor de referência de quilometragem neste estado, sem substituir NULL por zero."
+  },
+  {
+    "table": "app.fleets",
+    "column": "FroRefMot",
+    "target_table": "app.FROTAS",
+    "target_column": "FroRefMot",
+    "target_type": "decimal(28,8)",
+    "purpose": "Valor de referência do horímetro do motor neste estado."
+  },
+  {
+    "table": "app.fleets",
+    "column": "FroRefEle",
+    "target_table": "app.FROTAS",
+    "target_column": "FroRefEle",
+    "target_type": "decimal(28,8)",
+    "purpose": "Valor de referência do horímetro do elevador neste estado."
+  },
+  {
+    "table": "app.fleets",
+    "column": "FroRefOri",
+    "target_table": "app.FROTAS",
+    "target_column": "FroRefOri",
+    "target_type": "nvarchar(max)",
+    "purpose": "Origem descritiva da referência; não comprova por si só que o valor foi homologado no ERP."
+  },
+  {
+    "table": "app.fleets",
+    "column": "FroRefDat",
+    "target_table": "app.FROTAS",
+    "target_column": "FroRefDat",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora tipada de recordedAt; interpretar junto ao texto original quando necessário."
+  },
+  {
+    "table": "app.fleets",
+    "column": "FroRefDatTxt",
+    "target_table": "app.FROTAS",
+    "target_column": "FroRefDatTxt",
+    "target_type": "nvarchar(128)",
+    "purpose": "Texto ISO original de recordedAt, preservando a informação recebida, inclusive data sem hora."
+  },
+  {
+    "table": "app.fleets",
+    "column": "FroSimExiste",
+    "target_table": "app.FROTAS",
+    "target_column": "FroSimExiste",
+    "target_type": "bit",
+    "purpose": "Indica a existência de simulatedFields no estado anterior; distingue ausência de um conjunto existente."
+  },
+  {
+    "table": "app.fleets",
+    "column": "FroTanExiste",
+    "target_table": "app.FROTAS",
+    "target_column": "FroTanExiste",
+    "target_type": "bit",
+    "purpose": "1 quando o estado anteriormente guardado em tank_reference existe; 0 quando era ausente. Campo obrigatório sem DEFAULT."
+  },
+  {
+    "table": "app.fleets",
+    "column": "FroTanMan",
+    "target_table": "app.FROTAS",
+    "target_column": "FroTanMan",
+    "target_type": "bit",
+    "purpose": "Indica referência de capacidade ajustada manualmente."
+  },
+  {
+    "table": "app.fleets",
+    "column": "FroTanObs",
+    "target_table": "app.FROTAS",
+    "target_column": "FroTanObs",
+    "target_type": "nvarchar(max)",
+    "purpose": "Observação ou justificativa da referência de capacidade."
+  },
+  {
+    "table": "app.fleets",
+    "column": "FroTanOri",
+    "target_table": "app.FROTAS",
+    "target_column": "FroTanOri",
+    "target_type": "nvarchar(max)",
+    "purpose": "Origem descritiva da referência; não comprova por si só que o valor foi homologado no ERP."
+  },
+  {
+    "table": "app.fleets",
+    "column": "FroTanLit",
+    "target_table": "app.FROTAS",
+    "target_column": "FroTanLit",
+    "target_type": "decimal(28,8)",
+    "purpose": "Capacidade de referência em litros; não representa capacidade de carga em kg ou m3."
+  },
+  {
+    "table": "app.fleets",
+    "column": "FroTanDat",
+    "target_table": "app.FROTAS",
+    "target_column": "FroTanDat",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora tipada de updatedAt; interpretar junto ao texto original quando necessário."
+  },
+  {
+    "table": "app.fleets",
+    "column": "FroTanDatTxt",
+    "target_table": "app.FROTAS",
+    "target_column": "FroTanDatTxt",
+    "target_type": "nvarchar(128)",
+    "purpose": "Texto ISO original de updatedAt, preservando a informação recebida, inclusive data sem hora."
+  },
+  {
+    "table": "app.fleets",
+    "column": "FroTanPes",
+    "target_table": "app.FROTAS",
+    "target_column": "FroTanPes",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora tipada de researchedAt; interpretar junto ao texto original quando necessário."
+  },
+  {
+    "table": "app.fleets",
+    "column": "FroTanPesTxt",
+    "target_table": "app.FROTAS",
+    "target_column": "FroTanPesTxt",
+    "target_type": "nvarchar(128)",
+    "purpose": "Texto ISO original de researchedAt, preservando a informação recebida, inclusive data sem hora."
+  },
+  {
+    "table": "app.members",
+    "column": "email",
+    "target_table": "app.USUARIOS_PERFIS",
+    "target_column": "PrfEmail",
+    "target_type": "nvarchar(320)",
+    "purpose": "E-mail que identifica o perfil ou a conta; não equivale ao UUID de usuário."
+  },
+  {
+    "table": "app.members",
+    "column": "name",
+    "target_table": "app.USUARIOS_PERFIS",
+    "target_column": "PrfNome",
+    "target_type": "nvarchar(120)",
+    "purpose": "Nome ou descrição do cadastro."
+  },
+  {
+    "table": "app.members",
+    "column": "role",
+    "target_table": "app.USUARIOS_PERFIS",
+    "target_column": "PrfPerfil",
+    "target_type": "nvarchar(50)",
+    "purpose": "Perfil de acesso. O SQL aceita admin ou operator."
+  },
+  {
+    "table": "app.members",
+    "column": "username",
+    "target_table": "app.USUARIOS_PERFIS",
+    "target_column": "PrfLogin",
+    "target_type": "nvarchar(320)",
+    "purpose": "Nome de login; o CHECK exige 3 a 30 caracteres e o padrão permitido."
+  },
+  {
+    "table": "app.members",
+    "column": "UsuPermExiste",
+    "target_table": "app.USUARIOS_PERFIS",
+    "target_column": "PrfPermissoesInformadas",
+    "target_type": "bit",
+    "purpose": "1 quando o estado anteriormente guardado em permissions existe; 0 quando era ausente. Campo obrigatório sem DEFAULT."
+  },
+  {
+    "table": "app.members",
+    "column": "UsuPermAbas",
+    "target_table": "app.USUARIOS_PERFIS",
+    "target_column": "PrfPermiteAbastecimento",
+    "target_type": "bit",
+    "purpose": "Autoriza a função refuel para o usuário. O CHECK exige um bit não nulo."
+  },
+  {
+    "table": "app.members",
+    "column": "UsuPermTrans",
+    "target_table": "app.USUARIOS_PERFIS",
+    "target_column": "PrfPermiteTransferencia",
+    "target_type": "bit",
+    "purpose": "Autoriza a função transfer para o usuário. O CHECK exige um bit não nulo."
+  },
+  {
+    "table": "app.members",
+    "column": "UsuPermChk",
+    "target_table": "app.USUARIOS_PERFIS",
+    "target_column": "PrfPermiteChecklist",
+    "target_type": "bit",
+    "purpose": "Autoriza a função checklist para o usuário. O CHECK exige um bit não nulo."
+  },
+  {
+    "table": "app.members",
+    "column": "UsuPermOcor",
+    "target_table": "app.USUARIOS_PERFIS",
+    "target_column": "PrfPermiteOcorrencia",
+    "target_type": "bit",
+    "purpose": "Autoriza a função occurrence para o usuário. O CHECK exige um bit não nulo."
+  },
+  {
+    "table": "app.records",
+    "column": "id",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do registro de abastecimento. Preservar o vínculo com operation_id dos recibos."
+  },
+  {
+    "table": "app.records",
+    "column": "fleet",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "FroId",
+    "target_type": "int",
+    "purpose": "Código textual da frota do aplicativo."
+  },
+  {
+    "table": "app.records",
+    "column": "date",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaData",
+    "target_type": "date",
+    "purpose": "Data operacional do abastecimento, sem componente de hora ou fuso."
+  },
+  {
+    "table": "app.records",
+    "column": "operator",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaOperadorNome",
+    "target_type": "nvarchar(120)",
+    "purpose": "Nome do operador preservado no registro histórico."
+  },
+  {
+    "table": "app.records",
+    "column": "user_id",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "UsuId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do usuário autor ou titular. A API deve obter a identidade da autenticação, não confiar no autor enviado pelo cliente."
+  },
+  {
+    "table": "app.records",
+    "column": "engine",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaHorimetroMotor",
+    "target_type": "decimal(28,8)",
+    "purpose": "Leitura do horímetro do motor preservada no abastecimento."
+  },
+  {
+    "table": "app.records",
+    "column": "elevator",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaHorimetroElevador",
+    "target_type": "decimal(28,8)",
+    "purpose": "Leitura do horímetro do elevador preservada no abastecimento."
+  },
+  {
+    "table": "app.records",
+    "column": "km",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaQuilometragem",
+    "target_type": "decimal(28,8)",
+    "purpose": "Leitura de quilometragem preservada no abastecimento."
+  },
+  {
+    "table": "app.records",
+    "column": "start",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaInicioLegado",
+    "target_type": "decimal(28,8)",
+    "purpose": "Leitura inicial do formato legado de captura full; não confundir com recorder_start do contrato atual."
+  },
+  {
+    "table": "app.records",
+    "column": "end",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaFimLegado",
+    "target_type": "decimal(28,8)",
+    "purpose": "Leitura final do formato legado full; deve superar start quando informado."
+  },
+  {
+    "table": "app.records",
+    "column": "liters",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaLitros",
+    "target_type": "decimal(28,8)",
+    "purpose": "Quantidade abastecida em litros; maior que zero e até 1000000000."
+  },
+  {
+    "table": "app.records",
+    "column": "signature",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaAssinaturaLegada",
+    "target_type": "nvarchar(max)",
+    "purpose": "Conteúdo histórico de assinatura ou identificação; interpretar com signature_source."
+  },
+  {
+    "table": "app.records",
+    "column": "notes",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaObservacoes",
+    "target_type": "nvarchar(2000)",
+    "purpose": "Observação histórica do abastecimento, limitada a 1000 caracteres pelo CHECK."
+  },
+  {
+    "table": "app.records",
+    "column": "created_at",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaCapturadoEm",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora de criação/captura do registro; preservar o fuso e a origem da captura."
+  },
+  {
+    "table": "app.records",
+    "column": "received_at",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaRecebidoEm",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora em que o servidor recebeu o registro."
+  },
+  {
+    "table": "app.records",
+    "column": "signature_source",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaOrigemAssinaturaLegada",
+    "target_type": "nvarchar(50)",
+    "purpose": "Origem da identificação: account ou declared, com regras de user_id e submission_key."
+  },
+  {
+    "table": "app.records",
+    "column": "submission_key",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaChaveEnvioLegada",
+    "target_type": "uniqueidentifier",
+    "purpose": "Chave do fluxo legado declared. Não substituir automaticamente por submission_id de private.submissions."
+  },
+  {
+    "table": "app.records",
+    "column": "capture_mode",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaModoCapturaLegado",
+    "target_type": "nvarchar(50)",
+    "purpose": "Formato legado full ou quick; possui CHECKs próprios. Não equivale ao modo manual/recorder da API."
+  },
+  {
+    "table": "app.records",
+    "column": "previous_record_id",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaAbastecimentoAnteriorId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do registro anterior associado ao snapshot histórico; FK opcional para app.records."
+  },
+  {
+    "table": "app.records",
+    "column": "local_code",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaLocalCodigoApp",
+    "target_type": "nvarchar(320)",
+    "purpose": "Código textual do local; os CHECKs de cadastro exigem código numérico de até 30 caracteres."
+  },
+  {
+    "table": "app.records",
+    "column": "material_code",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaMaterialCodigoApp",
+    "target_type": "nvarchar(320)",
+    "purpose": "Código textual do material; os CHECKs de cadastro exigem código numérico de até 30 caracteres."
+  },
+  {
+    "table": "app.records",
+    "column": "recorder_start",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaRegistradoraInicial",
+    "target_type": "decimal(28,8)",
+    "purpose": "Leitura inicial da registradora no movimento."
+  },
+  {
+    "table": "app.records",
+    "column": "recorder_end",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaRegistradoraFinal",
+    "target_type": "decimal(28,8)",
+    "purpose": "Leitura final da registradora no movimento."
+  },
+  {
+    "table": "app.records",
+    "column": "tank_capacity_at_record",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaTanqueLitrosNaCaptura",
+    "target_type": "decimal(28,8)",
+    "purpose": "Capacidade conhecida no momento do lançamento; preservar o valor histórico."
+  },
+  {
+    "table": "app.records",
+    "column": "capacity_warning_confirmed",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaExcessoTanqueConfirmado",
+    "target_type": "bit",
+    "purpose": "Confirmação do operador para aviso de capacidade no lançamento."
+  },
+  {
+    "table": "app.records",
+    "column": "is_test",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaTeste",
+    "target_type": "bit",
+    "purpose": "Indicador de contexto de teste. Não promover referências ou movimentos de teste a dados oficiais."
+  },
+  {
+    "table": "app.records",
+    "column": "removed_at",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaRemovidoEm",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora da remoção lógica."
+  },
+  {
+    "table": "app.records",
+    "column": "removed_by",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaRemovidoPorId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do responsável pela remoção."
+  },
+  {
+    "table": "app.records",
+    "column": "removed_by_name",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaRemovidoPorNome",
+    "target_type": "nvarchar(120)",
+    "purpose": "Nome do responsável preservado na remoção."
+  },
+  {
+    "table": "app.records",
+    "column": "removal_reason",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaMotivoRemocao",
+    "target_type": "nvarchar(1000)",
+    "purpose": "Motivo da remoção lógica."
+  },
+  {
+    "table": "app.records",
+    "column": "api_mode",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaModoAbastecimento",
+    "target_type": "varchar(8)",
+    "purpose": "Modo da API para abastecimento, separado do campo legado capture_mode; mapear manual/recorder conforme o contrato."
+  },
+  {
+    "table": "app.records",
+    "column": "work_front",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaFrenteTrabalhoDescricao",
+    "target_type": "nvarchar(120)",
+    "purpose": "Descrição textual da Frente de Trabalho. Ainda não é uma chave externa do catálogo oficial do GMAIS."
+  },
+  {
+    "table": "app.records",
+    "column": "RegMedExiste",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaMedExiste",
+    "target_type": "bit",
+    "purpose": "1 quando o estado anteriormente guardado em measured_fields existe; 0 quando era ausente. Campo obrigatório sem DEFAULT."
+  },
+  {
+    "table": "app.records",
+    "column": "RegMedKm",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaMedKm",
+    "target_type": "bit",
+    "purpose": "Habilita a leitura de quilometragem neste conjunto."
+  },
+  {
+    "table": "app.records",
+    "column": "RegMedMot",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaMedMot",
+    "target_type": "bit",
+    "purpose": "Habilita a leitura do horímetro do motor."
+  },
+  {
+    "table": "app.records",
+    "column": "RegMedEle",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaMedEle",
+    "target_type": "bit",
+    "purpose": "Habilita o horímetro do elevador, sujeito à regra do tipo de veículo."
+  },
+  {
+    "table": "app.records",
+    "column": "RegAntExiste",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaAntExiste",
+    "target_type": "bit",
+    "purpose": "1 quando o estado anteriormente guardado em previous_readings existe; 0 quando era ausente. Campo obrigatório sem DEFAULT."
+  },
+  {
+    "table": "app.records",
+    "column": "RegAntKm",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaAntKm",
+    "target_type": "decimal(28,8)",
+    "purpose": "Valor de referência de quilometragem neste estado, sem substituir NULL por zero."
+  },
+  {
+    "table": "app.records",
+    "column": "RegAntMot",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaAntMot",
+    "target_type": "decimal(28,8)",
+    "purpose": "Valor de referência do horímetro do motor neste estado."
+  },
+  {
+    "table": "app.records",
+    "column": "RegAntEle",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaAntEle",
+    "target_type": "decimal(28,8)",
+    "purpose": "Valor de referência do horímetro do elevador neste estado."
+  },
+  {
+    "table": "app.records",
+    "column": "RegAntDat",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaAntDat",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora tipada de recordedAt; interpretar junto ao texto original quando necessário."
+  },
+  {
+    "table": "app.records",
+    "column": "RegAntDatTxt",
+    "target_table": "app.ABASTECIMENTOS",
+    "target_column": "AbaAntDatTxt",
+    "target_type": "nvarchar(128)",
+    "purpose": "Texto ISO original de recordedAt, preservando a informação recebida, inclusive data sem hora."
+  },
+  {
+    "table": "app.settings",
+    "column": "id",
+    "target_table": "app.CONFIGURACOES",
+    "target_column": "CfgId",
+    "target_type": "nvarchar(320)",
+    "purpose": "Identificador textual do grupo de regras; o backend anterior utiliza rules."
+  },
+  {
+    "table": "app.settings",
+    "column": "CfgExiste",
+    "target_table": "app.CONFIGURACOES",
+    "target_column": "CfgInformada",
+    "target_type": "bit",
+    "purpose": "1 quando o estado anteriormente guardado em value existe; 0 quando era ausente. Campo obrigatório sem DEFAULT."
+  },
+  {
+    "table": "app.settings",
+    "column": "CfgDatFut",
+    "target_table": "app.CONFIGURACOES",
+    "target_column": "CfgPermiteDataFutura",
+    "target_type": "bit",
+    "purpose": "Regra de permissão de data futura no aplicativo."
+  },
+  {
+    "table": "app.settings",
+    "column": "CfgConfMed",
+    "target_table": "app.CONFIGURACOES",
+    "target_column": "CfgConfereMedidores",
+    "target_type": "bit",
+    "purpose": "Regra de conferência de medidores; confirmar sua aplicação no contrato da API."
+  },
+  {
+    "table": "app.settings",
+    "column": "CfgChkAtv",
+    "target_table": "app.CONFIGURACOES",
+    "target_column": "CfgChecklistAtivo",
+    "target_type": "bit",
+    "purpose": "Regra de habilitação de checklist; o contrato HTTP deve definir sua exposição."
+  },
+  {
+    "table": "app_auth.sessions",
+    "column": "token_hash",
+    "target_table": "app_auth.SESSOES",
+    "target_column": "SesTokenHash",
+    "target_type": "nvarchar(64)",
+    "purpose": "Hash da credencial de sessão ou dispositivo; não é o token utilizável e não deve ser exposto."
+  },
+  {
+    "table": "app_auth.sessions",
+    "column": "user_id",
+    "target_table": "app_auth.SESSOES",
+    "target_column": "UsuId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do usuário autor ou titular. A API deve obter a identidade da autenticação, não confiar no autor enviado pelo cliente."
+  },
+  {
+    "table": "app_auth.sessions",
+    "column": "expires_at",
+    "target_table": "app_auth.SESSOES",
+    "target_column": "SesExpiraEm",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora limite da credencial."
+  },
+  {
+    "table": "app_auth.users",
+    "column": "id",
+    "target_table": "app_auth.USUARIOS",
+    "target_column": "UsuId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID estável da conta autenticada, usado nos registros e recibos."
+  },
+  {
+    "table": "app_auth.users",
+    "column": "email",
+    "target_table": "app_auth.USUARIOS",
+    "target_column": "UsuEmail",
+    "target_type": "nvarchar(320)",
+    "purpose": "E-mail que identifica o perfil ou a conta; não equivale ao UUID de usuário."
+  },
+  {
+    "table": "app_auth.users",
+    "column": "password_hash",
+    "target_table": "app_auth.USUARIOS",
+    "target_column": "UsuSenhaHash",
+    "target_type": "nvarchar(300)",
+    "purpose": "Hash da senha, a verificar no servidor com o algoritmo vigente. Nunca devolver ao cliente."
+  },
+  {
+    "table": "app_auth.users",
+    "column": "password_change_required",
+    "target_table": "app_auth.USUARIOS",
+    "target_column": "UsuTrocaSenhaObrigatoria",
+    "target_type": "bit",
+    "purpose": "Exige troca da senha; quando vale 1, a data de expiração temporária deve estar informada."
+  },
+  {
+    "table": "app_auth.users",
+    "column": "temporary_password_expires_at",
+    "target_table": "app_auth.USUARIOS",
+    "target_column": "UsuSenhaTemporariaExpiraEm",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Validade da senha temporária; deve ser NULL quando não há troca obrigatória."
+  },
+  {
+    "table": "dbo.APPCHKACO",
+    "column": "ChkId",
+    "target_table": "app.CHECKLIST_PROVIDENCIAS",
+    "target_column": "ChkId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do checklist respondido."
+  },
+  {
+    "table": "dbo.APPCHKACO",
+    "column": "PerChave",
+    "target_table": "app.CHECKLIST_PROVIDENCIAS",
+    "target_column": "CprPerguntaChave",
+    "target_type": "nvarchar(320)",
+    "purpose": "Chave textual da pergunta no conjunto de resoluções."
+  },
+  {
+    "table": "dbo.APPCHKACO",
+    "column": "AcoObs",
+    "target_table": "app.CHECKLIST_PROVIDENCIAS",
+    "target_column": "CprObservacoes",
+    "target_type": "nvarchar(1000)",
+    "purpose": "Descrição da providência executada."
+  },
+  {
+    "table": "dbo.APPCHKACO",
+    "column": "AcoOperador",
+    "target_table": "app.CHECKLIST_PROVIDENCIAS",
+    "target_column": "CprResponsavelNome",
+    "target_type": "nvarchar(120)",
+    "purpose": "Nome do responsável preservado na resolução."
+  },
+  {
+    "table": "dbo.APPCHKACO",
+    "column": "AcoUsuId",
+    "target_table": "app.CHECKLIST_PROVIDENCIAS",
+    "target_column": "CprResponsavelId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do responsável pela resolução."
+  },
+  {
+    "table": "dbo.APPCHKACO",
+    "column": "AcoDat",
+    "target_table": "app.CHECKLIST_PROVIDENCIAS",
+    "target_column": "CprResolvidoEm",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora tipada da resolução."
+  },
+  {
+    "table": "dbo.APPCHKACO",
+    "column": "AcoDatTxt",
+    "target_table": "app.CHECKLIST_PROVIDENCIAS",
+    "target_column": "CprDataOriginal",
+    "target_type": "nvarchar(128)",
+    "purpose": "Texto original da data da resolução."
+  },
+  {
+    "table": "dbo.APPCHKPER",
+    "column": "FroId",
+    "target_table": "app.CHECKLIST_PERGUNTAS",
+    "target_column": "FroId",
+    "target_type": "int",
+    "purpose": "Código textual da frota do aplicativo; respeitar sua collation e o vínculo com o cabeçalho."
+  },
+  {
+    "table": "dbo.APPCHKPER",
+    "column": "ChkVer",
+    "target_table": "app.CHECKLIST_PERGUNTAS",
+    "target_column": "CmoVersao",
+    "target_type": "int",
+    "purpose": "Versão do cabeçalho do questionário."
+  },
+  {
+    "table": "dbo.APPCHKPER",
+    "column": "IteSeq",
+    "target_table": "app.CHECKLIST_PERGUNTAS",
+    "target_column": "CpeOrdem",
+    "target_type": "int",
+    "purpose": "Ordem original do item, iniciando em 1."
+  },
+  {
+    "table": "dbo.APPCHKPER",
+    "column": "PerId",
+    "target_table": "app.CHECKLIST_PERGUNTAS",
+    "target_column": "CpePerguntaId",
+    "target_type": "nvarchar(320)",
+    "purpose": "Identificador textual da pergunta preservado no detalhe."
+  },
+  {
+    "table": "dbo.APPCHKPER",
+    "column": "PerTexto",
+    "target_table": "app.CHECKLIST_PERGUNTAS",
+    "target_column": "CpeTexto",
+    "target_type": "nvarchar(1000)",
+    "purpose": "Texto histórico da pergunta."
+  },
+  {
+    "table": "dbo.APPCHKRES",
+    "column": "ChkId",
+    "target_table": "app.CHECKLIST_RESPOSTAS",
+    "target_column": "ChkId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do checklist respondido."
+  },
+  {
+    "table": "dbo.APPCHKRES",
+    "column": "IteSeq",
+    "target_table": "app.CHECKLIST_RESPOSTAS",
+    "target_column": "CreOrdem",
+    "target_type": "int",
+    "purpose": "Ordem original do item, iniciando em 1."
+  },
+  {
+    "table": "dbo.APPCHKRES",
+    "column": "ResId",
+    "target_table": "app.CHECKLIST_RESPOSTAS",
+    "target_column": "CreRespostaIdLegado",
+    "target_type": "nvarchar(320)",
+    "purpose": "Identificador da resposta/pergunta do formato histórico id; preservar junto de PerId."
+  },
+  {
+    "table": "dbo.APPCHKRES",
+    "column": "PerId",
+    "target_table": "app.CHECKLIST_RESPOSTAS",
+    "target_column": "CrePerguntaId",
+    "target_type": "nvarchar(320)",
+    "purpose": "Identificador textual da pergunta preservado no detalhe."
+  },
+  {
+    "table": "dbo.APPCHKRES",
+    "column": "PerTexto",
+    "target_table": "app.CHECKLIST_RESPOSTAS",
+    "target_column": "CrePerguntaTexto",
+    "target_type": "nvarchar(1000)",
+    "purpose": "Texto histórico da pergunta."
+  },
+  {
+    "table": "dbo.APPCHKRES",
+    "column": "ResSituacao",
+    "target_table": "app.CHECKLIST_RESPOSTAS",
+    "target_column": "CreSituacao",
+    "target_type": "nvarchar(50)",
+    "purpose": "Situação respondida; validar os valores com o contrato HTTP e o histórico."
+  },
+  {
+    "table": "dbo.APPENVAVI",
+    "column": "UsuId",
+    "target_table": "private.ENVIOS_AVISOS",
+    "target_column": "UsuId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do usuário titular do recibo."
+  },
+  {
+    "table": "dbo.APPENVAVI",
+    "column": "EnvId",
+    "target_table": "private.ENVIOS_AVISOS",
+    "target_column": "EnvComandoId",
+    "target_type": "uniqueidentifier",
+    "purpose": "submission_id do recibo."
+  },
+  {
+    "table": "dbo.APPENVAVI",
+    "column": "IteSeq",
+    "target_table": "private.ENVIOS_AVISOS",
+    "target_column": "EavOrdem",
+    "target_type": "int",
+    "purpose": "Ordem original do item, iniciando em 1."
+  },
+  {
+    "table": "dbo.APPENVAVI",
+    "column": "AviCodigo",
+    "target_table": "private.ENVIOS_AVISOS",
+    "target_column": "EavCodigo",
+    "target_type": "nvarchar(max)",
+    "purpose": "Código do aviso do recibo."
+  },
+  {
+    "table": "dbo.APPFROSIM",
+    "column": "FroId",
+    "target_table": "app.FROTAS_MEDIDORES_SIMULADOS",
+    "target_column": "FroId",
+    "target_type": "int",
+    "purpose": "Código textual da frota do aplicativo; respeitar sua collation e o vínculo com o cabeçalho."
+  },
+  {
+    "table": "dbo.APPFROSIM",
+    "column": "IteSeq",
+    "target_table": "app.FROTAS_MEDIDORES_SIMULADOS",
+    "target_column": "FmsOrdem",
+    "target_type": "int",
+    "purpose": "Ordem original do item, iniciando em 1."
+  },
+  {
+    "table": "dbo.APPFROSIM",
+    "column": "SimMed",
+    "target_table": "app.FROTAS_MEDIDORES_SIMULADOS",
+    "target_column": "FmsMedidor",
+    "target_type": "nvarchar(30)",
+    "purpose": "Nome do medidor simulado, como km, engine ou elevator; preservar a ordem e validar o domínio na API."
+  },
+  {
+    "table": "private.diesel_devices",
+    "column": "user_id",
+    "target_table": "private.DISPOSITIVOS",
+    "target_column": "UsuId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do usuário autor ou titular. A API deve obter a identidade da autenticação, não confiar no autor enviado pelo cliente."
+  },
+  {
+    "table": "private.diesel_devices",
+    "column": "device_id",
+    "target_table": "private.DISPOSITIVOS",
+    "target_column": "DisDispositivoId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do dispositivo vinculado ao usuário."
+  },
+  {
+    "table": "private.diesel_devices",
+    "column": "email",
+    "target_table": "private.DISPOSITIVOS",
+    "target_column": "DisEmail",
+    "target_type": "nvarchar(320)",
+    "purpose": "E-mail que identifica o perfil ou a conta; não equivale ao UUID de usuário."
+  },
+  {
+    "table": "private.diesel_devices",
+    "column": "token_hash",
+    "target_table": "private.DISPOSITIVOS",
+    "target_column": "DisTokenHash",
+    "target_type": "varbinary(32)",
+    "purpose": "Hash da credencial de sessão ou dispositivo; não é o token utilizável e não deve ser exposto."
+  },
+  {
+    "table": "private.diesel_devices",
+    "column": "expires_at",
+    "target_table": "private.DISPOSITIVOS",
+    "target_column": "DisExpiraEm",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora limite da credencial."
+  },
+  {
+    "table": "private.diesel_occurrence_photos",
+    "column": "operation_id",
+    "target_table": "private.OCORRENCIAS_FOTOS_LEGADO",
+    "target_column": "MovId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID da operação associada ao recibo ou à foto. O destino lógico depende do tipo de operação."
+  },
+  {
+    "table": "private.diesel_occurrence_photos",
+    "column": "data_url",
+    "target_table": "private.OCORRENCIAS_FOTOS_LEGADO",
+    "target_column": "ArqConteudoLegado",
+    "target_type": "nvarchar(max)",
+    "purpose": "Conteúdo existente da foto em data URL; o CHECK limita 280000 caracteres pela função text_length."
+  },
+  {
+    "table": "private.login_attempts",
+    "column": "bucket",
+    "target_table": "private.TENTATIVAS_LOGIN",
+    "target_column": "TlgChaveControle",
+    "target_type": "nvarchar(320)",
+    "purpose": "Chave de agrupamento de tentativas de login definida pela API."
+  },
+  {
+    "table": "private.login_attempts",
+    "column": "window_start",
+    "target_table": "private.TENTATIVAS_LOGIN",
+    "target_column": "TlgJanelaInicioEm",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Início da janela de contagem de tentativas."
+  },
+  {
+    "table": "private.login_attempts",
+    "column": "attempts",
+    "target_table": "private.TENTATIVAS_LOGIN",
+    "target_column": "TlgTentativas",
+    "target_type": "int",
+    "purpose": "Quantidade de tentativas da janela."
+  },
+  {
+    "table": "private.record_control_audit",
+    "column": "id",
+    "target_table": "private.REGISTROS_AUDITORIA",
+    "target_column": "AudId",
+    "target_type": "bigint",
+    "purpose": "Identificador sequencial gerado pelo SQL Server; não substituir por um UUID nem preencher manualmente."
+  },
+  {
+    "table": "private.record_control_audit",
+    "column": "record_id",
+    "target_table": "private.REGISTROS_AUDITORIA",
+    "target_column": "AudRegistroId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do registro auditado; vínculo lógico dependente de kind."
+  },
+  {
+    "table": "private.record_control_audit",
+    "column": "kind",
+    "target_table": "private.REGISTROS_AUDITORIA",
+    "target_column": "AudTipo",
+    "target_type": "varchar(50)",
+    "purpose": "Tipo do registro; conferir os valores aceitos no CHECK específico da tabela."
+  },
+  {
+    "table": "private.record_control_audit",
+    "column": "action",
+    "target_table": "private.REGISTROS_AUDITORIA",
+    "target_column": "AudAcao",
+    "target_type": "nvarchar(50)",
+    "purpose": "Ação auditada sobre o registro."
+  },
+  {
+    "table": "private.record_control_audit",
+    "column": "reason",
+    "target_table": "private.REGISTROS_AUDITORIA",
+    "target_column": "AudMotivo",
+    "target_type": "nvarchar(1000)",
+    "purpose": "Motivo da ação ou correção."
+  },
+  {
+    "table": "private.record_control_audit",
+    "column": "actor_id",
+    "target_table": "private.REGISTROS_AUDITORIA",
+    "target_column": "AudAutorId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do responsável autenticado pela ação."
+  },
+  {
+    "table": "private.record_control_audit",
+    "column": "actor_name",
+    "target_table": "private.REGISTROS_AUDITORIA",
+    "target_column": "AudAutorNome",
+    "target_type": "nvarchar(120)",
+    "purpose": "Nome do responsável preservado para auditoria."
+  },
+  {
+    "table": "private.record_control_audit",
+    "column": "created_at",
+    "target_table": "private.REGISTROS_AUDITORIA",
+    "target_column": "AudCapturadoEm",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora de criação/captura do registro; preservar o fuso e a origem da captura."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "id",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorId",
+    "target_type": "bigint",
+    "purpose": "Identificador sequencial gerado pelo SQL Server; não substituir por um UUID nem preencher manualmente."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "kind",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorTipo",
+    "target_type": "varchar(8)",
+    "purpose": "Alvo da correção: fleet ou location, com preenchimento de chaves mutuamente exclusivo."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "fleet_code",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "FroId",
+    "target_type": "int",
+    "purpose": "Código textual da frota corrigida, presente quando kind é fleet."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "local_code",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorLocalCodigoApp",
+    "target_type": "nvarchar(30)",
+    "purpose": "Código textual do local; os CHECKs de cadastro exigem código numérico de até 30 caracteres."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "material_code",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorMaterialCodigoApp",
+    "target_type": "nvarchar(30)",
+    "purpose": "Código textual do material; os CHECKs de cadastro exigem código numérico de até 30 caracteres."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "reason",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorMotivo",
+    "target_type": "nvarchar(1000)",
+    "purpose": "Motivo da ação ou correção."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "actor_id",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorAutorId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do responsável autenticado pela ação."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "actor_name",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorAutorNome",
+    "target_type": "nvarchar(120)",
+    "purpose": "Nome do responsável preservado para auditoria."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "before_version",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorVersaoAnterior",
+    "target_type": "bigint",
+    "purpose": "Versão anterior à correção."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "after_version",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorVersaoPosterior",
+    "target_type": "bigint",
+    "purpose": "Versão final real posterior à anterior; não exige avanço exatamente igual a 1."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "created_at",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorCapturadoEm",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora de criação/captura do registro; preservar o fuso e a origem da captura."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "CorAntExiste",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorAntExiste",
+    "target_type": "bit",
+    "purpose": "1 quando o estado anteriormente guardado em before_value existe; 0 quando era ausente. Campo obrigatório sem DEFAULT."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "CorAntKm",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorAntKm",
+    "target_type": "decimal(28,8)",
+    "purpose": "Valor de referência de quilometragem neste estado, sem substituir NULL por zero."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "CorAntMot",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorAntMot",
+    "target_type": "decimal(28,8)",
+    "purpose": "Valor de referência do horímetro do motor neste estado."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "CorAntEle",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorAntEle",
+    "target_type": "decimal(28,8)",
+    "purpose": "Valor de referência do horímetro do elevador neste estado."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "CorAntLoc",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorAntLoc",
+    "target_type": "decimal(28,8)",
+    "purpose": "Leitura de referência de registradora/local neste estado da correção."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "CorAntOri",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorAntOri",
+    "target_type": "nvarchar(max)",
+    "purpose": "Origem descritiva da referência; não comprova por si só que o valor foi homologado no ERP."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "CorAntDat",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorAntDat",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora tipada de recordedAt; interpretar junto ao texto original quando necessário."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "CorAntDatTxt",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorAntDatTxt",
+    "target_type": "nvarchar(128)",
+    "purpose": "Texto ISO original de recordedAt, preservando a informação recebida, inclusive data sem hora."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "CorPosExiste",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorPosExiste",
+    "target_type": "bit",
+    "purpose": "1 quando o estado anteriormente guardado em after_value existe; 0 quando era ausente. Campo obrigatório sem DEFAULT."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "CorPosKm",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorPosKm",
+    "target_type": "decimal(28,8)",
+    "purpose": "Valor de referência de quilometragem neste estado, sem substituir NULL por zero."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "CorPosMot",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorPosMot",
+    "target_type": "decimal(28,8)",
+    "purpose": "Valor de referência do horímetro do motor neste estado."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "CorPosEle",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorPosEle",
+    "target_type": "decimal(28,8)",
+    "purpose": "Valor de referência do horímetro do elevador neste estado."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "CorPosLoc",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorPosLoc",
+    "target_type": "decimal(28,8)",
+    "purpose": "Leitura de referência de registradora/local neste estado da correção."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "CorPosOri",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorPosOri",
+    "target_type": "nvarchar(max)",
+    "purpose": "Origem descritiva da referência; não comprova por si só que o valor foi homologado no ERP."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "CorPosDat",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorPosDat",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora tipada de recordedAt; interpretar junto ao texto original quando necessário."
+  },
+  {
+    "table": "private.reference_corrections",
+    "column": "CorPosDatTxt",
+    "target_table": "private.MEDIDORES_CORRECOES",
+    "target_column": "CorPosDatTxt",
+    "target_type": "nvarchar(128)",
+    "purpose": "Texto ISO original de recordedAt, preservando a informação recebida, inclusive data sem hora."
+  },
+  {
+    "table": "private.removed_members",
+    "column": "email",
+    "target_table": "private.USUARIOS_REMOVIDOS",
+    "target_column": "UreEmail",
+    "target_type": "nvarchar(320)",
+    "purpose": "E-mail que identifica o perfil ou a conta; não equivale ao UUID de usuário."
+  },
+  {
+    "table": "private.removed_members",
+    "column": "removed_at",
+    "target_table": "private.USUARIOS_REMOVIDOS",
+    "target_column": "UreRemovidoEm",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora da remoção lógica."
+  },
+  {
+    "table": "private.removed_members",
+    "column": "removed_by",
+    "target_table": "private.USUARIOS_REMOVIDOS",
+    "target_column": "UreRemovidoPorId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do responsável pela remoção."
+  },
+  {
+    "table": "private.removed_members",
+    "column": "removed_by_name",
+    "target_table": "private.USUARIOS_REMOVIDOS",
+    "target_column": "UreRemovidoPorNome",
+    "target_type": "nvarchar(120)",
+    "purpose": "Nome do responsável preservado na remoção."
+  },
+  {
+    "table": "private.removed_members",
+    "column": "MemRemExiste",
+    "target_table": "private.USUARIOS_REMOVIDOS",
+    "target_column": "UreHistoricoExiste",
+    "target_type": "bit",
+    "purpose": "1 quando o estado anteriormente guardado em member_data existe; 0 quando era ausente. Campo obrigatório sem DEFAULT."
+  },
+  {
+    "table": "private.removed_members",
+    "column": "MemRemId",
+    "target_table": "private.USUARIOS_REMOVIDOS",
+    "target_column": "UreHistoricoId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID preservado no estado histórico do perfil."
+  },
+  {
+    "table": "private.removed_members",
+    "column": "MemRemNome",
+    "target_table": "private.USUARIOS_REMOVIDOS",
+    "target_column": "UreHistoricoNome",
+    "target_type": "nvarchar(max)",
+    "purpose": "Nome preservado no estado histórico."
+  },
+  {
+    "table": "private.removed_members",
+    "column": "MemRemEmail",
+    "target_table": "private.USUARIOS_REMOVIDOS",
+    "target_column": "UreHistoricoEmail",
+    "target_type": "nvarchar(320)",
+    "purpose": "E-mail preservado no estado histórico."
+  },
+  {
+    "table": "private.removed_members",
+    "column": "MemRemUsuario",
+    "target_table": "private.USUARIOS_REMOVIDOS",
+    "target_column": "UreHistoricoUsuario",
+    "target_type": "nvarchar(320)",
+    "purpose": "Username preservado no estado histórico."
+  },
+  {
+    "table": "private.removed_members",
+    "column": "MemRemPerfil",
+    "target_table": "private.USUARIOS_REMOVIDOS",
+    "target_column": "UreHistoricoPerfil",
+    "target_type": "nvarchar(30)",
+    "purpose": "Perfil preservado no estado histórico."
+  },
+  {
+    "table": "private.removed_members",
+    "column": "MemRemEstado",
+    "target_table": "private.USUARIOS_REMOVIDOS",
+    "target_column": "UreHistoricoEstado",
+    "target_type": "nvarchar(30)",
+    "purpose": "Estado histórico, quando informado; não há enum SQL definido para esta coluna."
+  },
+  {
+    "table": "private.removed_members",
+    "column": "MemRemAcao",
+    "target_table": "private.USUARIOS_REMOVIDOS",
+    "target_column": "UreHistoricoAcao",
+    "target_type": "nvarchar(30)",
+    "purpose": "Ação histórica, quando informada; não há enum SQL definido para esta coluna."
+  },
+  {
+    "table": "private.removed_members",
+    "column": "MemRemRemovido",
+    "target_table": "private.USUARIOS_REMOVIDOS",
+    "target_column": "UreHistoricoRemovido",
+    "target_type": "bit",
+    "purpose": "Indicação histórica de remoção, quando informada."
+  },
+  {
+    "table": "private.removed_members",
+    "column": "MemRemPermAbas",
+    "target_table": "private.USUARIOS_REMOVIDOS",
+    "target_column": "UreHistoricoPermAbas",
+    "target_type": "bit",
+    "purpose": "Permissão histórica de refuel neste snapshot; NULL pode representar informação não existente no estado anterior."
+  },
+  {
+    "table": "private.removed_members",
+    "column": "MemRemPermTrans",
+    "target_table": "private.USUARIOS_REMOVIDOS",
+    "target_column": "UreHistoricoPermTrans",
+    "target_type": "bit",
+    "purpose": "Permissão histórica de transfer neste snapshot; NULL pode representar informação não existente no estado anterior."
+  },
+  {
+    "table": "private.removed_members",
+    "column": "MemRemPermChk",
+    "target_table": "private.USUARIOS_REMOVIDOS",
+    "target_column": "UreHistoricoPermChk",
+    "target_type": "bit",
+    "purpose": "Permissão histórica de checklist neste snapshot; NULL pode representar informação não existente no estado anterior."
+  },
+  {
+    "table": "private.removed_members",
+    "column": "MemRemPermOcor",
+    "target_table": "private.USUARIOS_REMOVIDOS",
+    "target_column": "UreHistoricoPermOcor",
+    "target_type": "bit",
+    "purpose": "Permissão histórica de occurrence neste snapshot; NULL pode representar informação não existente no estado anterior."
+  },
+  {
+    "table": "private.removed_members",
+    "column": "MemRemPermExiste",
+    "target_table": "private.USUARIOS_REMOVIDOS",
+    "target_column": "UreHistoricoPermExiste",
+    "target_type": "bit",
+    "purpose": "Indica a existência de permissions no estado anterior; distingue ausência de um conjunto existente."
+  },
+  {
+    "table": "private.submissions",
+    "column": "user_id",
+    "target_table": "private.ENVIOS_RECIBOS",
+    "target_column": "UsuId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do usuário autor ou titular. A API deve obter a identidade da autenticação, não confiar no autor enviado pelo cliente."
+  },
+  {
+    "table": "private.submissions",
+    "column": "submission_id",
+    "target_table": "private.ENVIOS_RECIBOS",
+    "target_column": "EnvComandoId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do comando emitido pelo cliente, único dentro do usuário. Preservar nos reenvios."
+  },
+  {
+    "table": "private.submissions",
+    "column": "operation_id",
+    "target_table": "private.ENVIOS_RECIBOS",
+    "target_column": "EnvOperacaoId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID da operação associada ao recibo ou à foto. O destino lógico depende do tipo de operação."
+  },
+  {
+    "table": "private.submissions",
+    "column": "kind",
+    "target_table": "private.ENVIOS_RECIBOS",
+    "target_column": "EnvTipo",
+    "target_type": "varchar(10)",
+    "purpose": "Tipo lógico do recibo: refuel, transfer, occurrence ou checklist."
+  },
+  {
+    "table": "private.submissions",
+    "column": "normalization_version",
+    "target_table": "private.ENVIOS_RECIBOS",
+    "target_column": "EnvNormalizacaoVersao",
+    "target_type": "int",
+    "purpose": "Versão positiva da normalização usada no digest do comando."
+  },
+  {
+    "table": "private.submissions",
+    "column": "command_digest",
+    "target_table": "private.ENVIOS_RECIBOS",
+    "target_column": "EnvComandoDigest",
+    "target_type": "varbinary(32)",
+    "purpose": "Digest de 32 bytes do comando normalizado. Não recalcular comandos antigos ao migrar a API."
+  },
+  {
+    "table": "private.submissions",
+    "column": "received_at",
+    "target_table": "private.ENVIOS_RECIBOS",
+    "target_column": "EnvRecebidoEm",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora em que o servidor recebeu o registro."
+  },
+  {
+    "table": "private.submissions",
+    "column": "EnvAviExiste",
+    "target_table": "private.ENVIOS_RECIBOS",
+    "target_column": "EnvAvisosInformados",
+    "target_type": "bit",
+    "purpose": "1 quando a coleção original existe, inclusive vazia; 0 quando ausente. A API deve informar o indicador ao inserir o cabeçalho."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "id",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaId",
+    "target_type": "bigint",
+    "purpose": "Identificador sequencial gerado pelo SQL Server; não substituir por um UUID nem preencher manualmente."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "email",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaEmail",
+    "target_type": "nvarchar(320)",
+    "purpose": "E-mail que identifica o perfil ou a conta; não equivale ao UUID de usuário."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "actor_id",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaAutorId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID do responsável autenticado pela ação."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "actor_name",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaAutorNome",
+    "target_type": "nvarchar(120)",
+    "purpose": "Nome do responsável preservado para auditoria."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "created_at",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaCapturadoEm",
+    "target_type": "datetimeoffset(7)",
+    "purpose": "Data e hora de criação/captura do registro; preservar o fuso e a origem da captura."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsAntExiste",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaAntExiste",
+    "target_type": "bit",
+    "purpose": "1 quando o estado anteriormente guardado em previous_access existe; 0 quando era ausente. Campo obrigatório sem DEFAULT."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsAntId",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaAntId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID preservado no estado histórico do perfil."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsAntNome",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaAntNome",
+    "target_type": "nvarchar(max)",
+    "purpose": "Nome preservado no estado histórico."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsAntEmail",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaAntEmail",
+    "target_type": "nvarchar(320)",
+    "purpose": "E-mail preservado no estado histórico."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsAntUsuario",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaAntUsuario",
+    "target_type": "nvarchar(320)",
+    "purpose": "Username preservado no estado histórico."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsAntPerfil",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaAntPerfil",
+    "target_type": "nvarchar(30)",
+    "purpose": "Perfil preservado no estado histórico."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsAntEstado",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaAntEstado",
+    "target_type": "nvarchar(30)",
+    "purpose": "Estado histórico, quando informado; não há enum SQL definido para esta coluna."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsAntAcao",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaAntAcao",
+    "target_type": "nvarchar(30)",
+    "purpose": "Ação histórica, quando informada; não há enum SQL definido para esta coluna."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsAntRemovido",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaAntRemovido",
+    "target_type": "bit",
+    "purpose": "Indicação histórica de remoção, quando informada."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsAntPermAbas",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaAntPermAbas",
+    "target_type": "bit",
+    "purpose": "Permissão histórica de refuel neste snapshot; NULL pode representar informação não existente no estado anterior."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsAntPermTrans",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaAntPermTrans",
+    "target_type": "bit",
+    "purpose": "Permissão histórica de transfer neste snapshot; NULL pode representar informação não existente no estado anterior."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsAntPermChk",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaAntPermChk",
+    "target_type": "bit",
+    "purpose": "Permissão histórica de checklist neste snapshot; NULL pode representar informação não existente no estado anterior."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsAntPermOcor",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaAntPermOcor",
+    "target_type": "bit",
+    "purpose": "Permissão histórica de occurrence neste snapshot; NULL pode representar informação não existente no estado anterior."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsAntPermExiste",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaAntPermExiste",
+    "target_type": "bit",
+    "purpose": "Indica a existência de permissions no estado anterior; distingue ausência de um conjunto existente."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsPosExiste",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaPosExiste",
+    "target_type": "bit",
+    "purpose": "1 quando o estado anteriormente guardado em new_access existe; 0 quando era ausente. Campo obrigatório sem DEFAULT."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsPosId",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaPosId",
+    "target_type": "uniqueidentifier",
+    "purpose": "UUID preservado no estado histórico do perfil."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsPosNome",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaPosNome",
+    "target_type": "nvarchar(max)",
+    "purpose": "Nome preservado no estado histórico."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsPosEmail",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaPosEmail",
+    "target_type": "nvarchar(320)",
+    "purpose": "E-mail preservado no estado histórico."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsPosUsuario",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaPosUsuario",
+    "target_type": "nvarchar(320)",
+    "purpose": "Username preservado no estado histórico."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsPosPerfil",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaPosPerfil",
+    "target_type": "nvarchar(30)",
+    "purpose": "Perfil preservado no estado histórico."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsPosEstado",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaPosEstado",
+    "target_type": "nvarchar(30)",
+    "purpose": "Estado histórico, quando informado; não há enum SQL definido para esta coluna."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsPosAcao",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaPosAcao",
+    "target_type": "nvarchar(30)",
+    "purpose": "Ação histórica, quando informada; não há enum SQL definido para esta coluna."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsPosRemovido",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaPosRemovido",
+    "target_type": "bit",
+    "purpose": "Indicação histórica de remoção, quando informada."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsPosPermAbas",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaPosPermAbas",
+    "target_type": "bit",
+    "purpose": "Permissão histórica de refuel neste snapshot; NULL pode representar informação não existente no estado anterior."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsPosPermTrans",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaPosPermTrans",
+    "target_type": "bit",
+    "purpose": "Permissão histórica de transfer neste snapshot; NULL pode representar informação não existente no estado anterior."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsPosPermChk",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaPosPermChk",
+    "target_type": "bit",
+    "purpose": "Permissão histórica de checklist neste snapshot; NULL pode representar informação não existente no estado anterior."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsPosPermOcor",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaPosPermOcor",
+    "target_type": "bit",
+    "purpose": "Permissão histórica de occurrence neste snapshot; NULL pode representar informação não existente no estado anterior."
+  },
+  {
+    "table": "private.user_access_audit",
+    "column": "AcsPosPermExiste",
+    "target_table": "private.USUARIOS_ACESSOS_AUDITORIA",
+    "target_column": "AuaPosPermExiste",
+    "target_type": "bit",
+    "purpose": "Indica a existência de permissions no estado anterior; distingue ausência de um conjunto existente."
+  }
+]

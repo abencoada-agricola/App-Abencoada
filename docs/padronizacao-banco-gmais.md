@@ -1,3 +1,5 @@
+> **Atualização após a aplicação de 10/12/2026:** o APP_ABENCOADA já usa a [persistência padronizada atual](api-v1/persistencia-20261210.md), com 24 tabelas e 270 colunas. Os relatos anteriores de nomes e propostas neste arquivo permanecem históricos. O padrão estrutural do ERP continua como referência, sem acesso ou cópia de dados na execução da migração.
+
 > Referência vigente para futuras alterações: [padrão de construção observado no GMAIS](padrao-gmais/padrao-construcao.md). Os nomes e tipos propostos devem ser reconciliados com essa referência antes da migração; nenhuma renomeação foi aplicada.
 
 # Padronização do APP_ABENCOADA com o GMAIS

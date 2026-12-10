@@ -35,3 +35,9 @@ Rules:
 - Usar a lógica observada no ERP: entidade/prefixo consistente, escopo correto, cadastro separado de movimento/detalhe/histórico, tipos com unidade e auditoria explícita. Distinguir evidência estrutural, vínculo lógico e correspondência funcional confirmada.
 - Não copiar indiscriminadamente tipos, nomes abreviados, poucas FKs ou rotinas legadas. Preservar UUIDs, códigos usados offline, precisão decimal, fuso, recibos e credenciais. Chave interna int não substitui automaticamente a chave externa empresa/código.
 - Registrar mapa SQL/HTTP/ERP e a migração ordenada com validação. Novas leituras de produção ou alterações/cópias de dados do GMAIS exigem escopo e autorização próprios; a documentação não as autoriza.
+
+## Persistência aplicada em 10/12/2026
+
+- Usar `docs/api-v1/persistencia-20261210.md` e `mapeamento-persistencia-20261210.csv` como referência do banco atual. Baselines e migrations anteriores são históricos.
+- FroId é a identidade interna int; FroCodApp preserva o código HTTP/offline. Não substituir fleet_code por FroId nem fazer CAST do código externo como ligação implícita.
+- Não executar instaladores ou servidores SQL históricos para recriar tabelas antigas. Conferência atual usa `scripts/migrate-naming-storage.ps1 -Mode Check`, com configuração protegida. Nenhuma mudança SQL autoriza limpar dados dos aparelhos.

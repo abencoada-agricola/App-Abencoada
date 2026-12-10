@@ -1,3 +1,7 @@
+## 2026-12-10 — Persistência padronizada aplicada
+
+A referência atual é `docs/api-v1/persistencia-20261210.md` e o mapa aplicado de 270 colunas. `node tests/naming-storage.mjs` verifica geração determinística; `node sqlserver/naming-storage.mjs --generate` reproduz o SQL imutável a partir do baseline e mapa fixos, sem conexão SQL. O runner PowerShell 7.2+ `scripts/migrate-naming-storage.ps1` tem modos Backup, Preflight, Validate, Apply e Check; após aplicação, usar Check. Apply valida com rollback antes da transação definitiva e exige backup recente com checksum. Credenciais ficam em arquivo protegido local. Não executar o backend/instalador SQL local histórico nem migrations de instalação no banco padronizado. O código da API hospedada é mantido pelo provedor e ainda precisa de adaptação; testes SQL não homologam HTTP ou S3.
+
 ## 2026-12-10 — Referência estrutural do ERP
 
 Novas features seguem `docs/padrao-gmais/padrao-construcao.md` e o modelo de especificação do mesmo diretório. O coletor `scripts/inspect-gmais-structure.ps1` é separado do Graphify, recebe configuração local protegida e consulta somente catálogos do GMAIS_ABENCOADA; exige autorização para a investigação de produção. Guardar o catálogo bruto em pasta temporária local, fora do Git. O repositório contém apenas inventário de nomes/chaves/contagens, estatísticas e exemplos de estrutura; não contém definições de rotinas, credenciais ou registros. Não executar procedures ou triggers para produzir o mapa.

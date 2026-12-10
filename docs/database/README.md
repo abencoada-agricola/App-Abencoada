@@ -1,3 +1,7 @@
+## Estrutura atual aplicada em 10/12/2026
+
+[Catálogo atual sem registros](APP_ABENCOADA-20261210.schema.json): 24 tabelas, 270 colunas e 50 CHECKs. Consulte a [persistência da API](../api-v1/persistencia-20261210.md). Os snapshots datados de 08/12 abaixo são históricos e não devem ser executados para recriar objetos antigos.
+
 # Estrutura documentada — 08/12/2026
 
 Comece pelo [manual completo](../api-v1/manual-banco-APP_ABENCOADA.md). A estrutura foi consultada sem alterar os bancos e corresponde à migração 9791d25. O login da API retornou HTTP 503; adaptar e homologar a API antes de considerar o aplicativo operacional.
