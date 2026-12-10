@@ -1,3 +1,7 @@
+## 2026-12-10 — Revisão funcional e proposta de nomes e tipos
+
+Conferidas por leitura as 24 tabelas e 269 colunas atuais, com perfis agregados de comprimento e presença de frações. Registrada proposta completa de nomes, tipos e transição para a API, distinguindo chaves internas dos códigos ERP e preservando as filas offline. Identificada duplicidade estrutural de dois índices de checklist. As 23 tabelas com função identificada permanecem; a tabela legada de fotos é candidata a substituição por metadados S3. O mapa contém propostas, não migração executada; nenhum objeto ou dado SQL foi alterado nesta revisão.
+
 ## 2026-12-09 — README e instruções de adaptação atualizados
 
 Atualizado o README com ambiente oficial, regra aplicada de auditoria, retirada das seis fotos legadas, pendências de S3 e homologação da API. Acrescentados PDF e Word editável com links diretos para download. Resultados antigos de funcionamento foram identificados como anteriores à mudança do banco. Nenhum código do aplicativo ou configuração de implantação foi alterado nesta publicação documental.

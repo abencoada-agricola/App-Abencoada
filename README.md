@@ -144,6 +144,9 @@ Mantenha rascunhos, registros pendentes e recibos ao atualizar o aplicativo. A t
 
 ## Documentação técnica
 
+- [Revisão de tabelas e tipos de 10/12 - proposta ainda não aplicada](docs/revisao-modelo-20261210/revisao.md)
+- [Mapa proposto das 269 colunas para a API](docs/revisao-modelo-20261210/mapeamento-campos.csv)
+
 - [Instruções de adaptação da API em PDF](docs/api-v1/downloads/instrucoes-adaptacao-api.pdf)
 - [Instruções editáveis em Word](docs/api-v1/downloads/instrucoes-adaptacao-api.docx)
 - [Adendo de 09/12 com regra de versões e situação do S3](docs/api-v1/correcao-versoes-20261209.md)
