@@ -41,3 +41,10 @@ Rules:
 - Usar `docs/api-v1/persistencia-20261210.md` e `mapeamento-persistencia-20261210.csv` como referência do banco atual. Baselines e migrations anteriores são históricos.
 - FroId é a identidade interna int; FroCodApp preserva o código HTTP/offline. Não substituir fleet_code por FroId nem fazer CAST do código externo como ligação implícita.
 - Não executar instaladores ou servidores SQL históricos para recriar tabelas antigas. Conferência atual usa `scripts/migrate-naming-storage.ps1 -Mode Check`, com configuração protegida. Nenhuma mudança SQL autoriza limpar dados dos aparelhos.
+
+## Padrão GMAIS e práticas de implementação
+
+- Seguir `docs/padrao-desenvolvimento.md` e `docs/glossario.md` nas novas alterações. GMAIS_ABENCOADA é a referência principal de modelagem; preservar contratos, dados e filas offline ao adaptar o app.
+- Usar nomes/prefixos consistentes, tipos e tamanhos justificados por cenário e correspondência explícita SQL/API/ERP; distinguir evidência estrutural de regra funcional confirmada.
+- Reutilizar o que existe e revisar consumidores; simplificar sem remover validações, segurança, auditoria ou testes necessários. Práticas externas são adaptadas, não regras superiores do projeto.
+- Imagens no S3, sem imagem/base64 no SQL e sem nova tabela de fotos ou metadados SQL nesta etapa. Não presumir que S3 ou a API hospedada já foram adaptados.

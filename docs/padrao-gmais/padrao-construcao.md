@@ -154,7 +154,7 @@ O banco de referência usa collation Latin1_General_CI_AI e compatibilidade 100.
 
 ABAAPLIC contém referências textuais como AbtUrlHod, AbtUrlPla e AbtUrlBomb em varchar(1000). Esses campos demonstram uma opção por referência a arquivo em parte do modelo, mas não provam que o provedor utiliza S3 ou que uma URL seja permanente ou pública.
 
-A diretriz específica do app é manter imagens no S3 e somente metadados/vínculos no SQL. Não criar colunas de imagem/base64 nem salvar URL pré-assinada como identidade permanente. Definir chave do objeto, vínculo com ocorrência, situação, tamanho e autorização; bucket e formato final dependem do projeto da API. Não incluir fotos de frotas nesta etapa.
+A diretriz atual do app é manter imagens no S3, sem imagem/base64 no SQL e sem criar tabela de fotos ou metadados SQL nesta etapa. A API deverá definir vínculo com a ocorrência e autorização de acesso ao objeto; não salvar URL pré-assinada como identidade permanente. Bucket, chave e tratamento de falhas dependem do projeto da API. Esta diretriz não comprova implementação do S3. Não incluir fotos de frotas nesta etapa.
 
 ## Aplicação ao mapa proposto do APP_ABENCOADA
 

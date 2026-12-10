@@ -171,3 +171,7 @@ Mantenha rascunhos, registros pendentes e recibos ao atualizar o aplicativo. A t
 - [Integração API v1](docs/api-v1/README.md)
 - [Histórico de mudanças](docs/changes.md)
 - [Desenvolvimento e validações](docs/development.md)
+
+### Padrão para manutenção e novas funcionalidades
+
+Seguir o [padrão de desenvolvimento](docs/padrao-desenvolvimento.md) e o [glossário](docs/glossario.md). GMAIS_ABENCOADA é a referência principal de modelagem; mudanças devem preservar dados, contratos da API e filas offline. O guia reúne as práticas externas selecionadas, o roteiro de implementação e os critérios de validação.

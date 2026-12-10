@@ -62,3 +62,14 @@ Não preencher automaticamente códigos de empresa/filial ou situação para sat
 - Definições pendentes que impedem a liberação:
 
 Não alterar o GMAIS nem copiar seus registros como parte automática da criação da feature.
+
+## Revisão conforme o padrão unificado
+
+Consultar o [guia de desenvolvimento](../padrao-desenvolvimento.md) e o [glossário](../glossario.md).
+
+- Evidência: observado em catálogo, hipótese ou confirmado pelo responsável?
+- Reutilização: qual estrutura existente foi avaliada antes de criar outra?
+- Contrato: consumidores afetados, compatibilidade offline e limites Unicode/números?
+- Validação: quais testes serão executados e quais dependem da API real?
+- Arquivos: S3, sem tabela de fotos ou metadados SQL nesta etapa.
+- Entrega: documentação preparada, SQL aplicado e API publicada são estados distintos.
