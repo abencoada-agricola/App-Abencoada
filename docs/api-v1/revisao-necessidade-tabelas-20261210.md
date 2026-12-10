@@ -1,16 +1,18 @@
-# Revisão da necessidade das tabelas
+# Revisão de necessidade para o modelo conjunto
 
-Conferência em 10/12/2026, somente leitura no APP_ABENCOADA. Foram examinadas contagens e referências estruturais das 23 tabelas, sem exportar registros operacionais. Nenhum acesso ao GMAIS e nenhuma exclusão nesta revisão.
+Revisão em 10/12/2026 com GMAIS como origem dos cadastros. Esta avaliação substitui a conclusão anterior baseada em manutenção independente pelo aplicativo.
 
-Não foi identificada outra tabela demonstravelmente desnecessária. O código da API hospedada não está neste repositório; a confirmação completa dos consumidores externos depende do provedor. Ausência de linhas ou FK não comprova inutilidade.
+O APP_ABENCOADA foi conferido somente por leitura de contagens e vínculos das 23 tabelas. Não houve acesso ao GMAIS, importação de dados, exclusão de tabelas ou mudança na API/aplicativo. Permanecem 23 tabelas e 268 colunas.
 
-- As tabelas de cadastro, operações e checklist sustentam funções atuais.
-- ENVIOS_RECIBOS e ENVIOS_AVISOS preservam idempotência e respostas estáveis.
-- USUARIOS, USUARIOS_PERFIS, SESSOES, DISPOSITIVOS e TENTATIVAS_LOGIN sustentam autenticação, autorização e envio de fundo.
-- REGISTROS_AUDITORIA, MEDIDORES_CORRECOES e USUARIOS_ACESSOS_AUDITORIA preservam rastreabilidade e regras de concorrência.
-- USUARIOS_REMOVIDOS conserva o perfil anterior, permissões, autor e data para restauração; não contém senha.
-- FROTAS_MEDIDORES_SIMULADOS atende o modo de teste existente; retirar somente após descontinuar essa função e adaptar seus consumidores.
+A [matriz completa](modelo-conjunto-gmais-20261210.md) classifica cada tabela e define as simplificações, dependências e critérios de implantação.
 
-A tabela vazia OCORRENCIAS_FOTOS_LEGADO já foi retirada anteriormente. Imagens ficam no S3; não foi criada tabela substituta de fotos ou metadados SQL. A integração S3 continua pendente na API.
+- FROTAS, MATERIAIS e LOCAIS_MATERIAIS permanecem como referências locais e complementos, sem concorrer com a origem oficial.
+- USUARIOS_PERFIS precisa separar cadastro ERP de permissões específicas do app.
+- USUARIOS_REMOVIDOS passa a candidata à retirada após substituir remoção/restauração por situação sincronizada, resolver snapshots e adaptar API/telas. Não foi removida.
+- Autenticação local não é substituída automaticamente pelo cadastro ERP; preservar contas, sessões e dispositivos até definir a identidade.
+- FROTAS_MEDIDORES_SIMULADOS depende da permanência do modo de teste.
+- Operações, detalhes de checklist, recibos e auditorias continuam necessários.
 
-O [manual Word atualizado](downloads/instrucoes-adaptacao-api.docx) contém a justificativa individual das 23 tabelas, os 268 campos e as instruções de adaptação da API.
+A simplificação imediata recomendada é de responsabilidades e funções de manutenção duplicadas; não foi demonstrada exclusão física segura antes da transição. O código da API hospedada não está disponível para conferir todos os consumidores.
+
+O [manual Word](downloads/instrucoes-adaptacao-api.docx) contém o modelo conjunto e o dicionário físico preservado.

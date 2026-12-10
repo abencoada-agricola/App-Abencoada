@@ -1,3 +1,5 @@
+> **Modelo conjunto dos bancos:** GMAIS é a origem dos cadastros oficiais; o APP_ABENCOADA é complementar. Consulte a [revisão de responsabilidades e simplificações](../api-v1/modelo-conjunto-gmais-20261210.md). Integração ainda não implementada. Nesta revisão não houve acesso ou importação do GMAIS, alteração física de tabelas nem exclusão de dados.
+
 > Estado atual conferido: **23 tabelas, 268 colunas, 13 FKs, 53 CHECKs, 32 índices e cinco triggers**. Aplicadas as revisões de tamanhos e retirada da tabela vazia de fotos. Consulte [persistência atual](../api-v1/persistencia-20261210.md). Os números anteriores abaixo registram etapas históricas.
 
 > **Atualização após a aplicação de 10/12/2026:** o APP_ABENCOADA já usa a [persistência padronizada atual](../api-v1/persistencia-20261210.md), com 24 tabelas e 270 colunas. Os relatos anteriores de nomes e propostas neste arquivo permanecem históricos. O padrão estrutural do ERP continua como referência, sem acesso ou cópia de dados na execução da migração.

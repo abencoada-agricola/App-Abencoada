@@ -54,3 +54,10 @@ Rules:
 - Estado conferido em 10/12/2026: 23 tabelas e 268 colunas; usar o mapa atual de persistência. Os baselines de 24 tabelas são históricos.
 - `scripts/migrate-field-sizes.ps1 -Mode Check`, `scripts/retire-legacy-photos.ps1 -Mode Check` e o Check de nomes reconhecem a estrutura final. Não reaplicar migrations com marcador já presente.
 - Limites da API estão em `docs/api-v1/limites-entrada-20261210.json`; a implementação hospedada permanece sob responsabilidade do provedor.
+
+## Modelo conjunto com o ERP
+
+- GMAIS_ABENCOADA é a origem oficial dos cadastros de usuários, frotas, materiais e demais referências confirmadas; o APP é complementar. Seguir `docs/api-v1/modelo-conjunto-gmais-20261210.md`. A sincronização ainda não foi implementada.
+- Não manter edição concorrente de atributos ERP. Antes de implementar, confirmar interface, chave estável, empresa/filial, unidade e dono por campo; não usar e-mail/nome/placa como vínculo definitivo.
+- Referências locais, snapshots, recibos e históricos não são duplicações dispensáveis. USUARIOS_REMOVIDOS é candidata à retirada somente após a transição, revisão de snapshots e adaptação de consumidores.
+- Esta revisão não autoriza consultar ou importar registros do GMAIS. Não inferir exclusão por ausência em lote parcial nem limpar filas offline.

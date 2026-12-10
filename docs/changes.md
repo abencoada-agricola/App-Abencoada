@@ -442,3 +442,7 @@ Documentados padrão de desenvolvimento, glossário e critérios de revisão com
 ## 2026-12-10 — Manual Word atualizado
 
 O [Word editável](api-v1/downloads/instrucoes-adaptacao-api.docx) foi atualizado com as 23 tabelas, 268 campos, configurações, limites, orientação de adaptação da API e S3. A [revisão de necessidade](api-v1/revisao-necessidade-tabelas-20261210.md) não identificou outra tabela comprovadamente dispensável; nenhuma tabela foi excluída nesta revisão. Documento conferido em 23 páginas no Word nativo, com rasterização e revisão visual.
+
+## 2026-12-10 — Revisão para trabalho conjunto com o GMAIS
+
+Definida origem oficial dos cadastros no GMAIS e papel complementar do APP_ABENCOADA. A matriz de 23 tabelas identifica referências sincronizadas, complementos, segurança, operação e estruturas condicionais; USUARIOS_REMOVIDOS passa a candidata à retirada após transição. Manual Word atualizado, preservando o dicionário de 268 campos. Conferência somente leitura no APP; nenhuma conexão, importação ou alteração no GMAIS, nenhuma alteração física ou exclusão no APP e nenhuma mudança funcional no cliente/API. Integração e adequação de consumidores permanecem pendentes.

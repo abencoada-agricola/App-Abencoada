@@ -5268,5 +5268,132 @@
       "retired_by": "20261210-zzz-retire-legacy-photos",
       "reason": "Tabela vazia retirada; imagens no S3, sem tabela substituta nesta etapa."
     }
-  ]
+  ],
+  "integration_design": {
+    "state": "planned-not-implemented",
+    "document": "modelo-conjunto-gmais-20261210.md",
+    "master_data_authority": "GMAIS_ABENCOADA",
+    "scope": "Cadastros oficiais definidos pelo usuário; fonte de identidade e dono por campo a confirmar com o provedor.",
+    "current_schema_unchanged": true,
+    "gmais_accessed": false,
+    "gmais_data_imported": false,
+    "tables": [
+      {
+        "table": "app.FROTAS",
+        "target_role": "Referência sincronizada e complemento",
+        "decision": "Manter identidade interna e código público. GMAIS fornece cadastro e situação; configurações de medidores/tanque exigem origem por campo."
+      },
+      {
+        "table": "app.MATERIAIS",
+        "target_role": "Referência sincronizada",
+        "decision": "GMAIS fornece código, descrição e unidade quando mapeados. Remover manutenção independente na API; manter a referência local."
+      },
+      {
+        "table": "app.LOCAIS_MATERIAIS",
+        "target_role": "Referência sincronizada e complemento",
+        "decision": "Local/material autorizados vêm do ERP; leitura de registradora e versão podem ser do app. Não confundir local de estoque com frente de trabalho."
+      },
+      {
+        "table": "app.USUARIOS_PERFIS",
+        "target_role": "Cadastro externo e autorização do app",
+        "decision": "Identidade e situação vêm do GMAIS; papéis e permissões do app precisam de regra própria ou mapeamento confirmado. Não permitir recriação independente do cadastro."
+      },
+      {
+        "table": "app_auth.USUARIOS",
+        "target_role": "Autenticação do app",
+        "decision": "Manter contas e hashes até existir solução de identidade homologada. Receber cadastro do ERP não equivale a autenticar com sua senha."
+      },
+      {
+        "table": "app_auth.SESSOES",
+        "target_role": "Segurança do app",
+        "decision": "Manter sessões e revogação; inativação sincronizada deve bloquear novos acessos e invalidar credenciais conforme regra definida."
+      },
+      {
+        "table": "private.USUARIOS_REMOVIDOS",
+        "target_role": "Candidata à retirada após transição",
+        "decision": "A remoção/restauração independente deixa de fazer sentido com cadastro mestre no ERP. Preservar snapshots existentes até resolver o legado e adaptar API e telas."
+      },
+      {
+        "table": "app.FROTAS_MEDIDORES_SIMULADOS",
+        "target_role": "Condicional ao modo de teste",
+        "decision": "Manter enquanto existir o modo de teste. Não sincronizar leituras simuladas para cadastros oficiais; não excluir por estar vazia."
+      },
+      {
+        "table": "app.ABASTECIMENTOS",
+        "target_role": "Operação do app",
+        "decision": "Manter lançamentos, leituras, snapshots, identificação do autor e históricos. Destino no ERP depende de interface futura."
+      },
+      {
+        "table": "app.MOVIMENTOS",
+        "target_role": "Operação do app",
+        "decision": "Manter transferências e ocorrências, sem duplicar os cadastros mestres. Retorno ao ERP ainda não implementado."
+      },
+      {
+        "table": "app.CHECKLIST_MODELOS",
+        "target_role": "Configuração funcional do app",
+        "decision": "Manter versões dos modelos. Não há fonte ERP equivalente confirmada para substituir a estrutura."
+      },
+      {
+        "table": "app.CHECKLIST_PERGUNTAS",
+        "target_role": "Configuração funcional do app",
+        "decision": "Manter perguntas e ordem por versão."
+      },
+      {
+        "table": "app.CHECKLISTS",
+        "target_role": "Operação do app",
+        "decision": "Manter respostas de cabeçalho, autor e versão respondida."
+      },
+      {
+        "table": "app.CHECKLIST_RESPOSTAS",
+        "target_role": "Histórico operacional",
+        "decision": "Manter respostas e textos históricos; não reconstruir pelo cadastro atual."
+      },
+      {
+        "table": "app.CHECKLIST_PROVIDENCIAS",
+        "target_role": "Operação do app",
+        "decision": "Manter acompanhamento e resoluções."
+      },
+      {
+        "table": "app.CONFIGURACOES",
+        "target_role": "Configuração do app",
+        "decision": "Manter regras específicas; não copiar parâmetros completos do ERP."
+      },
+      {
+        "table": "private.DISPOSITIVOS",
+        "target_role": "Segurança e envio do app",
+        "decision": "Manter credenciais de dispositivo, inclusive revogação por inativação confirmada."
+      },
+      {
+        "table": "private.TENTATIVAS_LOGIN",
+        "target_role": "Segurança do app",
+        "decision": "Manter controle de abuso no login."
+      },
+      {
+        "table": "private.ENVIOS_RECIBOS",
+        "target_role": "Sincronização offline",
+        "decision": "Manter idempotência e confirmação por usuário/comando."
+      },
+      {
+        "table": "private.ENVIOS_AVISOS",
+        "target_role": "Sincronização offline",
+        "decision": "Manter avisos para resposta estável em reenvios."
+      },
+      {
+        "table": "private.MEDIDORES_CORRECOES",
+        "target_role": "Auditoria do app",
+        "decision": "Manter alterações de referências com antes/depois e versão final após triggers."
+      },
+      {
+        "table": "private.REGISTROS_AUDITORIA",
+        "target_role": "Auditoria operacional",
+        "decision": "Manter remoção e restauração de movimentos; isso não é remoção de cadastro ERP."
+      },
+      {
+        "table": "private.USUARIOS_ACESSOS_AUDITORIA",
+        "target_role": "Auditoria de autorização",
+        "decision": "Manter trilha de permissões e bloqueios; cadastro externo não elimina auditoria de acesso."
+      }
+    ],
+    "access_data_origin": "Majoritariamente GMAIS, conforme orientação do usuário; campos, exceções locais e autenticação a detalhar com o provedor."
+  }
 }

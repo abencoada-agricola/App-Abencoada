@@ -1,3 +1,5 @@
+> **Modelo conjunto dos bancos:** GMAIS é a origem dos cadastros oficiais; o APP_ABENCOADA é complementar. Consulte a [revisão de responsabilidades e simplificações](modelo-conjunto-gmais-20261210.md). Integração ainda não implementada. Nesta revisão não houve acesso ou importação do GMAIS, alteração física de tabelas nem exclusão de dados.
+
 # Persistência atual do APP_ABENCOADA para adaptação da API
 
 Migração `20261210-gmais-naming-storage` aplicada em 10/12/2026. Este documento e os mapas associados prevalecem sobre os nomes dos manuais, PDFs, Word e snapshots de 08/12 e 09/12. O contrato HTTP existente deve ser preservado quando possível; o código da API hospedada não foi alterado neste repositório.

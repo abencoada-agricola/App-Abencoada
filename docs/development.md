@@ -152,3 +152,7 @@ No modo sqlserver, os workflows exigem vars.SQL_API_URL; no modo api-v1, exigem 
 ## 2026-12-10 — Padrão unificado de desenvolvimento
 
 Adotado o [guia de desenvolvimento](padrao-desenvolvimento.md), com GMAIS como referência principal, [glossário](glossario.md), fluxo de especificação, revisão de impactos e critérios de aceite. Práticas úteis de Ponytail e domain-modeling foram adaptadas em documentação própria; nenhum plugin, hook ou serviço externo foi instalado. Não houve consulta ou alteração de banco nesta etapa documental.
+
+## 2026-12-10 — Revisão para trabalho conjunto com o GMAIS
+
+Definida origem oficial dos cadastros no GMAIS e papel complementar do APP_ABENCOADA. A matriz de 23 tabelas identifica referências sincronizadas, complementos, segurança, operação e estruturas condicionais; USUARIOS_REMOVIDOS passa a candidata à retirada após transição. Manual Word atualizado, preservando o dicionário de 268 campos. Conferência somente leitura no APP; nenhuma conexão, importação ou alteração no GMAIS, nenhuma alteração física ou exclusão no APP e nenhuma mudança funcional no cliente/API. Integração e adequação de consumidores permanecem pendentes.

@@ -1,3 +1,5 @@
+> **Modelo conjunto dos bancos:** GMAIS é a origem dos cadastros oficiais; o APP_ABENCOADA é complementar. Consulte a [revisão de responsabilidades e simplificações](api-v1/modelo-conjunto-gmais-20261210.md). Integração ainda não implementada. Nesta revisão não houve acesso ou importação do GMAIS, alteração física de tabelas nem exclusão de dados.
+
 # Padrão de desenvolvimento do APP Abençoada
 
 Aprovado em 10/12/2026. O GMAIS_ABENCOADA é a referência principal de modelagem do negócio. Este guia aplica práticas úteis de simplicidade, vocabulário compartilhado e revisão ao projeto; não instala plugins, hooks ou serviços e não autoriza alterações no ERP.
