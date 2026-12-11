@@ -175,9 +175,3 @@ No quadro, as rotas são relativas a /api/v1. Documentar a descontinuação no O
 10. Publicar versões compatíveis, conferir o conteúdo efetivamente servido e o APK gerado, validar backup/recuperação e observar falhas após a virada.
 
 Preferir preservar a URL base configurada e os UUIDs. Filas e cache de login são vinculados à conexão e à conta. Mudança de domínio/identidade exige transição com reconciliação; não limpar IndexedDB, arquivo cifrado, rascunhos ou recibos.
-
-## Critério de conclusão
-
-Entregar ao aplicativo o OpenAPI atualizado, as decisões de origem por campo, o mecanismo de identidade, os escopos, a política de inativação e a evidência dos testes acima. Servidor respondendo health e cliente compilando não homologam integração ERP, autenticação ou escrita de movimentos.
-
-As 35 suítes locais e o teste de navegador com API sintética já passaram na revisão registrada. A API real recriada, S3 e o aparelho físico ainda precisam de homologação. O script check-api-v1.mjs usa o OpenAPI histórico: atualizar a referência e os critérios para o contrato final, incluindo work_front, limites e rotas descontinuadas, antes de utilizá-lo como aprovação automática. Não contornar divergência simplesmente desabilitando validação.
