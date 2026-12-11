@@ -450,3 +450,7 @@ Definida origem oficial dos cadastros no GMAIS e papel complementar do APP_ABENC
 ## 2026-12-11 — Retirada de usuários removidos
 
 Retirada apenas a tabela vazia private.USUARIOS_REMOVIDOS, com nova migração ordenada, backup COPY_ONLY/CHECKSUM e VERIFYONLY aprovado. Simulação e conferência das quatro operações com rollback; SHA-256 das 22 tabelas mantidas preservado. Contas, perfis ativos, sessões, credenciais, históricos e permissões não foram removidos. Painel API v1 deixa de consultar perfis removidos, esconde remover/restaurar e bloqueia essas ações antes de emitir HTTP. O provedor precisa adaptar as rotas e consultas da API hospedada. Sem acesso ao GMAIS. Mapa atual: 22 tabelas e 250 colunas. A diretriz de simplificação exige demonstrar inutilidade e preservar dados e consumidores antes de futuras retiradas.
+
+## 2026-12-11 — Guia para o responsável pela API
+
+Publicado roteiro de adaptação ao modelo atual de 22 tabelas e 250 campos, com referências, origem ERP, identidade, escopos, bootstrap, operações, work_front, limites, transações, S3, retirada do fluxo de perfis removidos e critérios de homologação. Índices e README apontam para o guia atual. Incluídas revisões de prontidão e de necessidade dos campos, distinguindo candidatos de retiradas aplicadas. Documentação apenas: sem alteração de banco, aplicativo ou API hospedada nesta publicação.

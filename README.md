@@ -1,3 +1,5 @@
+**Para adaptar a API:** siga o [guia de implementação de 11/12/2026](docs/api-v1/guia-adaptacao-api-20261211.md), com etapas para SQL atual, cadastros GMAIS, login, operações, S3 e homologação.
+
 > **Atualização de 11/12/2026:** private.USUARIOS_REMOVIDOS foi retirada vazia, após backup verificado e testes com rollback. Estado atual: **22 tabelas e 250 colunas**, 13 FKs, 53 CHECKs, 31 índices e cinco triggers. Foram preservados os dados das 22 tabelas por SHA-256. As ações de remover/restaurar usuário e a consulta de removidos foram desativadas no cliente API v1; o provedor deve retirar os usos equivalentes na API hospedada. Não houve acesso ou alteração no GMAIS. A integração ERP continua pendente. Os trechos anteriores abaixo são históricos quando citam a tabela retirada.
 
 > **Modelo conjunto dos bancos:** GMAIS é a origem dos cadastros oficiais; o APP_ABENCOADA é complementar. Consulte a [revisão de responsabilidades e simplificações](docs/api-v1/modelo-conjunto-gmais-20261210.md). Integração ainda não implementada. Nesta revisão não houve acesso ou importação do GMAIS, alteração física de tabelas nem exclusão de dados.
@@ -12,12 +14,12 @@ O [mapa da API](docs/api-v1/persistencia-20261210.md) foi atualizado. Conferênc
 
 Aplicativo Android para abastecimentos, transferências, ocorrências e checklists, com painel web de gestão.
 
-**Estado de 10/12/2026:** a padronização do APP_ABENCOADA foi aplicada, com 24 tabelas e 270 colunas. Tabelas e campos receberam nomes por entidade; a frota possui chave interna int e preserva o código antigo em FroCodApp. Dados e permissões foram conferidos antes/depois, e os testes SQL passaram com rollback. A API hospedada ainda precisa ser adaptada e homologada; S3 continua pendente. Preserve filas, rascunhos e recibos dos aparelhos.
+**Estado atual de 11/12/2026:** o APP_ABENCOADA utiliza 22 tabelas e 250 colunas após as retiradas autorizadas. Tabelas e campos receberam nomes por entidade; a frota possui chave interna int e preserva o código antigo em FroCodApp. Dados e permissões foram conferidos antes/depois, e os testes SQL passaram com rollback. A API hospedada ainda precisa ser adaptada e homologada; S3 continua pendente. Preserve filas, rascunhos e recibos dos aparelhos.
 
 - [Persistência atual e instruções da API após a padronização](docs/api-v1/persistencia-20261210.md)
-- [Mapeamento aplicado das 270 colunas](docs/api-v1/mapeamento-persistencia-20261210.csv)
+- [Mapeamento atual dos 250 campos](docs/api-v1/mapeamento-persistencia-20261210.csv)
 - [Guia conceitual anterior de 09/12 em PDF](docs/api-v1/downloads/instrucoes-adaptacao-api.pdf)
-- [Guia anterior de 09/12 editável em Word](docs/api-v1/downloads/instrucoes-adaptacao-api.docx)
+- [Manual atualizado editável em Word](docs/api-v1/downloads/instrucoes-adaptacao-api.docx)
 - [Manual completo do banco e da adaptação da API](docs/api-v1/manual-banco-APP_ABENCOADA.md)
 - [Adendo vigente de medidores e imagens](docs/api-v1/correcao-versoes-20261209.md)
 - [Painel web](https://abencoada-agricola.github.io/App-Abencoada/)
