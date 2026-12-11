@@ -1,3 +1,18 @@
+# Preparar e testar o projeto
+
+Com Node.js 22 e npm, executar na raiz:
+
+~~~sh
+npm ci
+npm test
+npm run build
+npm run build:mobile
+~~~
+
+Publicação oficial: APP_BACKEND=api-v1 e API_V1_URL=https://gmaiserp-api.gmais-sistemas.com.br. A conexão SQL e as credenciais S3 ficam somente no servidor da API. Para testar no navegador, usar a saída de build e uma origem autorizada ou o servidor sintético dos testes, não presumir que o CORS de produção permite qualquer localhost.
+
+Preservar filas, rascunhos e IDs ao atualizar. Não repetir migrações aplicadas; alterações físicas exigem uma nova migração ordenada e os testes correspondentes.
+
 # Desenvolvimento atual
 
 A publicação oficial usa API v1. As referências atuais estão no README e em docs/api-v1/funcionamento-completo-api.md. Cadastros oficiais são consultados no cliente; regras/permissões do app e checklists permanecem administrativos. As seções datadas abaixo registram etapas anteriores e não substituem o catálogo atual.
