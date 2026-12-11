@@ -1,3 +1,7 @@
+## 2026-12-11 — Medidores simulados retirados e datas consolidadas
+
+Retiradas a tabela de medidores simulados (30 linhas arquivadas), sua trigger e FroSimExiste. Removidas seis cópias textuais de datas, preservando datetimeoffset(7), fuso e precisão já armazenados. Estado: 21 tabelas/233 campos, 12 FKs, 51 CHECKs, 30 índices e quatro triggers. Backup COPY_ONLY/CHECKSUM e VERIFYONLY; SHA-256 dos valores mantidos idêntico e testes SQL com rollback de quatro operações e datas antes/depois. Cliente API passa a ordenar as últimas leituras por instante, considerando offset e sete casas. GMAIS não acessado; API hospedada ainda exige adaptação.
+
 ## 2026-12-11 — Retirada de referências de fabricante e campos legados vazios
 
 Aplicada migração ordenada com backup COPY_ONLY/CHECKSUM e VERIFYONLY; retirados sete campos, preservando conteúdo dos campos de tanque fora do banco operacional e do Git. Estado: 22 tabelas/243 campos, 51 CHECKs, 13 FKs, 31 índices, cinco triggers. SHA-256 dos dados mantidos idêntico. Quatro operações, medidores, versões, recibos e limites testados com rollback antes/depois. Removido link de fabricante do painel. Mapeamento e manual atualizados; API hospedada exige adaptação pelo provedor. GMAIS não acessado.

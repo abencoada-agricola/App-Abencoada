@@ -1,3 +1,5 @@
+**Atualização de medidores e datas em 11/12/2026:** 21 tabelas, 233 campos, 12 FKs, 51 CHECKs, 30 índices e quatro triggers. Retirada a tabela de medidores simulados e consolidadas seis cópias textuais de datas em seus campos datetimeoffset(7), sem alterar os valores mantidos. Backup e arquivo local preservam o conteúdo retirado. A API hospedada precisa aplicar o [mapeamento e as regras de datas](docs/api-v1/medidores-datas-20261211.md). Os estados de 22 tabelas/243 ou 250 campos abaixo são históricos.
+
 **Limpeza aplicada em 11/12/2026:** 22 tabelas e 243 colunas, 13 FKs, 51 CHECKs, 31 índices e cinco triggers. Retirados quatro campos de referência/pesquisa do tanque e três campos legados vazios. Backup COPY_ONLY/CHECKSUM verificado e dados mantidos conferidos por SHA-256. Testes das quatro operações, medidores, versões, recibos e limites passaram com rollback antes e depois. Consulte a [limpeza e adaptação da API](docs/api-v1/limpeza-campos-20261211.md). GMAIS não foi acessado; a API hospedada ainda precisa aplicar o mapeamento.
 
 **Para adaptar a API:** siga o [guia de implementação de 11/12/2026](docs/api-v1/guia-adaptacao-api-20261211.md), com etapas para SQL atual, cadastros GMAIS, login, operações, S3 e homologação.
@@ -16,10 +18,10 @@ O [mapa da API](docs/api-v1/persistencia-20261210.md) foi atualizado. Conferênc
 
 Aplicativo Android para abastecimentos, transferências, ocorrências e checklists, com painel web de gestão.
 
-**Estado após a limpeza de 11/12/2026:** o APP_ABENCOADA utiliza 22 tabelas e 243 colunas após as retiradas autorizadas. Tabelas e campos receberam nomes por entidade; a frota possui chave interna int e preserva o código antigo em FroCodApp. Dados e permissões foram conferidos antes/depois, e os testes SQL passaram com rollback. A API hospedada ainda precisa ser adaptada e homologada; S3 continua pendente. Preserve filas, rascunhos e recibos dos aparelhos.
+**Histórico da primeira limpeza de 11/12/2026:** o APP_ABENCOADA utiliza 22 tabelas e 243 colunas após as retiradas autorizadas. Tabelas e campos receberam nomes por entidade; a frota possui chave interna int e preserva o código antigo em FroCodApp. Dados e permissões foram conferidos antes/depois, e os testes SQL passaram com rollback. A API hospedada ainda precisa ser adaptada e homologada; S3 continua pendente. Preserve filas, rascunhos e recibos dos aparelhos.
 
 - [Persistência atual e instruções da API após a padronização](docs/api-v1/persistencia-20261210.md)
-- [Mapeamento atual dos 243 campos](docs/api-v1/mapeamento-persistencia-20261210.csv)
+- [Mapeamento atual dos 233 campos](docs/api-v1/mapeamento-persistencia-20261210.csv)
 - [Guia conceitual anterior de 09/12 em PDF](docs/api-v1/downloads/instrucoes-adaptacao-api.pdf)
 - [Manual atualizado editável em Word](docs/api-v1/downloads/instrucoes-adaptacao-api.docx)
 - [Manual completo do banco e da adaptação da API](docs/api-v1/manual-banco-APP_ABENCOADA.md)

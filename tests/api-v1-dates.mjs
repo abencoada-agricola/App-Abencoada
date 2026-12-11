@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {compareApiInstants} from '../web/api-v1-dates.js';
+import {hydrateSavedFleetReadings} from '../web/api-v1-readings.js';
+assert.equal(compareApiInstants('2026-12-11T12:00:00-03:00','2026-12-11T15:00:00Z'),0);
+assert.equal(compareApiInstants('2026-12-11T12:00:00.1234567-03:00','2026-12-11T15:00:00.1234566Z'),1);
+assert.equal(compareApiInstants('2026-12-11T23:30:00-03:00','2026-12-12T01:00:00Z'),1);
+assert.throws(()=>compareApiInstants('2026-12-11','2026-12-11T12:00:00Z'),/fuso/);
+assert.throws(()=>compareApiInstants('2026-12-11T12:00:00','2026-12-11T12:00:00Z'),/fuso/);
+const session={user:{id:'user',role:'operator',permissions:{refuel:true}},apiBase:'https://example.test',fleets:[{id:'22',meter_fields:{km:true,engine:false,elevator:false},gmais_readings:{km:999999,simulatedFields:['km']}}]};
+const row=(id,received_at)=>({id,received_at,kind:'refuel',state:'active',fleet_code:'22'});
+const run=rows=>hydrateSavedFleetReadings(session,{pages:async()=>rows,request:async path=>({id:path.split('/').at(-1),kind:'refuel',state:'active',data:{fleet_code:'22',meter_fields:{km:true},readings:{km:path.endsWith('/new')?'200':'100'}}})});
+let result=await run([row('new','2026-12-11T12:00:00-03:00'),row('old','2026-12-11T14:00:00Z')]);
+assert.equal(result.fleets[0].last_km,200);assert.equal(result.fleets[0].savedReadingSource.km,'new');
+result=await run([row('old','2026-12-11T15:00:00.1234566Z'),row('new','2026-12-11T12:00:00.1234567-03:00')]);assert.equal(result.fleets[0].last_km,200);
+assert.equal(session.fleets[0].gmais_readings.km,999999,'Catálogo não é alterado nem adotado como leitura real.');
+console.log('Datas API: fusos, virada do dia, sete casas, rejeição de data ambígua e última leitura real aprovados.');

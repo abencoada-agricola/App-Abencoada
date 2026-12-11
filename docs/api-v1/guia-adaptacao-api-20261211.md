@@ -6,20 +6,20 @@ Revisão de 11/12/2026. Destinado ao responsável pela implementação da API. E
 
 Android e site continuam consumindo HTTPS. O GMAIS é a origem dos cadastros oficiais; o APP_ABENCOADA mantém as referências necessárias ao aplicativo, os movimentos, históricos, configurações, recibos e controles de acesso. Imagens ficam no S3, sem conteúdo de imagem ou tabela nova de fotos/metadados no SQL nesta etapa.
 
-O banco atual tem **22 tabelas, 243 colunas, 13 FKs, 51 CHECKs, 31 índices e cinco triggers**. Não recriar tabelas antigas nem executar migrations de instalação para fazê-las reaparecer. O aplicativo ainda não foi homologado com a API recriada e a sincronização real do ERP não foi implementada nesta revisão.
+O banco atual tem **21 tabelas, 233 colunas, 12 FKs, 51 CHECKs, 30 índices e quatro triggers**. Não recriar tabelas antigas nem executar migrations de instalação para fazê-las reaparecer. O aplicativo ainda não foi homologado com a API recriada e a sincronização real do ERP não foi implementada nesta revisão.
 
 ## Fontes que devem orientar a implementação
 
 | Arquivo | Como usar |
 | --- | --- |
-| [Mapa completo de campos](mapeamento-persistencia-20261210.csv) | Substituir nomes antigos, tipos, nulabilidade, vínculos e defaults nos modelos/consultas. Contém os 243 campos atuais. |
+| [Mapa completo de campos](mapeamento-persistencia-20261210.csv) | Substituir nomes antigos, tipos, nulabilidade, vínculos e defaults nos modelos/consultas. Contém os 233 campos atuais. |
 | [Mapa estruturado](mapeamento-persistencia-20261210.json) | Ler columns como estado atual; retired_columns contém apenas campos retirados. integration_design descreve projeto pendente, não sincronização implantada. |
-| [Catálogo físico de 11/12](../database/APP_ABENCOADA-20261211-clean.schema.json) | Conferir colunas, PKs, FKs, CHECKs, índices, triggers e configurações. Contém metadados, sem registros operacionais. |
+| [Catálogo físico de 11/12](../database/APP_ABENCOADA-20261211-dates.schema.json) | Conferir colunas, PKs, FKs, CHECKs, índices, triggers e configurações. Contém metadados, sem registros operacionais. |
 | [Persistência atual](persistencia-20261210.md) | Consultar identidade, escrita das operações, recibos e regras de versão. A atualização de 11/12 prevalece sobre contagens históricas. |
 | [Limites de entrada](limites-entrada-20261210.json) | Implementar validações antes de gravar, alinhadas à capacidade física Unicode. |
 | [Modelo conjunto dos bancos](modelo-conjunto-gmais-20261210.md) | Definir origem de cadastro, complemento local, escopo e transição. |
 | [Revisão de prontidão](revisao-prontidao-20261211.md) | Ver os testes executados e o que ainda depende da API real. |
-| [Limpeza aplicada](limpeza-campos-20261211.md) | Conferir os sete campos retirados, a compatibilidade legada e o tratamento na API. A revisão anterior de 250 campos é histórica. |
+| [Limpeza aplicada](limpeza-campos-20261211.md) | Conferir os sete campos retirados, a compatibilidade legada e o tratamento na API. As revisões anteriores de 250 e 243 campos são históricas. |
 | [Manual Word](downloads/instrucoes-adaptacao-api.docx) | Consultar explicações de tabelas, campos e responsabilidades. |
 
 O [OpenAPI histórico](openapi-luiz.json) registra o contrato de origem e ajuda a localizar rotas e DTOs. Não é um script de criação do banco nem uma especificação final aprovada da integração ERP. A [extensão de Frente de Trabalho](work-front-extension.json) precisa ser incorporada ao contrato servido.
@@ -36,7 +36,7 @@ O [OpenAPI histórico](openapi-luiz.json) registra o contrato de origem e ajuda 
 
 | Área | Persistência atual |
 | --- | --- |
-| Frotas | app.FROTAS e app.FROTAS_MEDIDORES_SIMULADOS |
+| Frotas | app.FROTAS |
 | Materiais e pares de local | app.MATERIAIS e app.LOCAIS_MATERIAIS |
 | Abastecimentos | app.ABASTECIMENTOS |
 | Transferências e ocorrências | app.MOVIMENTOS |
@@ -59,6 +59,18 @@ Não selecionar, inserir, atualizar nem mapear FroTanObs, FroTanOri, FroTanPes, 
 FroTanqueLitros continua sendo a capacidade usada nas validações. Não substituir por links ou estimativas de fabricante. A API não precisa enviar tank_reference.source, note ou researchedAt; o painel deixou de exibir o link do fabricante. Demais metadados do tanque foram mantidos.
 
 Usar AbaModoAbastecimento para manual/recorder e AbaRegistradoraInicial/AbaRegistradoraFinal para a registradora. Idempotência continua em private.ENVIOS_RECIBOS por usuário/comando. AbaModoCapturaLegado admite NULL ou quick, com DEFAULT quick; AbaOrigemAssinaturaLegada admite NULL ou account com UsuId preenchido. O antigo formato full/declared não é suportado; traduzir eventuais comandos antigos de forma explícita ou rejeitar sem apagar a fila. Não truncar, descartar ou confirmar um registro que não foi gravado.
+
+### Medidores simulados e datas tipadas
+
+A migração 20261211-zzzz-retire-simulation-dates retirou app.FROTAS_MEDIDORES_SIMULADOS, sua trigger e FroSimExiste. Não consultar nem recriar essa tabela ou o array simulatedFields; não usar leituras artificiais como leituras reais. Preservar leituras, IDs, versões, operações existentes e filas. FroTeste/AbaTeste/MovTeste continuam classificando o histórico. LomMedidorSimulado é um recurso distinto de registradora, não foi retirado nesta migração.
+
+Usar FroRefDat, FroTanDat, AbaAntDat, CorAntDat, CorPosDat e CprResolvidoEm como fontes únicas datetimeoffset(7). Retirados FroRefDatTxt, FroTanDatTxt, AbaAntDatTxt, CorAntDatTxt, CorPosDatTxt e CprDataOriginal. Atualizar modelos SQL, INSERT/UPDATE/SELECT e serializadores para usar somente os campos tipados. Em resoluções, resolvedAt deriva de CprResolvidoEm.
+
+Datas de eventos entram e saem como ISO 8601 com Z ou offset explícito, até sete casas fracionárias. Exemplo: 2026-12-11T23:59:59.1234567-03:00. Não usar toLocaleString para gravar, nem interpretar dd/MM/yyyy no SQL. No servidor, usar parâmetro datetimeoffset(7) e tipo que preserve sete casas (por exemplo DateTimeOffset); não converter primeiro para Date JavaScript ou timestamp sem fuso. Para leitura textual SQL, CONVERT(nvarchar(48),campo,127) preserva a precisão; strings de datas são formato de transporte, não colunas novas no banco.
+
+AbaData permanece date: dia operacional YYYY-MM-DD, sem conversão para UTC que desloque o dia. Eventos mantêm horário/fuso originais; exibição brasileira é responsabilidade do cliente. Ordenar instantes cronologicamente, não alfabeticamente por ISO de offsets diferentes. Referências antigas de frota tinham texto sem fuso: seu datetimeoffset existente foi mantido sem deslocamento; o fuso original não foi deduzido. Texto original está no backup local, fora do Git.
+
+Idempotência continua usando a normalização/digest existente, não reformate timestamps de comandos pendentes nem recalcule recibos históricos. Campos já gravados não foram atualizados. Testar offsets equivalentes, virada de dia, sete casas e operação offline. A API hospedada ainda deve ser adaptada pelo provedor.
 
 ### Identidade da frota
 

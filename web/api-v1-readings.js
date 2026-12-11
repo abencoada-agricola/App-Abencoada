@@ -1,3 +1,4 @@
+import {compareApiInstants} from './api-v1-dates.js';
 const meters=['km','engine','elevator'];
 const valid=value=>(typeof value==='number'||typeof value==='string'&&/^\d+(\.\d+)?$/.test(value))&&value!==null&&Number.isFinite(Number(value))&&Number(value)>=0&&Number(value)<=1e9;
 
@@ -16,7 +17,7 @@ export function retainSavedFleetReadings(session,previous){
 export async function hydrateSavedFleetReadings(session,client,{previous,detailCache=new Map()}={}){
  if(!session.user.permissions.refuel)return session;
  try{
-  const rows=(await client.pages('/api/v1/operations?kind=refuel&state=active')).filter(r=>r.kind==='refuel'&&r.state==='active').sort((a,b)=>String(b.received_at).localeCompare(String(a.received_at))||String(b.id).localeCompare(String(a.id)));
+  const rows=(await client.pages('/api/v1/operations?kind=refuel&state=active')).filter(r=>r.kind==='refuel'&&r.state==='active').sort((a,b)=>compareApiInstants(b.received_at,a.received_at)||String(b.id).localeCompare(String(a.id)));
   const fleets=[];
   for(const fleet of session.fleets){
    const history=rows.filter(r=>r.fleet_code===fleet.id),readings={},sources={};
