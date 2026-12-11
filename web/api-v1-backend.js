@@ -28,7 +28,7 @@ async function adminSave(p){
  case 'import-fleets':{const response=await fetch('./fleets.json');if(!response.ok)throw Error('Catálogo indisponível.');const rows=await response.json();if(rows.length>1000)throw Error('A API aceita até 1.000 frotas por importação.');return client.request('/api/v1/fleets/import',{method:'POST',body:{items:rows.map(f=>({code:f.id,name:f.name,type:f.type,...(f.model?{model:f.model}:{}),...(f.meter_fields?{meter_fields:f.meter_fields}:{})}))}});}
  case 'member':result=await client.request('/api/v1/members',{method:'POST',body:{username:p.username.toLowerCase(),email:p.email,name:p.name,role:p.role,permissions:p.permissions}});members=[];return result;
  case 'member-access':return client.request('/api/v1/members/'+enc(await memberId(p.email)),{method:'PATCH',body:{role:p.role,permissions:p.permissions}});
- case 'member-remove':case 'member-restore':result=await client.request('/api/v1/members/'+enc(await memberId(p.email))+'/'+(p.action==='member-remove'?'remove':'restore'),{method:'POST'});members=[];return result;
+ case 'member-remove':case 'member-restore':throw Error('A remoção e a restauração de usuários pelo aplicativo foram desativadas. O cadastro será controlado pelo GMAIS.');
  case 'rules':return client.request('/api/v1/rules',{method:'PUT',body:{allow_future_date:p.rules.futureDate===true}});
  default:throw Error('Esta alteração não está disponível no contrato da API.');
  }
@@ -46,7 +46,7 @@ export async function api(path,options={}){
  if(route==='operations-admin')return {operations:(await operations()).filter(o=>['transfer','occurrence'].includes(o.kind))};
  if(route==='occurrence-photo')return client.request('/api/v1/operations/'+enc(params.get('id'))+'/photo');
  if(route==='record-controls'){if(!p)return {records:await operations(null,'removed')};return client.request('/api/v1/operations/'+enc(p.id)+'/'+p.action,{method:'POST',...(p.action==='remove'?{body:{reason:p.reason}}:{})});}
- if(route==='admin'){if(p)return adminSave(p);const [active,removed]=await Promise.all([client.pages('/api/v1/members?state=active'),client.pages('/api/v1/members?state=removed')]);members=[...active,...removed].map(memberKey);return {members:active.map(memberKey),removedMembers:removed.map(memberKey)};}
+ if(route==='admin'){if(p)return adminSave(p);const active=await client.pages('/api/v1/members?state=active');members=active.map(memberKey);return {members,removedMembers:[]};}
  if(route==='team-password')return client.request('/api/v1/members/'+enc(await memberId(p.email))+'/password-reset',{method:'POST'});
  if(route==='checklists-admin'){
   if(p?.action==='resolve')await client.request('/api/v1/checklists/'+enc(p.id)+'/resolutions',{method:'POST',body:{question_id:p.questionId,notes:p.notes}});

@@ -156,3 +156,7 @@ Adotado o [guia de desenvolvimento](padrao-desenvolvimento.md), com GMAIS como r
 ## 2026-12-10 — Revisão para trabalho conjunto com o GMAIS
 
 Definida origem oficial dos cadastros no GMAIS e papel complementar do APP_ABENCOADA. A matriz de 23 tabelas identifica referências sincronizadas, complementos, segurança, operação e estruturas condicionais; USUARIOS_REMOVIDOS passa a candidata à retirada após transição. Manual Word atualizado, preservando o dicionário de 268 campos. Conferência somente leitura no APP; nenhuma conexão, importação ou alteração no GMAIS, nenhuma alteração física ou exclusão no APP e nenhuma mudança funcional no cliente/API. Integração e adequação de consumidores permanecem pendentes.
+
+## 2026-12-11 — Retirada de usuários removidos
+
+Retirada apenas a tabela vazia private.USUARIOS_REMOVIDOS, com nova migração ordenada, backup COPY_ONLY/CHECKSUM e VERIFYONLY aprovado. Simulação e conferência das quatro operações com rollback; SHA-256 das 22 tabelas mantidas preservado. Contas, perfis ativos, sessões, credenciais, históricos e permissões não foram removidos. Painel API v1 deixa de consultar perfis removidos, esconde remover/restaurar e bloqueia essas ações antes de emitir HTTP. O provedor precisa adaptar as rotas e consultas da API hospedada. Sem acesso ao GMAIS. Mapa atual: 22 tabelas e 250 colunas. A diretriz de simplificação exige demonstrar inutilidade e preservar dados e consumidores antes de futuras retiradas.

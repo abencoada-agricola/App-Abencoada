@@ -43,13 +43,13 @@ function Effective-Permissions([bool]$after){
     $result -join ';'
 }
 function Assert-Shape {
-    if((Scalar 'SELECT COUNT(*) FROM sys.tables') -ne $(if($retired){23}else{24})){throw 'Quantidade inesperada de tabelas.'}
-    if((Scalar 'SELECT COUNT(*) FROM sys.columns c JOIN sys.tables t ON t.object_id=c.object_id') -ne $(if($retired){268}else{270})){throw 'Quantidade inesperada de colunas.'}
+    if((Scalar 'SELECT COUNT(*) FROM sys.tables') -ne $(if($removedUsers){22}elseif($retired){23}else{24})){throw 'Quantidade inesperada de tabelas.'}
+    if((Scalar 'SELECT COUNT(*) FROM sys.columns c JOIN sys.tables t ON t.object_id=c.object_id') -ne $(if($removedUsers){250}elseif($retired){268}else{270})){throw 'Quantidade inesperada de colunas.'}
     if((Scalar 'SELECT COUNT(*) FROM sys.foreign_keys') -ne $(if($retired){13}else{14})){throw 'Chaves estrangeiras incompletas.'}
     $expectedChecks=if($retired){53}elseif((Scalar "SELECT COUNT(*) FROM sys.extended_properties WHERE class=0 AND name=N'Abencoada.FieldSizes'") -gt 0){55}else{50}
     if((Scalar 'SELECT COUNT(*) FROM sys.check_constraints') -ne $expectedChecks){throw 'CHECKs incompletos.'}
     if((Scalar 'SELECT COUNT(*) FROM sys.triggers WHERE is_ms_shipped=0') -ne 5){throw 'Triggers incompletas.'}
-    if((Scalar 'SELECT COUNT(*) FROM sys.indexes i JOIN sys.tables t ON t.object_id=i.object_id WHERE i.index_id>0') -ne $(if($retired){32}else{33})){throw 'Índices inesperados.'}
+    if((Scalar 'SELECT COUNT(*) FROM sys.indexes i JOIN sys.tables t ON t.object_id=i.object_id WHERE i.index_id>0') -ne $(if($removedUsers){31}elseif($retired){32}else{33})){throw 'Índices inesperados.'}
     if((Scalar 'SELECT COUNT(*) FROM sys.foreign_keys WHERE is_disabled=1 OR is_not_trusted=1') -ne 0){throw 'FK sem validação.'}
     if((Scalar 'SELECT COUNT(*) FROM sys.check_constraints WHERE is_disabled=1 OR is_not_trusted=1') -ne 0){throw 'CHECK sem validação.'}
     if((Scalar 'SELECT COUNT(*) FROM sys.triggers WHERE is_disabled=1 AND is_ms_shipped=0') -ne 0){throw 'Trigger desabilitada.'}
@@ -61,6 +61,8 @@ try {
     if((Scalar 'SELECT DB_NAME()') -cne 'APP_ABENCOADA'){throw 'Banco inesperado.'}
     $retired=(Scalar "SELECT COUNT(*) FROM sys.extended_properties WHERE class=0 AND name=N'Abencoada.LegacyPhotosRetired'") -gt 0
     if($retired){$projections=@($projections|Where-Object target -ne 'private.OCORRENCIAS_FOTOS_LEGADO')}
+    $removedUsers=(Scalar "SELECT COUNT(*) FROM sys.extended_properties WHERE class=0 AND name=N'Abencoada.RemovedUsersRetired'") -gt 0
+    if($removedUsers){$projections=@($projections|Where-Object target -ne 'private.USUARIOS_REMOVIDOS')}
     if($Mode -notin @('Backup','Check') -and (Scalar "SELECT COUNT(*) FROM sys.extended_properties WHERE class=0 AND name=N'Abencoada.NamingStorage'") -gt 0){throw 'Estrutura já padronizada. Use -Mode Check; não reaplique a migração.'}
     if($Mode -eq 'Backup'){
         $last=[string](Scalar "SELECT TOP(1) physical_device_name FROM msdb.dbo.backupmediafamily m JOIN msdb.dbo.backupset s ON s.media_set_id=m.media_set_id WHERE s.database_name=N'APP_ABENCOADA' AND s.type='D' ORDER BY s.backup_finish_date DESC")

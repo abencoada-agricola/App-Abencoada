@@ -61,3 +61,8 @@ Rules:
 - Não manter edição concorrente de atributos ERP. Antes de implementar, confirmar interface, chave estável, empresa/filial, unidade e dono por campo; não usar e-mail/nome/placa como vínculo definitivo.
 - Referências locais, snapshots, recibos e históricos não são duplicações dispensáveis. USUARIOS_REMOVIDOS é candidata à retirada somente após a transição, revisão de snapshots e adaptação de consumidores.
 - Esta revisão não autoriza consultar ou importar registros do GMAIS. Não inferir exclusão por ausência em lote parcial nem limpar filas offline.
+
+## Retirada do arquivo de usuários removidos
+
+- Em 11/12/2026 private.USUARIOS_REMOVIDOS foi retirada vazia. Estado atual: 22 tabelas, 250 colunas; snapshot APP_ABENCOADA-20261211.schema.json. Não recriar a tabela nem chamar remoção/restauração de perfil no cliente API v1.
+- A origem ERP não torna recibos, auditoria, operações, autenticação ou referências offline desnecessários. Retirar apenas estruturas cuja ausência foi validada com preservação de dados e adaptação dos consumidores.

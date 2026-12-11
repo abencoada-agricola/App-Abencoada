@@ -9,9 +9,9 @@ assert.match(sql,/sys.foreign_keys/);assert.match(sql,/sys.sql_expression_depend
 assert.deepEqual([...sql.matchAll(/DROP TABLE\s+([^;]+);/g)].map(m=>m[1]),['private.OCORRENCIAS_FOTOS_LEGADO']);
 assert(!/\b(?:DELETE|TRUNCATE|DROP DATABASE)\b/i.test(sql));
 const map=JSON.parse(await read('docs/api-v1/mapeamento-persistencia-20261210.json'));
-const schema=JSON.parse(await read('docs/database/APP_ABENCOADA-20261210-final.schema.json'));
-assert.equal(map.tables,23);assert.equal(map.columns.length,268);assert.equal(map.retired_columns.length,2);
-assert.equal(schema.tables.length,23);assert.equal(schema.columns.length,268);
+const schema=JSON.parse(await read(map.schema_snapshot||'docs/database/APP_ABENCOADA-20261210-final.schema.json'));
+assert.equal(map.tables,22);assert.equal(map.columns.length,250);assert.equal(map.retired_columns.length,20);
+assert.equal(schema.tables.length,22);assert.equal(schema.columns.length,250);
 for(const c of map.columns){const v=schema.columns.find(v=>v.schema_name+'.'+v.table_name===c.table&&v.column_name===c.column);assert(v,c.table+'.'+c.column);assert.equal(v.is_nullable,c.nullable);}
 assert(!map.columns.some(c=>c.table==='private.OCORRENCIAS_FOTOS_LEGADO'));
-console.log('Retirement guards, 23 tables, 268 mapped fields, nullability and two retired legacy fields verified.');
+console.log('Retirement guards, 22 tables, 250 mapped fields, nullability and 20 retired legacy fields verified.');

@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const source=(await readFile('web/api-v1-backend.js','utf8')).replace(/^import .*;\r?\n/gm,'').replace(/\bexport /g,'');
+const calls=[];
+const client={pages:async path=>{calls.push(path);return [{id:'user-stable',email:'fake@example.test',name:'Teste'}]},request:async path=>{calls.push(path);throw Error('Requisição não esperada')}};
+const api=new Function('config','createApiV1Client','validateBootstrap','decimalString','hydrateSavedFleetReadings',source+';return api;')({backend:'api-v1',url:'https://example.test'},()=>client);
+for(const action of ['member-remove','member-restore'])await assert.rejects(api('admin',{method:'POST',body:JSON.stringify({action,email:'fake@example.test'})}),/foram desativadas/);
+assert.equal(calls.length,0);
+const result=await api('admin');assert.deepEqual(calls,['/api/v1/members?state=active']);assert.deepEqual(result.removedMembers,[]);assert.equal(result.members[0].id,'user-stable');
+const sql=await readFile('sqlserver/migrations/20261211-retire-removed-users.sql','utf8');
+assert.match(sql,/@@TRANCOUNT=0/);assert.match(sql,/WITH\(TABLOCKX,HOLDLOCK\)/);assert.match(sql,/Existem perfis históricos; retirada cancelada/);assert.match(sql,/sys.sql_expression_dependencies/);
+assert.deepEqual([...sql.matchAll(/DROP TABLE\s+([^;]+);/g)].map(x=>x[1]),['private.USUARIOS_REMOVIDOS']);
+assert(!/GMAIS_ABENCOADA|\b(?:DELETE|TRUNCATE|DROP DATABASE)\b/.test(sql));
+console.log('Retirada de usuários: bloqueio sem HTTP de remove/restore; catálogo ativo preservado; guardas de transação e tabela vazia conferidas.');

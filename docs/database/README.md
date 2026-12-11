@@ -1,3 +1,5 @@
+> **Atualização de 11/12/2026:** private.USUARIOS_REMOVIDOS foi retirada vazia, após backup verificado e testes com rollback. Estado atual: **22 tabelas e 250 colunas**, 13 FKs, 53 CHECKs, 31 índices e cinco triggers. Foram preservados os dados das 22 tabelas por SHA-256. As ações de remover/restaurar usuário e a consulta de removidos foram desativadas no cliente API v1; o provedor deve retirar os usos equivalentes na API hospedada. Não houve acesso ou alteração no GMAIS. A integração ERP continua pendente. Os trechos anteriores abaixo são históricos quando citam a tabela retirada.
+
 > Estado atual conferido: **23 tabelas, 268 colunas, 13 FKs, 53 CHECKs, 32 índices e cinco triggers**. Aplicadas as revisões de tamanhos e retirada da tabela vazia de fotos. Consulte [persistência atual](../api-v1/persistencia-20261210.md). Os números anteriores abaixo registram etapas históricas.
 
 ## Estrutura atual aplicada em 10/12/2026

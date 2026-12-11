@@ -1,7 +1,7 @@
 {
   "state": "applied",
   "migration": "20261210-gmais-naming-storage",
-  "tables": 23,
+  "tables": 22,
   "columns": [
     {
       "old_table": "app.diesel_checklist_templates",
@@ -4053,356 +4053,6 @@
       }
     },
     {
-      "old_table": "private.removed_members",
-      "old_column": "email",
-      "table": "private.USUARIOS_REMOVIDOS",
-      "column": "UreEmail",
-      "type": "nvarchar(320)",
-      "nullable": false,
-      "identity": false,
-      "primary_key": true,
-      "foreign_keys": [],
-      "default": null,
-      "purpose": "E-mail que identifica o perfil ou a conta; não equivale ao UUID de usuário.",
-      "transition": "Renomeação; valor preservado.",
-      "size_review": {
-        "reason": "E-mail: preservar o limite 320 do contrato de autenticação.",
-        "previous_type": "nvarchar(320)",
-        "current_type": "nvarchar(320)",
-        "maximum_utf16_units": 320
-      }
-    },
-    {
-      "old_table": "private.removed_members",
-      "old_column": "removed_at",
-      "table": "private.USUARIOS_REMOVIDOS",
-      "column": "UreRemovidoEm",
-      "type": "datetimeoffset(7)",
-      "nullable": false,
-      "identity": false,
-      "primary_key": false,
-      "foreign_keys": [],
-      "default": "(sysdatetimeoffset())",
-      "purpose": "Data e hora da remoção lógica.",
-      "transition": "Renomeação; valor preservado.",
-      "size_review": {
-        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
-        "previous_type": "datetimeoffset(7)",
-        "current_type": "datetimeoffset(7)"
-      }
-    },
-    {
-      "old_table": "private.removed_members",
-      "old_column": "removed_by",
-      "table": "private.USUARIOS_REMOVIDOS",
-      "column": "UreRemovidoPorId",
-      "type": "uniqueidentifier",
-      "nullable": false,
-      "identity": false,
-      "primary_key": false,
-      "foreign_keys": [],
-      "default": null,
-      "purpose": "UUID do responsável pela remoção.",
-      "transition": "Renomeação; valor preservado.",
-      "size_review": {
-        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
-        "previous_type": "uniqueidentifier",
-        "current_type": "uniqueidentifier"
-      }
-    },
-    {
-      "old_table": "private.removed_members",
-      "old_column": "removed_by_name",
-      "table": "private.USUARIOS_REMOVIDOS",
-      "column": "UreRemovidoPorNome",
-      "type": "nvarchar(120)",
-      "nullable": false,
-      "identity": false,
-      "primary_key": false,
-      "foreign_keys": [],
-      "default": null,
-      "purpose": "Nome do responsável preservado na remoção.",
-      "transition": "Renomeação; valor preservado.",
-      "size_review": {
-        "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
-        "previous_type": "nvarchar(120)",
-        "current_type": "nvarchar(120)",
-        "maximum_utf16_units": 120
-      }
-    },
-    {
-      "old_table": "private.removed_members",
-      "old_column": "MemRemExiste",
-      "table": "private.USUARIOS_REMOVIDOS",
-      "column": "UreHistoricoExiste",
-      "type": "bit",
-      "nullable": false,
-      "identity": false,
-      "primary_key": false,
-      "foreign_keys": [],
-      "default": null,
-      "purpose": "1 quando o estado anteriormente guardado em member_data existe; 0 quando era ausente. Campo obrigatório sem DEFAULT.",
-      "transition": "Renomeação; valor preservado.",
-      "size_review": {
-        "reason": "Indicador lógico já usa bit; manter.",
-        "previous_type": "bit",
-        "current_type": "bit"
-      }
-    },
-    {
-      "old_table": "private.removed_members",
-      "old_column": "MemRemId",
-      "table": "private.USUARIOS_REMOVIDOS",
-      "column": "UreHistoricoId",
-      "type": "uniqueidentifier",
-      "nullable": true,
-      "identity": false,
-      "primary_key": false,
-      "foreign_keys": [],
-      "default": null,
-      "purpose": "UUID preservado no estado histórico do perfil.",
-      "transition": "Renomeação; valor preservado.",
-      "size_review": {
-        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
-        "previous_type": "uniqueidentifier",
-        "current_type": "uniqueidentifier"
-      }
-    },
-    {
-      "old_table": "private.removed_members",
-      "old_column": "MemRemNome",
-      "table": "private.USUARIOS_REMOVIDOS",
-      "column": "UreHistoricoNome",
-      "type": "nvarchar(120)",
-      "nullable": true,
-      "identity": false,
-      "primary_key": false,
-      "foreign_keys": [],
-      "default": null,
-      "purpose": "Nome preservado no estado histórico.",
-      "transition": "Renomeação; valor preservado.",
-      "size_review": {
-        "reason": "Snapshot do nome do perfil, que já tem capacidade 120; preservar histórico.",
-        "previous_type": "nvarchar(max)",
-        "current_type": "nvarchar(120)",
-        "maximum_utf16_units": 120
-      }
-    },
-    {
-      "old_table": "private.removed_members",
-      "old_column": "MemRemEmail",
-      "table": "private.USUARIOS_REMOVIDOS",
-      "column": "UreHistoricoEmail",
-      "type": "nvarchar(320)",
-      "nullable": true,
-      "identity": false,
-      "primary_key": false,
-      "foreign_keys": [],
-      "default": null,
-      "purpose": "E-mail preservado no estado histórico.",
-      "transition": "Renomeação; valor preservado.",
-      "size_review": {
-        "reason": "E-mail: preservar o limite 320 do contrato de autenticação.",
-        "previous_type": "nvarchar(320)",
-        "current_type": "nvarchar(320)",
-        "maximum_utf16_units": 320
-      }
-    },
-    {
-      "old_table": "private.removed_members",
-      "old_column": "MemRemUsuario",
-      "table": "private.USUARIOS_REMOVIDOS",
-      "column": "UreHistoricoUsuario",
-      "type": "nvarchar(30)",
-      "nullable": true,
-      "identity": false,
-      "primary_key": false,
-      "foreign_keys": [],
-      "default": null,
-      "purpose": "Username preservado no estado histórico.",
-      "transition": "Renomeação; valor preservado.",
-      "size_review": {
-        "reason": "Login e cópia histórica: domínio ASCII de 3 a 30 do contrato e perfil, sem mudar e-mails.",
-        "previous_type": "nvarchar(320)",
-        "current_type": "nvarchar(30)",
-        "maximum_utf16_units": 30
-      }
-    },
-    {
-      "old_table": "private.removed_members",
-      "old_column": "MemRemPerfil",
-      "table": "private.USUARIOS_REMOVIDOS",
-      "column": "UreHistoricoPerfil",
-      "type": "nvarchar(30)",
-      "nullable": true,
-      "identity": false,
-      "primary_key": false,
-      "foreign_keys": [],
-      "default": null,
-      "purpose": "Perfil preservado no estado histórico.",
-      "transition": "Renomeação; valor preservado.",
-      "size_review": {
-        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
-        "previous_type": "nvarchar(30)",
-        "current_type": "nvarchar(30)",
-        "maximum_utf16_units": 30
-      }
-    },
-    {
-      "old_table": "private.removed_members",
-      "old_column": "MemRemEstado",
-      "table": "private.USUARIOS_REMOVIDOS",
-      "column": "UreHistoricoEstado",
-      "type": "nvarchar(30)",
-      "nullable": true,
-      "identity": false,
-      "primary_key": false,
-      "foreign_keys": [],
-      "default": null,
-      "purpose": "Estado histórico, quando informado; não há enum SQL definido para esta coluna.",
-      "transition": "Renomeação; valor preservado.",
-      "size_review": {
-        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
-        "previous_type": "nvarchar(30)",
-        "current_type": "nvarchar(30)",
-        "maximum_utf16_units": 30
-      }
-    },
-    {
-      "old_table": "private.removed_members",
-      "old_column": "MemRemAcao",
-      "table": "private.USUARIOS_REMOVIDOS",
-      "column": "UreHistoricoAcao",
-      "type": "nvarchar(30)",
-      "nullable": true,
-      "identity": false,
-      "primary_key": false,
-      "foreign_keys": [],
-      "default": null,
-      "purpose": "Ação histórica, quando informada; não há enum SQL definido para esta coluna.",
-      "transition": "Renomeação; valor preservado.",
-      "size_review": {
-        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
-        "previous_type": "nvarchar(30)",
-        "current_type": "nvarchar(30)",
-        "maximum_utf16_units": 30
-      }
-    },
-    {
-      "old_table": "private.removed_members",
-      "old_column": "MemRemRemovido",
-      "table": "private.USUARIOS_REMOVIDOS",
-      "column": "UreHistoricoRemovido",
-      "type": "bit",
-      "nullable": true,
-      "identity": false,
-      "primary_key": false,
-      "foreign_keys": [],
-      "default": null,
-      "purpose": "Indicação histórica de remoção, quando informada.",
-      "transition": "Renomeação; valor preservado.",
-      "size_review": {
-        "reason": "Indicador lógico já usa bit; manter.",
-        "previous_type": "bit",
-        "current_type": "bit"
-      }
-    },
-    {
-      "old_table": "private.removed_members",
-      "old_column": "MemRemPermAbas",
-      "table": "private.USUARIOS_REMOVIDOS",
-      "column": "UreHistoricoPermAbas",
-      "type": "bit",
-      "nullable": true,
-      "identity": false,
-      "primary_key": false,
-      "foreign_keys": [],
-      "default": null,
-      "purpose": "Permissão histórica de refuel neste snapshot; NULL pode representar informação não existente no estado anterior.",
-      "transition": "Renomeação; valor preservado.",
-      "size_review": {
-        "reason": "Indicador lógico já usa bit; manter.",
-        "previous_type": "bit",
-        "current_type": "bit"
-      }
-    },
-    {
-      "old_table": "private.removed_members",
-      "old_column": "MemRemPermTrans",
-      "table": "private.USUARIOS_REMOVIDOS",
-      "column": "UreHistoricoPermTrans",
-      "type": "bit",
-      "nullable": true,
-      "identity": false,
-      "primary_key": false,
-      "foreign_keys": [],
-      "default": null,
-      "purpose": "Permissão histórica de transfer neste snapshot; NULL pode representar informação não existente no estado anterior.",
-      "transition": "Renomeação; valor preservado.",
-      "size_review": {
-        "reason": "Indicador lógico já usa bit; manter.",
-        "previous_type": "bit",
-        "current_type": "bit"
-      }
-    },
-    {
-      "old_table": "private.removed_members",
-      "old_column": "MemRemPermChk",
-      "table": "private.USUARIOS_REMOVIDOS",
-      "column": "UreHistoricoPermChk",
-      "type": "bit",
-      "nullable": true,
-      "identity": false,
-      "primary_key": false,
-      "foreign_keys": [],
-      "default": null,
-      "purpose": "Permissão histórica de checklist neste snapshot; NULL pode representar informação não existente no estado anterior.",
-      "transition": "Renomeação; valor preservado.",
-      "size_review": {
-        "reason": "Indicador lógico já usa bit; manter.",
-        "previous_type": "bit",
-        "current_type": "bit"
-      }
-    },
-    {
-      "old_table": "private.removed_members",
-      "old_column": "MemRemPermOcor",
-      "table": "private.USUARIOS_REMOVIDOS",
-      "column": "UreHistoricoPermOcor",
-      "type": "bit",
-      "nullable": true,
-      "identity": false,
-      "primary_key": false,
-      "foreign_keys": [],
-      "default": null,
-      "purpose": "Permissão histórica de occurrence neste snapshot; NULL pode representar informação não existente no estado anterior.",
-      "transition": "Renomeação; valor preservado.",
-      "size_review": {
-        "reason": "Indicador lógico já usa bit; manter.",
-        "previous_type": "bit",
-        "current_type": "bit"
-      }
-    },
-    {
-      "old_table": "private.removed_members",
-      "old_column": "MemRemPermExiste",
-      "table": "private.USUARIOS_REMOVIDOS",
-      "column": "UreHistoricoPermExiste",
-      "type": "bit",
-      "nullable": true,
-      "identity": false,
-      "primary_key": false,
-      "foreign_keys": [],
-      "default": null,
-      "purpose": "Indica a existência de permissions no estado anterior; distingue ausência de um conjunto existente.",
-      "transition": "Renomeação; valor preservado.",
-      "size_review": {
-        "reason": "Indicador lógico já usa bit; manter.",
-        "previous_type": "bit",
-        "current_type": "bit"
-      }
-    },
-    {
       "old_table": "private.submissions",
       "old_column": "user_id",
       "table": "private.ENVIOS_RECIBOS",
@@ -5220,7 +4870,8 @@
   "migrations": [
     "20261210-gmais-naming-storage",
     "20261210-zz-field-sizes",
-    "20261210-zzz-retire-legacy-photos"
+    "20261210-zzz-retire-legacy-photos",
+    "20261211-retire-removed-users"
   ],
   "checks": 53,
   "retired_columns": [
@@ -5267,6 +4918,392 @@
       },
       "retired_by": "20261210-zzz-retire-legacy-photos",
       "reason": "Tabela vazia retirada; imagens no S3, sem tabela substituta nesta etapa."
+    },
+    {
+      "old_table": "private.removed_members",
+      "old_column": "email",
+      "table": "private.USUARIOS_REMOVIDOS",
+      "column": "UreEmail",
+      "type": "nvarchar(320)",
+      "nullable": false,
+      "identity": false,
+      "primary_key": true,
+      "foreign_keys": [],
+      "default": null,
+      "purpose": "E-mail que identifica o perfil ou a conta; não equivale ao UUID de usuário.",
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "E-mail: preservar o limite 320 do contrato de autenticação.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(320)",
+        "maximum_utf16_units": 320
+      },
+      "retired_by": "20261211-retire-removed-users",
+      "reason": "Tabela vazia retirada por orientação do usuário; cadastros oficiais do GMAIS."
+    },
+    {
+      "old_table": "private.removed_members",
+      "old_column": "removed_at",
+      "table": "private.USUARIOS_REMOVIDOS",
+      "column": "UreRemovidoEm",
+      "type": "datetimeoffset(7)",
+      "nullable": false,
+      "identity": false,
+      "primary_key": false,
+      "foreign_keys": [],
+      "default": "(sysdatetimeoffset())",
+      "purpose": "Data e hora da remoção lógica.",
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "datetimeoffset(7)",
+        "current_type": "datetimeoffset(7)"
+      },
+      "retired_by": "20261211-retire-removed-users",
+      "reason": "Tabela vazia retirada por orientação do usuário; cadastros oficiais do GMAIS."
+    },
+    {
+      "old_table": "private.removed_members",
+      "old_column": "removed_by",
+      "table": "private.USUARIOS_REMOVIDOS",
+      "column": "UreRemovidoPorId",
+      "type": "uniqueidentifier",
+      "nullable": false,
+      "identity": false,
+      "primary_key": false,
+      "foreign_keys": [],
+      "default": null,
+      "purpose": "UUID do responsável pela remoção.",
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      },
+      "retired_by": "20261211-retire-removed-users",
+      "reason": "Tabela vazia retirada por orientação do usuário; cadastros oficiais do GMAIS."
+    },
+    {
+      "old_table": "private.removed_members",
+      "old_column": "removed_by_name",
+      "table": "private.USUARIOS_REMOVIDOS",
+      "column": "UreRemovidoPorNome",
+      "type": "nvarchar(120)",
+      "nullable": false,
+      "identity": false,
+      "primary_key": false,
+      "foreign_keys": [],
+      "default": null,
+      "purpose": "Nome do responsável preservado na remoção.",
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Nome de pessoa ou cadastro já dimensionado; preservar 120 do perfil ou limite específico acordado da frota.",
+        "previous_type": "nvarchar(120)",
+        "current_type": "nvarchar(120)",
+        "maximum_utf16_units": 120
+      },
+      "retired_by": "20261211-retire-removed-users",
+      "reason": "Tabela vazia retirada por orientação do usuário; cadastros oficiais do GMAIS."
+    },
+    {
+      "old_table": "private.removed_members",
+      "old_column": "MemRemExiste",
+      "table": "private.USUARIOS_REMOVIDOS",
+      "column": "UreHistoricoExiste",
+      "type": "bit",
+      "nullable": false,
+      "identity": false,
+      "primary_key": false,
+      "foreign_keys": [],
+      "default": null,
+      "purpose": "1 quando o estado anteriormente guardado em member_data existe; 0 quando era ausente. Campo obrigatório sem DEFAULT.",
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      },
+      "retired_by": "20261211-retire-removed-users",
+      "reason": "Tabela vazia retirada por orientação do usuário; cadastros oficiais do GMAIS."
+    },
+    {
+      "old_table": "private.removed_members",
+      "old_column": "MemRemId",
+      "table": "private.USUARIOS_REMOVIDOS",
+      "column": "UreHistoricoId",
+      "type": "uniqueidentifier",
+      "nullable": true,
+      "identity": false,
+      "primary_key": false,
+      "foreign_keys": [],
+      "default": null,
+      "purpose": "UUID preservado no estado histórico do perfil.",
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "UUID de conta, operação ou comando; preservar identidade e formato.",
+        "previous_type": "uniqueidentifier",
+        "current_type": "uniqueidentifier"
+      },
+      "retired_by": "20261211-retire-removed-users",
+      "reason": "Tabela vazia retirada por orientação do usuário; cadastros oficiais do GMAIS."
+    },
+    {
+      "old_table": "private.removed_members",
+      "old_column": "MemRemNome",
+      "table": "private.USUARIOS_REMOVIDOS",
+      "column": "UreHistoricoNome",
+      "type": "nvarchar(120)",
+      "nullable": true,
+      "identity": false,
+      "primary_key": false,
+      "foreign_keys": [],
+      "default": null,
+      "purpose": "Nome preservado no estado histórico.",
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Snapshot do nome do perfil, que já tem capacidade 120; preservar histórico.",
+        "previous_type": "nvarchar(max)",
+        "current_type": "nvarchar(120)",
+        "maximum_utf16_units": 120
+      },
+      "retired_by": "20261211-retire-removed-users",
+      "reason": "Tabela vazia retirada por orientação do usuário; cadastros oficiais do GMAIS."
+    },
+    {
+      "old_table": "private.removed_members",
+      "old_column": "MemRemEmail",
+      "table": "private.USUARIOS_REMOVIDOS",
+      "column": "UreHistoricoEmail",
+      "type": "nvarchar(320)",
+      "nullable": true,
+      "identity": false,
+      "primary_key": false,
+      "foreign_keys": [],
+      "default": null,
+      "purpose": "E-mail preservado no estado histórico.",
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "E-mail: preservar o limite 320 do contrato de autenticação.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(320)",
+        "maximum_utf16_units": 320
+      },
+      "retired_by": "20261211-retire-removed-users",
+      "reason": "Tabela vazia retirada por orientação do usuário; cadastros oficiais do GMAIS."
+    },
+    {
+      "old_table": "private.removed_members",
+      "old_column": "MemRemUsuario",
+      "table": "private.USUARIOS_REMOVIDOS",
+      "column": "UreHistoricoUsuario",
+      "type": "nvarchar(30)",
+      "nullable": true,
+      "identity": false,
+      "primary_key": false,
+      "foreign_keys": [],
+      "default": null,
+      "purpose": "Username preservado no estado histórico.",
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Login e cópia histórica: domínio ASCII de 3 a 30 do contrato e perfil, sem mudar e-mails.",
+        "previous_type": "nvarchar(320)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      },
+      "retired_by": "20261211-retire-removed-users",
+      "reason": "Tabela vazia retirada por orientação do usuário; cadastros oficiais do GMAIS."
+    },
+    {
+      "old_table": "private.removed_members",
+      "old_column": "MemRemPerfil",
+      "table": "private.USUARIOS_REMOVIDOS",
+      "column": "UreHistoricoPerfil",
+      "type": "nvarchar(30)",
+      "nullable": true,
+      "identity": false,
+      "primary_key": false,
+      "foreign_keys": [],
+      "default": null,
+      "purpose": "Perfil preservado no estado histórico.",
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(30)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      },
+      "retired_by": "20261211-retire-removed-users",
+      "reason": "Tabela vazia retirada por orientação do usuário; cadastros oficiais do GMAIS."
+    },
+    {
+      "old_table": "private.removed_members",
+      "old_column": "MemRemEstado",
+      "table": "private.USUARIOS_REMOVIDOS",
+      "column": "UreHistoricoEstado",
+      "type": "nvarchar(30)",
+      "nullable": true,
+      "identity": false,
+      "primary_key": false,
+      "foreign_keys": [],
+      "default": null,
+      "purpose": "Estado histórico, quando informado; não há enum SQL definido para esta coluna.",
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(30)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      },
+      "retired_by": "20261211-retire-removed-users",
+      "reason": "Tabela vazia retirada por orientação do usuário; cadastros oficiais do GMAIS."
+    },
+    {
+      "old_table": "private.removed_members",
+      "old_column": "MemRemAcao",
+      "table": "private.USUARIOS_REMOVIDOS",
+      "column": "UreHistoricoAcao",
+      "type": "nvarchar(30)",
+      "nullable": true,
+      "identity": false,
+      "primary_key": false,
+      "foreign_keys": [],
+      "default": null,
+      "purpose": "Ação histórica, quando informada; não há enum SQL definido para esta coluna.",
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Campo técnico, data, domínio histórico ou tamanho já adequado; manter para não perder informação.",
+        "previous_type": "nvarchar(30)",
+        "current_type": "nvarchar(30)",
+        "maximum_utf16_units": 30
+      },
+      "retired_by": "20261211-retire-removed-users",
+      "reason": "Tabela vazia retirada por orientação do usuário; cadastros oficiais do GMAIS."
+    },
+    {
+      "old_table": "private.removed_members",
+      "old_column": "MemRemRemovido",
+      "table": "private.USUARIOS_REMOVIDOS",
+      "column": "UreHistoricoRemovido",
+      "type": "bit",
+      "nullable": true,
+      "identity": false,
+      "primary_key": false,
+      "foreign_keys": [],
+      "default": null,
+      "purpose": "Indicação histórica de remoção, quando informada.",
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      },
+      "retired_by": "20261211-retire-removed-users",
+      "reason": "Tabela vazia retirada por orientação do usuário; cadastros oficiais do GMAIS."
+    },
+    {
+      "old_table": "private.removed_members",
+      "old_column": "MemRemPermAbas",
+      "table": "private.USUARIOS_REMOVIDOS",
+      "column": "UreHistoricoPermAbas",
+      "type": "bit",
+      "nullable": true,
+      "identity": false,
+      "primary_key": false,
+      "foreign_keys": [],
+      "default": null,
+      "purpose": "Permissão histórica de refuel neste snapshot; NULL pode representar informação não existente no estado anterior.",
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      },
+      "retired_by": "20261211-retire-removed-users",
+      "reason": "Tabela vazia retirada por orientação do usuário; cadastros oficiais do GMAIS."
+    },
+    {
+      "old_table": "private.removed_members",
+      "old_column": "MemRemPermTrans",
+      "table": "private.USUARIOS_REMOVIDOS",
+      "column": "UreHistoricoPermTrans",
+      "type": "bit",
+      "nullable": true,
+      "identity": false,
+      "primary_key": false,
+      "foreign_keys": [],
+      "default": null,
+      "purpose": "Permissão histórica de transfer neste snapshot; NULL pode representar informação não existente no estado anterior.",
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      },
+      "retired_by": "20261211-retire-removed-users",
+      "reason": "Tabela vazia retirada por orientação do usuário; cadastros oficiais do GMAIS."
+    },
+    {
+      "old_table": "private.removed_members",
+      "old_column": "MemRemPermChk",
+      "table": "private.USUARIOS_REMOVIDOS",
+      "column": "UreHistoricoPermChk",
+      "type": "bit",
+      "nullable": true,
+      "identity": false,
+      "primary_key": false,
+      "foreign_keys": [],
+      "default": null,
+      "purpose": "Permissão histórica de checklist neste snapshot; NULL pode representar informação não existente no estado anterior.",
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      },
+      "retired_by": "20261211-retire-removed-users",
+      "reason": "Tabela vazia retirada por orientação do usuário; cadastros oficiais do GMAIS."
+    },
+    {
+      "old_table": "private.removed_members",
+      "old_column": "MemRemPermOcor",
+      "table": "private.USUARIOS_REMOVIDOS",
+      "column": "UreHistoricoPermOcor",
+      "type": "bit",
+      "nullable": true,
+      "identity": false,
+      "primary_key": false,
+      "foreign_keys": [],
+      "default": null,
+      "purpose": "Permissão histórica de occurrence neste snapshot; NULL pode representar informação não existente no estado anterior.",
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      },
+      "retired_by": "20261211-retire-removed-users",
+      "reason": "Tabela vazia retirada por orientação do usuário; cadastros oficiais do GMAIS."
+    },
+    {
+      "old_table": "private.removed_members",
+      "old_column": "MemRemPermExiste",
+      "table": "private.USUARIOS_REMOVIDOS",
+      "column": "UreHistoricoPermExiste",
+      "type": "bit",
+      "nullable": true,
+      "identity": false,
+      "primary_key": false,
+      "foreign_keys": [],
+      "default": null,
+      "purpose": "Indica a existência de permissions no estado anterior; distingue ausência de um conjunto existente.",
+      "transition": "Renomeação; valor preservado.",
+      "size_review": {
+        "reason": "Indicador lógico já usa bit; manter.",
+        "previous_type": "bit",
+        "current_type": "bit"
+      },
+      "retired_by": "20261211-retire-removed-users",
+      "reason": "Tabela vazia retirada por orientação do usuário; cadastros oficiais do GMAIS."
     }
   ],
   "integration_design": {
@@ -5274,7 +5311,7 @@
     "document": "modelo-conjunto-gmais-20261210.md",
     "master_data_authority": "GMAIS_ABENCOADA",
     "scope": "Cadastros oficiais definidos pelo usuário; fonte de identidade e dono por campo a confirmar com o provedor.",
-    "current_schema_unchanged": true,
+    "current_schema_unchanged": false,
     "gmais_accessed": false,
     "gmais_data_imported": false,
     "tables": [
@@ -5307,11 +5344,6 @@
         "table": "app_auth.SESSOES",
         "target_role": "Segurança do app",
         "decision": "Manter sessões e revogação; inativação sincronizada deve bloquear novos acessos e invalidar credenciais conforme regra definida."
-      },
-      {
-        "table": "private.USUARIOS_REMOVIDOS",
-        "target_role": "Candidata à retirada após transição",
-        "decision": "A remoção/restauração independente deixa de fazer sentido com cadastro mestre no ERP. Preservar snapshots existentes até resolver o legado e adaptar API e telas."
       },
       {
         "table": "app.FROTAS_MEDIDORES_SIMULADOS",
@@ -5394,6 +5426,8 @@
         "decision": "Manter trilha de permissões e bloqueios; cadastro externo não elimina auditoria de acesso."
       }
     ],
-    "access_data_origin": "Majoritariamente GMAIS, conforme orientação do usuário; campos, exceções locais e autenticação a detalhar com o provedor."
-  }
+    "access_data_origin": "Majoritariamente GMAIS, conforme orientação do usuário; campos, exceções locais e autenticação a detalhar com o provedor.",
+    "removed_users_retired": true
+  },
+  "schema_snapshot": "docs/database/APP_ABENCOADA-20261211.schema.json"
 }
