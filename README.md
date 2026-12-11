@@ -4,7 +4,7 @@
 
 Aplicativo para registrar **abastecimentos, transferências, ocorrências com fotos e checklists das frotas**, com painel web para gestão e consulta.
 
-Funciona em **Android 8.0 (Oreo) ou superior**, em celulares e tablets. Após o primeiro login com internet, permite acesso e registros offline com a conta validada no aparelho. Os registros ficam salvos e são enviados quando a conexão e a autorização permitem; **Registro enviado** confirma o recebimento pelo servidor.
+Funciona em **Android 8.0 (Oreo) ou superior**, em celulares e tablets. O primeiro login exige internet. Depois, o app mantém a conta conectada e reabre no menu, inclusive offline. Se usar **Sair**, pode entrar novamente sem rede com a conta e a senha já validadas no aparelho. Os registros ficam salvos e são enviados quando a conexão e a autorização permitem; **Registro enviado** confirma o recebimento pelo servidor.
 
 ## Acessos
 
@@ -55,7 +55,10 @@ Sem internet, o Android guarda os lançamentos. Ao reconectar, envia cada regist
 | Entrar | Valida usuário e senha na API. Sem rede, permite desbloquear a conta previamente validada no aparelho. |
 | Ícone de olho | Mostra ou oculta a senha digitada. |
 | Salvar senha | Aparece quando a API exige trocar uma senha temporária; confirma a nova senha e pede novo login. |
-| Sair | Fecha o acesso visível e volta ao login, preservando rascunhos, fila e acesso offline criptografado. |
+| Sair | Encerra voluntariamente a retomada automática e fecha o acesso visível e volta ao login, preservando rascunhos, fila e acesso offline criptografado. |
+| Validar envio / Voltar ao aplicativo | Valida a autorização de envio com internet quando necessária, ou volta ao uso local sem encerrar a conta. |
+| Trocar local / material / frente | Na tela inicial, abre a seleção dos códigos e da frente para os próximos lançamentos. |
+| Salvar seleção | Aplica a escolha e volta ao menu, sem alterar registros já pendentes. |
 | Abastecimento | Inicia o lançamento de combustível para uma frota. |
 | Transferência | Abre o fechamento da registradora do local atual e a indicação do novo local. |
 | Checklist | Abre a identificação da frota para responder ao questionário. |

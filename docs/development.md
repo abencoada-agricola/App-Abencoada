@@ -21,7 +21,7 @@ O GitHub Actions executa os testes, publica o site e gera o APK assinado. O flux
 
 | Área | Verificação local |
 | --- | --- |
-| Login e acesso | Credenciais, recusa, expiração, troca de senha, cache criptografado, bloqueio e reabertura offline. |
+| Login e acesso | Credenciais, recusa, expiração, troca de senha, cache criptografado, retomada persistente, saída voluntária e reentrada offline. |
 | Permissões | Todas as 16 combinações das quatro funções, mudanças ao atualizar o catálogo e preservação de rascunhos. |
 | Captura | Números, medidores, capacidade, registradora, QR, fotos e respostas obrigatórias de checklist. |
 | Envio | Quatro comandos, identidade, comando imutável, recibos, resposta perdida, duplicação, falhas transitórias e espera para nova tentativa. |
@@ -34,7 +34,7 @@ Os testes locais não implementam o servidor externo. Autorização por empresa,
 
 ## Preservar dados nas atualizações
 
-Não limpar dados do navegador ou celular para corrigir sincronização. Manter os mesmos identificadores, bancos IndexedDB e armazenamento criptografado nativo. Uma fila de outra conta ou conexão bloqueia a transição no Android e permanece intacta. Pendências antigas do painel ficam preservadas para recuperação, sem conversão ou envio automático para a API atual.
+Não limpar dados do navegador ou celular para corrigir sincronização. Manter os mesmos identificadores, bancos IndexedDB e armazenamento criptografado nativo. O Android lembra a conta sem encerrar o acesso por prazo local; expiração do token pausa o envio, mantendo a captura local. A seleção inicial pode ser alterada sem reescrever os registros pendentes. Uma fila de outra conta ou conexão bloqueia a transição no Android e permanece intacta. Pendências antigas do painel ficam preservadas para recuperação, sem conversão ou envio automático para a API atual.
 
 O painel é administrativo; a captura dos quatro tipos de registro acontece no Android. Cadastros oficiais são consultados; regras, permissões específicas do app e checklists mantêm suas funções administrativas. Fotos seguem pela API para S3; não criar tabelas de fotos ou gravar imagem/base64 no SQL.
 

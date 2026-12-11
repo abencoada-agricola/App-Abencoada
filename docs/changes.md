@@ -2,6 +2,8 @@
 
 ## 11 de dezembro de 2026
 
+Acesso Android persistente: após uma entrada válida, o app retoma a conta ao reabrir sem rede por meio da chave não exportável do cache criptografado. Removido o prazo local de 30 dias; sair exige ação explícita. Token expirado pausa o envio e oferece validação sem expulsar o usuário do app. A seleção de local/material/frente passa a ser editável na tela inicial e fica preservada entre entradas, sem modificar a fila capturada ou os rascunhos. Os testes de armazenamento, interface e navegador passaram, incluindo reinício completo do navegador com perfil em disco, reentrada offline após sair e recibos dos quatro tipos de operação. API e Android físico continuam exigindo homologação própria. Detalhes em [offline-access.md](offline-access.md).
+
 O cliente passou a ter somente o transporte da API HTTPS. Foram retirados SDK, funções, esquema e testes do backend anterior, junto com o servidor/emulador SQL antigo, o catálogo fixo de frotas e as configurações de conexão substituídas. O contexto histórico fica em `historico/`; o histórico completo de fontes continua no Git.
 
 As validações compartilhadas de números, capacidade, medidores, fotos, checklist e permissões foram preservadas. Os testes agora exercitam o contrato atual, o transporte HTTP, o login offline, as filas e os recibos. O Android mantém o armazenamento criptografado e recusa enviar pendências de outra conexão. O painel preserva filas antigas sem enviá-las automaticamente. O cache offline inclui os módulos da API e recebe uma nova versão conforme o conteúdo publicado.

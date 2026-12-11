@@ -26,6 +26,16 @@ import { preparePhoto, isPhoto } from "./photo.js";
 import { describeSyncFailure, prepareBackgroundSync, recoverCredentialFailure } from "./sync-errors.js";
 configureSystemBars();
 const OfflineSync = registerPlugin("OfflineSync"), v1Client = createApiV1Client({ url: config.url || "" });
+async function resumeRememberedSession() {
+  const restored = await localAccess.resume();
+  if (!restored) return false;
+  const guard = await guardV1Login();
+  guard(restored.user.id);
+  if (restored.backendId !== 'api-v1' || restored.apiBase !== v1Client.base) throw Error('A conexão foi alterada. Os dados anteriores foram preservados. Entre novamente para conferir.');
+  session = restored; locked = false; needsLogin = false; needsNetworkLogin = restored.syncRequiresLogin === true;
+  await load(); screen = 'menu'; render();
+  return true;
+}
 async function inspectV1Transition() {
   const records = await op("queue", "readonly", (s) => s.getAll()), nativeState = Capacitor.isNativePlatform() ? await OfflineSync.inspect() : {};
   return assertBackendTransition(records, nativeState, v1Client.base), { records, nativeState };
@@ -40,7 +50,7 @@ let nativeConfigured = !1, mirrorBusy = !1;
 installUppercaseInputs();
 document.querySelector("#open-observation").innerHTML = navigationSvg("occurrences", "observation-icon");
 const app = document.querySelector("#app"), logout = document.querySelector("#logout"), connectionStatus = document.querySelector("#connection-status"), esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]), num = (v) => Number(v || 0).toLocaleString("pt-BR", { maximumFractionDigits: 2 }), today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(/* @__PURE__ */ new Date());
-let screen = "menu", context = {}, fixedContext = null, mode = "manual", occurrenceReturn = null, contextReturn = null, contextNext = "methods", db, session, draft = {}, queue = [], selected = null, busy = !1, connected = !1, needsLogin = !1, editId = null, message = "", syncIssue = null, photoBusy = !1, locked = !0;
+let screen = "menu", context = {}, fixedContext = null, mode = "manual", occurrenceReturn = null, contextReturn = null, contextNext = "methods", db, session, draft = {}, queue = [], selected = null, busy = !1, connected = !1, needsLogin = !1, needsNetworkLogin = !1, editId = null, message = "", syncIssue = null, photoBusy = !1, locked = !0;
 async function openDB() {
   return new Promise((resolve, reject) => {
     const req = indexedDB.open("abencoada-diesel-mobile", 1);
@@ -78,15 +88,20 @@ async function saveDraft() {
   await put(key("draft"), draft);
 }
 function connectionHTML() {
-  return `<span>${typeof navigator < "u" && navigator.onLine === !1 ? "SEM CONEXÃO" : busy && queue.length ? "ENVIANDO…" : syncIssue?.label || (connected ? "CONECTADO" : "SEM CONEXÃO")}</span>`;
+  return `<span>${typeof navigator < "u" && navigator.onLine === !1 ? "SEM CONEXÃO" : needsNetworkLogin ? "VALIDAR ENVIO" : busy && queue.length ? "ENVIANDO…" : syncIssue?.label || (connected ? "CONECTADO" : "SEM CONEXÃO")}</span>`;
 }
 function statusHTML() {
+  if (needsNetworkLogin) return '<div class="status-message" role="status"><p>O ACESSO CONTINUA DISPONÍVEL. VALIDE A CONTA PARA RETOMAR O ENVIO.</p><button class="secondary" id="validate-upload">VALIDAR ENVIO</button></div>';
   return message && !syncIssue && /SALVO NO CELULAR/.test(message) ? '<div class="status-message saved" role="status"><strong>Salvo no aparelho</strong><span>Aguardando envio.</span></div>' : message === "REGISTRO ENVIADO" ? `<div class="status-message" role="status"><strong>Registro enviado</strong><span>Enviado${session?.lastDeliveryAt ? " às " + esc(new Date(session.lastDeliveryAt).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })) : ""}.</span></div>` : message ? `<p class="${syncIssue ? "error" : "success"}" role="status">${esc(message)}</p>` : "";
 }
 function pendingHTML() {
   return queue.length ? `<section class="card pending"><div class="row"><b>${queue.length} AGUARDANDO ENVIO</b><button class="secondary" id="retry" ${busy ? "disabled" : ""}>${busy ? "ENVIANDO…" : "ENVIAR"}</button></div><p class="queue-note">Os registros ficam no aparelho até o envio.</p>${queue.filter((r) => r.error || r.lastSendError).map((r) => `<div class="card"><b>${r.kind === "checklist" ? "CHECKLIST · FROTA " + esc(r.fleet) : r.kind === "transfer" ? "TRANSFERÊNCIA" : r.kind === "occurrence" ? "OCORRÊNCIA" : "FROTA " + esc(r.fleet)}</b><p class="error">${esc(apiErrorMessage({ code: r.errorCode, status: r.errorStatus, context: r.errorContext, fields: r.errorFields, message: r.error || r.lastSendError }))}</p>${r.error ? `<button class="secondary" data-correct="${r.id}">CONFERIR E CORRIGIR</button>` : ""}</div>`).join("")}</section>` : "";
 }
 function bindPending() {
+  const validate = document.querySelector('#validate-upload');
+  if (validate) validate.onclick = async () => { await saveDraft(); login('Valide sua conta com internet para retomar os envios. Os registros estão salvos.'); };
+  const resume = document.querySelector('#return-to-app');
+  if (resume) resume.onclick = render;
   const retry = document.querySelector("#retry");
   retry && (retry.onclick = sync), document.querySelectorAll("[data-correct]").forEach((b) => b.onclick = async () => {
     const r = queue.find((r2) => r2.id === b.dataset.correct);
@@ -207,6 +222,10 @@ function passwordEye(visible) {
 }
 function login(error = "") {
   document.body.classList.remove("home-screen"), document.body.classList.add("login-screen"), configureSystemBars(), app.classList.remove("menu-screen"), app.scrollTop = 0, document.querySelector("#header-details").hidden = !0, document.querySelector("#header-user").textContent = "", document.querySelector("#login-logo").hidden = !1, document.querySelector("#header-logo").hidden = !0, document.querySelector("#open-observation").hidden = !0, logout.hidden = !0, connectionStatus.hidden = !0, app.innerHTML = `<form id="login">${loginFields("", passwordEye(!1))}<p id="login-error" class="error" role="alert">${esc(error)}</p><button class="primary" type="submit" ${busy ? "disabled" : ""}>${busy ? "FINALIZANDO ENVIO…" : "ENTRAR"}</button></form>`;
+  if (session && !locked) {
+    document.querySelector('#login').insertAdjacentHTML('beforeend', '<button class="secondary" id="return-to-app" type="button">VOLTAR AO APLICATIVO</button>');
+    document.querySelector('#return-to-app').onclick = render;
+  }
   const password = document.querySelector('#login [name="password"]'), toggle = document.querySelector("#toggle-password");
   toggle.onclick = () => {
     const visible = password.type === "password";
@@ -249,7 +268,7 @@ function login(error = "") {
         }
       if (!online && (restored = await localAccess.unlock({ username, password: secret }), assertBackendTransition(await op("queue", "readonly", (s) => s.getAll()), Capacitor.isNativePlatform() ? await OfflineSync.inspect() : {}, v1Client.base), restored.backendId !== "api-v1" || restored.apiBase !== v1Client.base))
         throw Error("Entre com internet para atualizar a conexão. Os registros anteriores foram preservados.");
-      session = restored, locked = !1, needsLogin = !1, nativeConfigured = !1, connected = online, syncIssue = null, message = "", await load(), context = {}, fixedContext = null, delete draft.context, contextNext = "methods", screen = "menu", render(), requestDeliveryNotifications().catch(() => {
+      session = restored, locked = !1, needsLogin = !1, needsNetworkLogin = !online && restored.syncRequiresLogin === true, nativeConfigured = !1, connected = online, syncIssue = null, message = "", await load(), contextNext = "methods", screen = "menu", render(), requestDeliveryNotifications().catch(() => {
       }), sync();
     } catch (error2) {
       const node = document.querySelector("#login-error");
@@ -263,7 +282,7 @@ async function finishAppLock() {
 async function lockApp() {
   if (session) {
     if (photoBusy || document.querySelector("#app form button[type=submit]:disabled,#save:disabled")) throw Error("Aguarde o registro atual terminar de ser salvo.");
-    await saveDraft(), locked = !0, login(), busy || await finishAppLock();
+    await saveDraft(), await localAccess.stopRemembering(), locked = !0, login(), busy || await finishAppLock();
   }
 }
 async function leaveAccount() {
@@ -287,7 +306,13 @@ document.addEventListener("visibilitychange", () => {
 });
 async function boot() {
   try {
-    db = await openDB(), await localAccess.load(), locked = !0, login(), setInterval(sync, 15e3);
+    db = await openDB();
+    await localAccess.load();
+    locked = true;
+    try { if (!await resumeRememberedSession()) login(); }
+    catch (error) { locked = true; session = null; login('Não foi possível retomar o acesso. Entre novamente. Seus registros continuam salvos.'); }
+    setInterval(sync, 15000);
+    sync();
   } catch {
     app.innerHTML = '<p class="error">Não foi possível abrir o armazenamento do aplicativo.</p>';
   }
@@ -354,6 +379,7 @@ async function confirmV1Record(record, receipt) {
 }
 async function syncV1() {
   if (busy || locked || !session || needsLogin || navigator.onLine === !1) return;
+  if (needsNetworkLogin) { await mirrorQueueV1().catch(() => {}); updatePanels(); return; }
   busy = !0;
   const delivered = [], userId = session.user.id;
   updatePanels();
@@ -383,14 +409,21 @@ async function syncV1() {
     }
     delivered.length && (session.lastDeliveryAt = (/* @__PURE__ */ new Date()).toISOString(), message = "REGISTRO ENVIADO", await put("last-session", session)), connected = !0, syncIssue = null;
   } catch (error) {
-    syncIssue = describeSyncFailure(error, connected, queue.length > 0), connected = syncIssue.connected, message = syncIssue.message, error.status === 401 && (needsLogin = !0, nativeConfigured = !1, await localAccess.requireOnline());
+    syncIssue = describeSyncFailure(error, connected, queue.length > 0), connected = syncIssue.connected, message = syncIssue.message, error.status === 401 && (needsNetworkLogin = true, nativeConfigured = false,
+      session.syncRequiresLogin = true, syncIssue = {connected:true, label:'VALIDAR ENVIO', message:'O acesso ao aplicativo continua disponível. Valide sua conta para retomar os envios. Os registros continuam salvos.'},
+      message = syncIssue.message, await put('last-session', session));
   } finally {
     busy = !1, reportDelivery(userId, delivered), await mirrorQueueV1().catch(() => {
     }), locked ? await finishAppLock() : needsLogin ? login(message) : screen === "menu" ? render() : updatePanels();
   }
 }
 function activeFeature() {
+  if (screen === 'context' && contextNext === 'menu') return canUseFeature(session,'refuel') ? 'refuel' : 'transfer';
   return screen.startsWith("checklist") ? "checklist" : ["methods", "scan", "refuel"].includes(screen) ? "refuel" : screen === "transfer" ? "transfer" : screen === "context" ? contextNext === "transfer" ? "transfer" : "refuel" : null;
+}
+function homeContextHTML() {
+  if (!canUseFeature(session,'refuel') && !canUseFeature(session,'transfer')) return '';
+  return `<section class="home-context"><h2>LOCAL DE ABASTECIMENTO</h2><dl><div><dt>LOCAL DO MATERIAL</dt><dd>${esc(context.localCode || 'NÃO SELECIONADO')}</dd></div><div><dt>MATERIAL</dt><dd>${esc(context.materialCode || 'NÃO SELECIONADO')}</dd></div><div><dt>FRENTE DE TRABALHO</dt><dd>${esc(context.workFront || 'NÃO INFORMADA')}</dd></div></dl><button class="secondary" id="change-home-context">TROCAR LOCAL / MATERIAL / FRENTE</button></section>`;
 }
 function renderFlow() {
   const feature = activeFeature();
@@ -399,10 +432,10 @@ function renderFlow() {
   document.body.classList.remove("login-screen"), leavingLogin && configureSystemBars(), document.body.classList.toggle("home-screen", screen === "menu"), app.scrollTop = 0, document.querySelector("#login-logo").hidden = !0, document.querySelector("#header-logo").hidden = !1, document.querySelector("#header-details").hidden = !1, document.querySelector("#header-user").textContent = session.user.name;
   const observationAction = document.querySelector("#open-observation");
   observationAction.hidden = !v1CanOccurrence(), observationAction.disabled = !1, logout.hidden = !1, connectionStatus.hidden = !1, connectionStatus.innerHTML = connectionHTML(), app.classList.toggle("menu-screen", screen === "menu");
-  const header = `${["context", "transfer", "occurrence"].includes(screen) ? "<h1>" + { context: "LOCAL E MATERIAL", transfer: "TRANSFERÊNCIA", occurrence: "OCORRÊNCIA" }[screen] + "</h1>" : ""}${context.localCode && screen !== "context" && screen !== "occurrence" && !screen.startsWith("checklist") ? `<div class="context context-box"><span>LOCAL DO MATERIAL <b>${esc(context.localCode)}</b></span><span>MATERIAL <b>${esc(context.materialCode)}</b></span>${feature === "refuel" ? `<span>FRENTE DE TRABALHO <b>${esc(context.workFront || "NÃO INFORMADA")}</b></span><button class="secondary" id="edit-context" type="button">ALTERAR LOCAL / FRENTE</button>` : ""}</div>` : ""}<div id="status">${statusHTML()}</div>`;
+  const header = `${["context", "transfer", "occurrence"].includes(screen) ? "<h1>" + { context: "LOCAL E MATERIAL", transfer: "TRANSFERÊNCIA", occurrence: "OCORRÊNCIA" }[screen] + "</h1>" : ""}${context.localCode && screen !== "menu" && screen !== "context" && screen !== "occurrence" && !screen.startsWith("checklist") ? `<div class="context context-box"><span>LOCAL DO MATERIAL <b>${esc(context.localCode)}</b></span><span>MATERIAL <b>${esc(context.materialCode)}</b></span>${feature === "refuel" ? `<span>FRENTE DE TRABALHO <b>${esc(context.workFront || "NÃO INFORMADA")}</b></span><button class="secondary" id="edit-context" type="button">ALTERAR LOCAL / FRENTE</button>` : ""}</div>` : ""}<div id="status">${statusHTML()}</div>`;
   let content = "";
-  if (screen === "context") content = `<form id="context-form"><label>LOCAL DO MATERIAL<input name="localCode" inputmode="numeric" pattern="[0-9]{1,30}" required maxlength="30" value="${esc(draft.context?.localCode ?? context.localCode ?? "")}" list="locations"></label><datalist id="locations">${[...new Map((session.locations || []).map((l) => [l.local_code, l])).values()].map((l) => `<option value="${esc(l.local_code)}">${esc(l.name)}</option>`).join("")}</datalist><label>CÓDIGO DO MATERIAL<input name="materialCode" inputmode="numeric" pattern="[0-9]{1,30}" required maxlength="30" value="${esc(draft.context?.materialCode ?? context.materialCode ?? "")}" list="materials"></label><datalist id="materials">${[...new Map((session.materials || session.locations || []).map((l) => [l.material_code, l])).values()].map((l) => `<option value="${esc(l.material_code)}">${esc(l.material_name)}</option>`).join("")}</datalist>${contextNext === "methods" ? `<label>FRENTE DE TRABALHO<input name="workFront" type="text" maxlength="120" value="${esc(draft.context?.workFront ?? context.workFront ?? "")}" autocomplete="off"></label>` : ""}<p id="context-error" class="error" role="alert"></p><button class="primary">CONTINUAR</button></form>`;
-  else if (screen === "menu") content = `<div class="menu-actions">${canUseFeature(session, "refuel") ? `<button class="primary" data-workflow="methods">${navigationSvg("history", "menu-icon")}<span>ABASTECIMENTO</span></button>` : ""}${canUseFeature(session, "transfer") ? `<button class="primary" data-workflow="transfer">${navigationSvg("operations", "menu-icon")}<span>TRANSFERÊNCIA</span></button>` : ""}${canUseFeature(session, "checklist") && checklistEnabled(session) ? `<button class="primary" data-screen="checklist-fleet">${navigationSvg("checklists", "menu-icon")}<span>CHECKLIST</span></button>` : ""}${!canUseFeature(session, "refuel") && !canUseFeature(session, "transfer") && (!canUseFeature(session, "checklist") || !checklistEnabled(session)) ? "<p>USE O BOTÃO DE OCORRÊNCIA NO TOPO PARA ENVIAR UMA OBSERVAÇÃO.</p>" : ""}</div>`;
+  if (screen === "context") content = `<form id="context-form"><label>LOCAL DO MATERIAL<input name="localCode" inputmode="numeric" pattern="[0-9]{1,30}" required maxlength="30" value="${esc((contextNext === "menu" ? context.localCode : draft.context?.localCode ?? context.localCode) ?? "")}" list="locations"></label><datalist id="locations">${[...new Map((session.locations || []).map((l) => [l.local_code, l])).values()].map((l) => `<option value="${esc(l.local_code)}">${esc(l.name)}</option>`).join("")}</datalist><label>CÓDIGO DO MATERIAL<input name="materialCode" inputmode="numeric" pattern="[0-9]{1,30}" required maxlength="30" value="${esc((contextNext === "menu" ? context.materialCode : draft.context?.materialCode ?? context.materialCode) ?? "")}" list="materials"></label><datalist id="materials">${[...new Map((session.materials || session.locations || []).map((l) => [l.material_code, l])).values()].map((l) => `<option value="${esc(l.material_code)}">${esc(l.material_name)}</option>`).join("")}</datalist>${contextNext !== "transfer" ? `<label>FRENTE DE TRABALHO<input name="workFront" type="text" maxlength="120" value="${esc((contextNext === "menu" ? context.workFront : draft.context?.workFront ?? context.workFront) ?? "")}" autocomplete="off"></label>` : ""}<p id="context-error" class="error" role="alert"></p><button class="primary">${contextNext === "menu" ? "SALVAR SELEÇÃO" : "CONTINUAR"}</button></form>`;
+  else if (screen === "menu") content = homeContextHTML() + `<div class="menu-actions">${canUseFeature(session, "refuel") ? `<button class="primary" data-workflow="methods">${navigationSvg("history", "menu-icon")}<span>ABASTECIMENTO</span></button>` : ""}${canUseFeature(session, "transfer") ? `<button class="primary" data-workflow="transfer">${navigationSvg("operations", "menu-icon")}<span>TRANSFERÊNCIA</span></button>` : ""}${canUseFeature(session, "checklist") && checklistEnabled(session) ? `<button class="primary" data-screen="checklist-fleet">${navigationSvg("checklists", "menu-icon")}<span>CHECKLIST</span></button>` : ""}${!canUseFeature(session, "refuel") && !canUseFeature(session, "transfer") && (!canUseFeature(session, "checklist") || !checklistEnabled(session)) ? "<p>USE O BOTÃO DE OCORRÊNCIA NO TOPO PARA ENVIAR UMA OBSERVAÇÃO.</p>" : ""}</div>`;
   else if (screen === "checklist-fleet") content = `<button class="primary" id="checklist-qr" type="button">LER QR CODE</button><button class="primary" id="checklist-manual" type="button" aria-expanded="false" aria-controls="checklist-fleet">DIGITE A FROTA</button><p class="error" id="form-error" role="alert"></p><form id="checklist-fleet" hidden><label>CÓDIGO DA FROTA<input name="fleet" inputmode="numeric" pattern="[0-9]{1,30}" required value="${esc(draft.checklist?.fleet || "")}" list="checklist-fleets"></label><datalist id="checklist-fleets">${session.fleets.filter((f) => f.active).map((f) => `<option value="${esc(f.id)}">${esc(f.name)}</option>`).join("")}</datalist><button class="primary">CONTINUAR</button></form>`;
   else if (screen === "checklist-form") content = checklistFormHTML();
   else if (screen === "methods") content = '<button class="primary" id="qr-method">QR CODE</button><button class="primary" id="manual-method">DIGITAR DADOS DO ABASTECIMENTO</button>';
@@ -417,6 +450,8 @@ function renderFlow() {
   }), document.querySelectorAll("[data-screen]").forEach((b) => b.onclick = () => {
     screen = b.dataset.screen, contextReturn = null, screen === "checklist-fleet" && !syncIssue && (message = ""), editId = null, render();
   });
+  const homeSelection = document.querySelector('#change-home-context');
+  if (homeSelection) homeSelection.onclick = () => { contextNext = 'menu'; contextReturn = null; screen = 'context'; render(); };
   const observationButton = document.querySelector("#open-observation");
   observationButton && (observationButton.onclick = () => {
     if (screen === "occurrence") {
@@ -435,6 +470,7 @@ function renderFlow() {
   });
   const ctx = document.querySelector("#context-form");
   ctx && (ctx.oninput = () => {
+    if (contextNext === "menu") return;
     draft.context = Object.fromEntries(new FormData(ctx)), saveDraft().catch(() => {
     });
   }, ctx.onsubmit = async (e) => {
@@ -443,11 +479,12 @@ function renderFlow() {
     button.disabled = !0, error.textContent = "";
     try {
       const next = { ...context, ...Object.fromEntries(new FormData(ctx)) };
-      if (contextNext === "methods" && (next.workFront = String(next.workFront || "").trim(), next.workFront.length > 120))
+      if (contextNext !== "transfer" && (next.workFront = String(next.workFront || "").trim(), next.workFront.length > 120))
         throw Error("Informe a frente de trabalho com até 120 caracteres.");
       if (!/^[0-9]{1,30}$/.test(next.localCode) || !/^[0-9]{1,30}$/.test(next.materialCode)) throw Error("Informe os códigos de local e material usando apenas números.");
       const remaining = { ...draft };
-      delete remaining.context, await writeMeta({ [key("context")]: next, [key("draft")]: remaining }), context = { ...next }, fixedContext = { ...next }, draft = remaining, screen = contextReturn?.screen || contextNext, contextReturn && (editId = contextReturn.editId, mode = contextReturn.mode, selected = session.fleets.find((f) => f.id === contextReturn.fleet), contextReturn = null), render();
+      if (contextNext !== "menu") delete remaining.context;
+      await writeMeta({ [key("context")]: next, [key("draft")]: remaining }), context = { ...next }, fixedContext = { ...next }, draft = remaining, screen = contextReturn?.screen || contextNext, contextReturn && (editId = contextReturn.editId, mode = contextReturn.mode, selected = session.fleets.find((f) => f.id === contextReturn.fleet), contextReturn = null), render();
     } catch (failure) {
       error.textContent = failure.message || "Não foi possível salvar os códigos. Tente novamente.", button.disabled = !1;
     }

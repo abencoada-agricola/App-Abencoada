@@ -22,7 +22,7 @@ const state={v1Client:{base},Capacitor:{isNativePlatform:()=>false},assertBacken
  loginRequest:undefined,
  signIn:async()=>{onlineCalls++;if(mode==='reject')throw Object.assign(Error('Senha recusada'),{code:'INVALID_CREDENTIALS',status:401});if(mode==='network')throw Object.assign(Error('Sem rede'),{code:'NETWORK_ERROR'});return {user:returned.user,password_change_required:false}},
  api:async()=>structuredClone(returned),op:async()=>structuredClone(records),signOut:async()=>{logoutCalls++},
- load:async()=>{},render:()=>{},updatePanels:()=>{},sync:async()=>{},saveDraft:async()=>{},mirrorQueue:async()=>{},console};
+ load:async()=>{state.context=await read("context")||{};state.fixedContext=state.context.localCode?{...state.context}:null},render:()=>{},updatePanels:()=>{},sync:async()=>{},saveDraft:async()=>{},mirrorQueue:async()=>{},console};
 vm.createContext(state);vm.runInContext(auth,state);
 const submit=async()=>{state.login();await form.onsubmit({preventDefault(){},target:form})};
 state.login();assert.doesNotMatch(source,/open-settings/);
