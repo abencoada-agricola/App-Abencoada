@@ -1,3 +1,7 @@
+## 2026-12-11 — Manual Word alinhado ao guia de adaptação da API
+
+Atualizadas as nove etapas de adaptação no manual editável, preservando o dicionário das 22 tabelas e 250 campos. Retirada a seção solicitada de critério de conclusão. Conferidas a cobertura dos campos e a apresentação das 23 páginas por renderização nativa do Word. Alteração somente documental.
+
 ## 2026-12-10 — Tamanhos e persistência atual conferidos
 
 Estado atual: 23 tabelas, 268 colunas, 13 FKs, 53 CHECKs, 32 índices e cinco triggers. Revisados 270 campos e aplicados 43 ajustes de capacidade; retirada somente a tabela vazia de fotos legadas (duas colunas). Dados das tabelas mantidas preservados. Materiais aceitam 70 caracteres Unicode e locais 40; nove decimais limitados passam a decimal(18,8), sem reduzir escala. Imagens ficam no S3, cuja integração ainda depende da API.
