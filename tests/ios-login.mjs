@@ -7,20 +7,20 @@ const ctx={Capacitor:{getPlatform:()=>platform},CapacitorHttp:{request:async opt
  nativeCalls++;request=options;
  if(mode==='network')throw Error('native network details');
  if(mode==='pending')return new Promise(()=>{});
- return {status:mode==='rejected'?401:200,headers:{'Content-Type':'application/json'},data:mode==='rejected'?{error:'Usuário ou senha inválidos.'}:{access_token:'access',refresh_token:'refresh'}};
+ return {status:mode==='rejected'?401:200,headers:{'Content-Type':'application/json'},data:mode==='rejected'?{error:'Usuário ou senha inválidos.'}:{token:'access',expires_at:'2026-12-11T20:00:00Z',user:{id:'test'}}};
 }},Response,DOMException,TypeError,JSON,fetch:async()=>{browserCalls++;return Response.json({browser:true})}};
 vm.runInNewContext(source+'\nthis.loginRequest=loginRequest;',ctx);
-const options={method:'POST',headers:{apikey:'public',Authorization:'Bearer public-login','Content-Type':'application/json'},body:JSON.stringify({username:'operator',password:'test-only'})};
-let response=await ctx.loginRequest('https://db.example/functions/v1/diesel-login',options);
-assert.equal(response.status,200);assert.equal((await response.json()).access_token,'access');
+const options={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'operator',password:'test-only'})};
+let response=await ctx.loginRequest('https://api.example/api/v1/auth/login',options);
+assert.equal(response.status,200);assert.equal((await response.json()).token,'access');
 assert.equal(request.data.username,'operator');assert.equal(request.data.password,'test-only');
-assert.equal(request.headers.Authorization,'Bearer public-login');assert.equal(request.headers.Origin,undefined);
+assert.equal(request.headers.Authorization,undefined);assert.equal(request.headers.Origin,undefined);
 assert.equal(request.readTimeout,18000);assert.equal(browserCalls,0);
-mode='rejected';response=await ctx.loginRequest('https://db.example/functions/v1/diesel-login',options);
+mode='rejected';response=await ctx.loginRequest('https://api.example/api/v1/auth/login',options);
 assert.equal(response.status,401);assert.equal((await response.json()).error,'Usuário ou senha inválidos.');
-mode='network';await assert.rejects(ctx.loginRequest('https://db.example/functions/v1/diesel-login',options),TypeError);
-mode='pending';const controller=new AbortController();const pending=ctx.loginRequest('https://db.example/functions/v1/diesel-login',{...options,signal:controller.signal});controller.abort();await assert.rejects(pending,error=>error.name==='AbortError');
-const calls=nativeCalls;await assert.rejects(ctx.loginRequest('https://db.example/functions/v1/diesel-login',{...options,signal:controller.signal}),error=>error.name==='AbortError');assert.equal(nativeCalls,calls);
-for(platform of ['android','web']){response=await ctx.loginRequest('https://db.example/functions/v1/diesel-login',options);assert.equal((await response.json()).browser,true)}
+mode='network';await assert.rejects(ctx.loginRequest('https://api.example/api/v1/auth/login',options),TypeError);
+mode='pending';const controller=new AbortController();const pending=ctx.loginRequest('https://api.example/api/v1/auth/login',{...options,signal:controller.signal});controller.abort();await assert.rejects(pending,error=>error.name==='AbortError');
+const calls=nativeCalls;await assert.rejects(ctx.loginRequest('https://api.example/api/v1/auth/login',{...options,signal:controller.signal}),error=>error.name==='AbortError');assert.equal(nativeCalls,calls);
+for(platform of ['android','web']){response=await ctx.loginRequest('https://api.example/api/v1/auth/login',options);assert.equal((await response.json()).browser,true)}
 assert.equal(browserCalls,2);
 console.log('iOS native login: server rejection, credentials, tokens, network failures, cancellation and Android/web transport passed.');

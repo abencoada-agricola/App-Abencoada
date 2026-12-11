@@ -6,7 +6,6 @@ on:
       - 'mobile/**'
       - 'web/**'
       - 'android/**'
-      - 'supabase/**'
       - 'tests/**'
       - 'scripts/**'
       - 'tools/graphify-requirements.txt'

@@ -4,7 +4,7 @@ import {apiErrorMessage} from '../web/api-v1-errors.js';
 import {createApiV1Client} from '../web/api-v1-client.js';
 import {deliverV1} from '../mobile/api-v1-sync.js';
 
-const spec=JSON.parse(await readFile('docs/api-v1/openapi-luiz.json','utf8'));
+const spec=JSON.parse(await readFile('docs/api-v1/contrato-cliente-atual.openapi.json','utf8'));
 for(const code of [...spec.components.schemas.ErrorCode.enum,'FUTURE_SERVER_ERROR']){
  const message=apiErrorMessage({code,status:400,message:'Raw server failure in English'});
  assert(!message.includes('Raw server failure'));

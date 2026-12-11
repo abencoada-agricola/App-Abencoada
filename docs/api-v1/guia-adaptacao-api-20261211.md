@@ -22,7 +22,7 @@ O banco atual tem **21 tabelas, 233 colunas, 12 FKs, 44 CHECKs, 30 índices e qu
 | [Limpeza aplicada](limpeza-campos-20261211.md) | Conferir os sete campos retirados, a compatibilidade legada e o tratamento na API. As revisões anteriores de 250 e 243 campos são históricas. |
 | [Manual Word](downloads/instrucoes-adaptacao-api.docx) | Consultar explicações de tabelas, campos e responsabilidades. |
 
-O [OpenAPI histórico](openapi-luiz.json) registra o contrato de origem e ajuda a localizar rotas e DTOs. Não é um script de criação do banco nem uma especificação final aprovada da integração ERP. O [contrato atual de referência](contrato-cliente-atual.openapi.json) incorpora a Frente de Trabalho e as rotas do cliente; deve ser implementado pelo servidor externo.
+O [contrato atual de referência](contrato-cliente-atual.openapi.json) descreve as rotas, comandos e respostas usados por Android e painel. A API externa deve implementá-lo junto com o mapeamento SQL atual. O cliente possui somente esse transporte HTTPS.
 
 ## Funcionamento completo da API
 

@@ -6,15 +6,15 @@ import {checklistEnabled} from '../mobile/checklist.js';
 import {navigationSvg} from '../web/navigation-icons.js';
 import {describeSyncFailure,prepareBackgroundSync} from '../mobile/sync-errors.js';
 const source=await readFile('mobile/app.js','utf8');
-const ui=source.slice(source.indexOf('function activeFeature(){'),source.indexOf('function photoHTML(){'));
-const save=source.slice(source.indexOf('async function saveEvent('),source.indexOf('async function configureNative('));
-const sync=source.slice(source.indexOf('async function sync(){'),source.indexOf('function passwordEye'));
-const all={refuel:true,transfer:true,checklist:true},none={refuel:false,transfer:false,checklist:false};
+const ui=source.slice(source.indexOf('function activeFeature() {'),source.indexOf('function photoHTML() {'));
+const save=source.slice(source.indexOf('async function saveEvent('),source.indexOf('function sameRecord('));
+const sync=source.slice(source.indexOf('async function syncV1() {'),source.indexOf('function activeFeature() {'));
+const all={refuel:true,transfer:true,checklist:true,occurrence:true},none={refuel:false,transfer:false,checklist:false,occurrence:true};
 const nodes=new Map();
 const element=()=>({hidden:false,disabled:false,innerHTML:'',classList:{contains(){return false},toggle(){},add(){},remove(){}},focus(){this.focused=true}});
 for(const id of ['#login-logo','#header-logo','#header-details','#header-user','#open-settings','#open-observation','#form-error','#occurrence-form [name="notes"]'])nodes.set(id,element());
 const captured=[],saved=[];
-const state={useV1:false,configureSystemBars(){},reportDelivery(){},requestDeliveryNotifications:async()=>({enabled:false}),loginLoading:(button,loading)=>{button.disabled=loading},locked:false,localAccess:{refresh:async()=>{},requireOnline:async()=>{}},screen:'menu',context:{},fixedContext:null,contextNext:'methods',mode:'manual',draft:{},editId:null,occurrenceReturn:null,contextReturn:null,photoBusy:false,queue:[],selected:null,message:'',syncIssue:null,connected:true,busy:false,needsLogin:false,nativeConfigured:false,
+const state={v1CanOccurrence:()=>state.session.user.role==="admin"||state.session.user.permissions.occurrence===true,configureSystemBars(){},reportDelivery(){},requestDeliveryNotifications:async()=>({enabled:false}),loginLoading:(button,loading)=>{button.disabled=loading},locked:false,localAccess:{refresh:async()=>{},requireOnline:async()=>{}},screen:'menu',context:{},fixedContext:null,contextNext:'methods',mode:'manual',draft:{},editId:null,occurrenceReturn:null,contextReturn:null,photoBusy:false,queue:[],selected:null,message:'',syncIssue:null,connected:true,busy:false,needsLogin:false,nativeConfigured:false,
  session:{user:{id:'operator',name:'OPERADOR',permissions:all},fleets:[],locations:[],materials:[],rules:{checklistEnabled:true}},
  app:{...element(),scrollTop:0},logout:element(),connectionStatus:element(),
  document:{body:element(),querySelector:selector=>nodes.get(selector)||null,querySelectorAll:()=>[]},
@@ -28,13 +28,14 @@ const state={useV1:false,configureSystemBars(){},reportDelivery(){},requestDeliv
  render(){state.renderFlow()},sync:async()=>{},mirrorQueue:async()=>{},configureNative:async()=>{},login(){}};
 vm.createContext(state);vm.runInContext(ui+save,state);
 // Every combination of permissions renders only the enabled entry points.
-for(let bits=0;bits<8;bits++){
- state.session.user.permissions={refuel:!!(bits&1),transfer:!!(bits&2),checklist:!!(bits&4)};state.screen='menu';state.renderFlow();
+for(let bits=0;bits<16;bits++){
+ state.session.user.permissions={refuel:!!(bits&1),transfer:!!(bits&2),checklist:!!(bits&4),occurrence:!!(bits&8)};state.screen='menu';state.renderFlow();
  assert.equal(state.app.innerHTML.includes('data-workflow="methods"'),!!(bits&1));
  assert.equal(state.app.innerHTML.includes('data-workflow="transfer"'),!!(bits&2));
  assert.equal(state.app.innerHTML.includes('data-screen="checklist-fleet"'),!!(bits&4));
- assert.equal(nodes.get('#open-observation').disabled,false);
+ assert.equal(nodes.get('#open-observation').hidden,!(bits&8));
 }
+
 state.session.user.permissions=all;state.session.rules.checklistEnabled=false;state.renderFlow();assert.ok(!state.app.innerHTML.includes('data-screen="checklist-fleet"'));state.session.rules.checklistEnabled=true;
 for(const screen of ['menu','context','methods','scan','refuel','transfer','checklist-fleet','checklist-form','occurrence']){
  state.screen=screen;state.context={};state.draft={};state.renderFlow();assert.equal(nodes.get('#open-observation').hidden,false);assert.equal(nodes.get('#open-observation').disabled,false);
@@ -56,20 +57,20 @@ state.editId='legacy';state.queue=[{id:'legacy',localCode:'1',materialCode:'9',f
 let fresh={...state.session,user:{...state.session.user,permissions:none}},offline=false;
 state.screen='menu';state.draft={};state.message='';state.session={...fresh,user:{...fresh.user,permissions:all}};
 state.api=async()=>{if(offline)throw Error('AbortError: The user aborted a request.');return structuredClone(fresh)};
-vm.runInContext(sync,state);await state.sync();assert.ok(!state.app.innerHTML.includes('data-workflow='));assert.ok(!state.app.innerHTML.includes('data-screen="checklist-fleet"'));
+Object.assign(state,{inspectV1Transition:async()=>{},mirrorQueueV1:async()=>{},configureNativeV1:async()=>{},retainSavedFleetReadings:f=>f,navigator:{onLine:true},finishAppLock:async()=>{}});vm.runInContext(sync,state);state.sync=state.syncV1;await state.sync();assert.ok(!state.app.innerHTML.includes('data-workflow='));assert.ok(!state.app.innerHTML.includes('data-screen="checklist-fleet"'));
 assert.ok(saved.some(entry=>entry.key==='last-session'&&entry.value.user.permissions.refuel===false));
 fresh.user.permissions={refuel:true,transfer:false,checklist:true};await state.sync();assert.ok(state.app.innerHTML.includes('data-workflow="methods"'));assert.ok(!state.app.innerHTML.includes('data-workflow="transfer"'));assert.ok(state.app.innerHTML.includes('data-screen="checklist-fleet"'));
 offline=true;await state.sync();assert.equal(state.session.user.permissions.transfer,false);
 offline=false;state.screen='occurrence';state.draft={notes:'NÃO DESCARTAR'};fresh.user.permissions=none;await state.sync();assert.equal(state.screen,'occurrence');assert.equal(state.draft.notes,'NÃO DESCARTAR');
-console.log('Mobile menus follow all permission combinations and live refreshes; occurrences remain available on every authenticated screen with drafts and queues preserved.');
+console.log('Mobile menus follow all permission combinations and live refreshes; occurrence permissions apply on every screen with drafts and queues preserved.');
 
 // Offline credentials are separate from an expired/missing network auth token.
 state.needsLogin=false;state.locked=false;state.busy=false;let checks=0,revoked=0;
 state.navigator={onLine:false};state.api=async()=>{checks++;throw Error('Should not call the server offline')};await state.sync();assert.equal(checks,0);
 state.navigator.onLine=true;state.localAccess.requireOnline=async()=>{revoked++};
-state.api=async()=>{throw Object.assign(Error('Network session missing'),{status:401,code:'LOCAL_AUTH_REQUIRED'})};await state.sync();assert.equal(state.needsLogin,false);assert.equal(revoked,0);assert.equal(state.syncIssue.label,'VALIDAR PARA ENVIAR');
-state.api=async()=>{throw Object.assign(Error('Access revoked'),{status:403})};await state.sync();assert.equal(state.needsLogin,true);assert.equal(revoked,1);
-console.log('Airplane mode skips auth refresh; missing local tokens preserve offline access; known server revocation requires online validation.');
+state.api=async()=>{throw Object.assign(Error('Network session missing'),{status:401,code:'LOCAL_AUTH_REQUIRED'})};await state.sync();assert.equal(state.needsLogin,true);assert.equal(revoked,1);assert.equal(state.syncIssue.label,'ENTRAR NOVAMENTE');state.needsLogin=false;
+state.api=async()=>{throw Object.assign(Error('Access revoked'),{status:403})};await state.sync();assert.equal(state.needsLogin,false);assert.equal(revoked,1);
+console.log('API offline: sem rede não consulta o servidor; 401 exige validar a conta; 403 conserva a recusa da ação sem apagar a fila.');
 
 // Login/menu, checklist and occurrences do not require a context. Fuel workflows do.
 const contextButton={disabled:false},contextError={textContent:''};const contextForm={values:{localCode:'2',materialCode:'8',workFront:'  FRENTE NORTE  '},querySelector:s=>s==='button'?contextButton:contextError};
@@ -87,7 +88,7 @@ state.writeMeta=async batch=>{for(const[key,value]of Object.entries(batch))saved
 state.screen='menu';state.renderFlow();transferEntry.onclick();assert.equal(state.screen,'transfer');
 state.fixedContext=null;state.context={};state.screen='menu';state.renderFlow();transferEntry.onclick();assert.equal(state.screen,'context');assert.equal(state.contextNext,'transfer');contextForm.values={localCode:'3',materialCode:'7'};await contextForm.onsubmit({preventDefault(){}});assert.equal(state.screen,'transfer');assert.deepEqual(state.queue,pendingBefore);
 assert.equal(nodes.get('#header-user').textContent,state.session.user.name);assert.ok(!state.app.innerHTML.includes('home-brand'));
-vm.runInContext(source.slice(source.indexOf('function connectionHTML(){'),source.indexOf('function statusHTML(){')),state);state.session.cachedAt='2026-10-29T09:00:00Z';assert.doesNotMatch(state.connectionHTML(),/<time|2026/);
+vm.runInContext(source.slice(source.indexOf('function connectionHTML() {'),source.indexOf('function statusHTML() {')),state);state.session.cachedAt='2026-10-29T09:00:00Z';assert.doesNotMatch(state.connectionHTML(),/<time|2026/);
 console.log('Menu/checklist/occurrences skip context; refuel and transfer require it only when unselected, resume their own workflow, permit returning, preserve queues/drafts and handle storage failure.');
 
 // Editing a pending refuel's context must return to that correction, with the same submission ID.

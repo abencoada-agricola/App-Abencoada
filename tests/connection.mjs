@@ -1,20 +1,21 @@
-import {readFile} from 'node:fs/promises';
-import vm from 'node:vm';
 import assert from 'node:assert/strict';
-import {normalizeGmaisSession} from '../web/gmais-fleet.js';
-let methods,mode='network',rpcMode='network';
-const source=(await readFile('web/backend.js','utf8')).replace(/^import .*;$/gm,'').replaceAll('export ','');
-// Return exported functions without touching browser or native application state.
-const context={normalizeGmaisSession,config:{url:'https://db.example',publishableKey:'public',loginKey:'public-jwt'},createClient:()=>({auth:{getSession:async()=>({data:{session:{access_token:'token'}}}),setSession:async()=>({})},rpc:()=>({abortSignal:async()=>{if(rpcMode==='wrapped-abort')return {status:0,error:{message:'AbortError: The user aborted a request.'}};if(rpcMode==='denied')return {status:403,error:{message:'Not allowed',code:'42501'}};if(rpcMode==='server')return {status:503,error:{message:'Server unavailable'}};if(rpcMode==='gmais')return {data:{fleets:[{id:'EXAMPLE',type:'Outro',gmais:{version:1,companyCode:'ORG',branchCode:'BRANCH',fleetCode:'EXAMPLE',modelCode:'MODEL',meterUnit:'HR',additionalMeter:'none',tankCapacityConfirmed:false}}]}};throw new TypeError('Failed to fetch')}})}),fetch:async()=>{if(mode==='network')throw new TypeError('Failed to fetch');if(mode==='timeout')throw Object.assign(new Error('timeout'),{name:'AbortError'});return Response.json({error:'invalid'},{status:401})},Response,AbortController,URLSearchParams,setTimeout,clearTimeout};
-vm.runInNewContext(source+'\nmethods={signIn,api};',context);methods=context.methods;
-for(mode of ['network','timeout'])await assert.rejects(methods.signIn('admin','test-only'),/Conecte o celular à internet/);
-mode='invalid';await assert.rejects(methods.signIn('admin','test-only'),/Usuário ou senha inválidos/);
-await assert.rejects(methods.api('session'),/registros continuam salvos/);
-console.log('Connection failures show Portuguese guidance; invalid credentials remain distinct.');
-
-rpcMode='wrapped-abort';await assert.rejects(methods.api('session'),error=>error.code==='REQUEST_ABORTED'&&!/AbortError|The user aborted/.test(error.message));
-rpcMode='denied';await assert.rejects(methods.api('session'),error=>error.status===403);
-rpcMode='server';await assert.rejects(methods.api('session'),error=>error.status===503);
-console.log('Supabase status-zero abort responses are normalized; permission and server statuses are preserved.');
-
-rpcMode='gmais';const externalSession=await methods.api('session');assert.equal(externalSession.fleets[0].meter_fields.engine,true);assert.equal(externalSession.fleets[0].meter_fields.km,false);assert.equal(externalSession.fleets[0].tank_capacity,null);console.log('Session RPC adapts optional GMAIS metadata before returning the catalog.');
+import {createApiV1Client} from '../web/api-v1-client.js';
+const data=new Map(),storage={getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};
+let mode='ok',seen=[];
+const valid={token:'synthetic-token',expires_at:'2099-12-11T20:00:00Z',user:{id:'synthetic-user'},password_change_required:false};
+const client=createApiV1Client({url:'https://api.example.test',storage,fetcher:async(url,options)=>{
+ seen.push({url,options});if(mode==='network')throw new TypeError('Failed to fetch');if(mode==='abort')throw Object.assign(Error('aborted'),{name:'AbortError'});
+ if(mode==='html')return new Response('<html>proxy error</html>');
+ if(mode==='bad-login')return Response.json({token:'incomplete'});
+ if(typeof mode==='number')return Response.json({error:{code:'HTTP_ERROR',message:'Private server details',fields:[]}},{status:mode});
+ return Response.json(valid);
+}});
+await client.signIn(' operador ','senha-ficticia');const original=JSON.stringify([...data]);
+assert.equal(seen[0].options.headers.Authorization,undefined);assert.deepEqual(JSON.parse(seen[0].options.body),{username:'operador',password:'senha-ficticia'});
+for(mode of ['network','abort'])await assert.rejects(client.request('/api/v1/bootstrap'),e=>e.code==='NETWORK_ERROR'&&/continuam salvos/.test(e.message));
+for(mode of [401,403,429,503])await assert.rejects(client.request('/api/v1/bootstrap'),e=>e.status===mode&&!e.message.includes('Private server'));
+for(mode of ['html','bad-login'])await assert.rejects(client.signIn('operador','outra-senha'),e=>e.code==='INVALID_API_RESPONSE');
+assert.equal(JSON.stringify([...data]),original);assert.equal(seen.at(-1).options.headers.Authorization,undefined);
+mode='ok';await client.request('/api/v1/bootstrap');assert.equal(seen.at(-1).options.headers.Authorization,'Bearer synthetic-token');
+await assert.rejects(client.request('//other.example/path'),/Caminho/);assert.equal(JSON.stringify([...data]),original);
+console.log('API: falhas de rede, cancelamento, autorização, servidor e login malformado preservam a sessão; token apenas nas rotas autenticadas.');

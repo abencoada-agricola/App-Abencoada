@@ -1,3 +1,4 @@
+import {assertBackendTransition} from '../web/api-v1-models.js';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
@@ -5,20 +6,21 @@ import {webcrypto} from 'node:crypto';
 import {LocalAccess} from '../mobile/local-access.js';
 import {loginFields} from '../mobile/login-fields.js';
 const source=await readFile('mobile/app.js','utf8');
-const auth=source.slice(source.indexOf("function login(error='')"),source.indexOf("window.addEventListener('online',sync)"));
+const auth=source.slice(source.indexOf('function login('),source.indexOf('window.addEventListener("online", sync)'));
 const values=new Map(),read=async key=>structuredClone(values.get(key)),write=async batch=>{for(const[k,v]of Object.entries(batch))values.set(k,structuredClone(v))};
 const localAccess=new LocalAccess({read,write,crypto:webcrypto});
 let mode='accept',onlineCalls=0,logoutCalls=0,records=[];
-const initial={user:{id:'TEST-USER',name:'TESTE'},fleets:[],locations:[],rules:{}};let returned=initial;
+const base='https://api.example.test';
+const initial={backendId:'api-v1',apiBase:base,user:{id:'TEST-USER',name:'TESTE'},fleets:[],locations:[],rules:{}};let returned=initial;
 const input={type:'password',value:'',focus(){}};const error={textContent:''};const button={disabled:false};const form={querySelector:()=>button};const toggle={setAttribute(){},innerHTML:''};
 const node=()=>({hidden:false,classList:{add(){},remove(){}},setAttribute(){}});
-const state={useV1:false,context:{localCode:'1',materialCode:'9'},fixedContext:{localCode:'1',materialCode:'9'},contextNext:'methods',configureSystemBars(){},reportDelivery(){},requestDeliveryNotifications:async()=>({enabled:false}),loginLoading:(button,loading)=>{button.disabled=loading},localAccess,loginFields,locked:true,busy:false,mirrorBusy:false,photoBusy:false,session:null,selected:null,draft:{},queue:[],needsLogin:false,nativeConfigured:false,connected:false,syncIssue:null,message:'',editId:null,occurrenceReturn:null,
+const state={v1Client:{base},Capacitor:{isNativePlatform:()=>false},assertBackendTransition,guardV1Login:async()=>{assertBackendTransition(records,{},base);return user=>{if(records.some(r=>r.userId!==user))throw Error("Há registros pendentes de outra conta.");}},context:{localCode:'1',materialCode:'9'},fixedContext:{localCode:'1',materialCode:'9'},contextNext:'methods',configureSystemBars(){},reportDelivery(){},requestDeliveryNotifications:async()=>({enabled:false}),loginLoading:(button,loading)=>{button.disabled=loading},localAccess,loginFields,locked:true,busy:false,mirrorBusy:false,photoBusy:false,session:null,selected:null,draft:{},queue:[],needsLogin:false,nativeConfigured:false,connected:false,syncIssue:null,message:'',editId:null,occurrenceReturn:null,
  app:{...node(),innerHTML:'',scrollTop:0},logout:node(),connectionStatus:node(),navigator:{onLine:true},
  document:{body:node(),querySelector:s=>s==='#login'?form:s==='#login [name="password"]'?input:s==='#toggle-password'?toggle:s==='#login-error'?error:s.startsWith('#app form')?null:node()},
  esc:String,passwordEye:()=>'',isConfigured:()=>true,
  credentials:{username:'test',password:'Fictional-ui-test-password!'},FormData:class{get(name){return state.credentials[name]}},
  loginRequest:undefined,
- signIn:async()=>{onlineCalls++;if(mode==='reject')throw Object.assign(Error('Senha recusada'),{code:'INVALID_CREDENTIALS',status:401});if(mode==='network')throw Object.assign(Error('Sem rede'),{code:'NETWORK_ERROR'})},
+ signIn:async()=>{onlineCalls++;if(mode==='reject')throw Object.assign(Error('Senha recusada'),{code:'INVALID_CREDENTIALS',status:401});if(mode==='network')throw Object.assign(Error('Sem rede'),{code:'NETWORK_ERROR'});return {user:returned.user,password_change_required:false}},
  api:async()=>structuredClone(returned),op:async()=>structuredClone(records),signOut:async()=>{logoutCalls++},
  load:async()=>{},render:()=>{},updatePanels:()=>{},sync:async()=>{},saveDraft:async()=>{},mirrorQueue:async()=>{},console};
 vm.createContext(state);vm.runInContext(auth,state);
@@ -32,7 +34,7 @@ state.credentials.password='Fictional-ui-test-password!';state.navigator.onLine=
 state.navigator.onLine=false;await submit();assert.equal(state.locked,true);assert.match(error.textContent,/validar sua conta/);
 state.navigator.onLine=true;mode='accept';await submit();assert.equal(state.locked,false);
 await state.lockApp();mode='network';await submit();assert.equal(state.locked,false);assert.equal(state.connected,false);
-records=[{id:'TEST-RECORD',userId:'TEST-USER'}];
+records=[{id:'TEST-RECORD',userId:'TEST-USER',backendId:'api-v1',apiBase:base}];
 const cachedBeforeExit=structuredClone(await read('last-session'));
 values.set('TEST-USER:draft',{fleet:'123',liters:'20'});
 await state.logout.onclick();

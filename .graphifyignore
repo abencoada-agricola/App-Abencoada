@@ -9,10 +9,7 @@ graphify-out/
 android/.gradle/
 android/**/build/
 android/app/src/main/assets/public/
-web/vendor.js
 web/config.js
-web/fleets.json
-web/tank-capacities.json
 package-lock.json
 .env*
 *.keystore

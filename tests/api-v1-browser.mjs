@@ -38,7 +38,8 @@ let browser;
 try{
  for(const file of ['scripts/build-mobile.mjs','scripts/build.mjs']){const r=spawnSync(process.execPath,[file],{env:{...process.env,APP_BACKEND:'api-v1',API_V1_URL:base,REQUIRE_HTTPS:'false'},encoding:'utf8'});assert.equal(r.status,0,r.stderr);}
  console.log('Built local fixtures at '+base);browser=await chromium.launch({channel:'chrome',headless:true,args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
- const context=await browser.newContext({viewport:{width:412,height:915},serviceWorkers:'block',permissions:['camera']});let page=await context.newPage();page.on('pageerror',e=>pageErrors.push(e.message));
+ const context=await browser.newContext({viewport:{width:412,height:915},serviceWorkers:'block',permissions:['camera']});// A deterministic video stream exercises capture/cancel/reopen without depending on a workstation camera.
+ await context.addInitScript(()=>{navigator.mediaDevices.getUserMedia=async()=>{const canvas=document.createElement('canvas');canvas.width=640;canvas.height=480;const ctx=canvas.getContext('2d');ctx.fillStyle='#246348';ctx.fillRect(0,0,640,480);return canvas.captureStream(15);};});let page=await context.newPage();page.on('pageerror',e=>pageErrors.push(e.message));
  await context.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
  await page.goto(base+'/mobile/index.html');await page.locator('#login [name=username]').fill('teste');await page.locator('#login [name=password]').fill('senha-sintetica');await page.locator('#login button[type=submit]').click();await page.locator('[data-workflow=methods]').waitFor();
  await page.waitForFunction(()=>document.querySelector('#connection-status')?.textContent.includes('CONECTADO'));
@@ -69,7 +70,20 @@ try{
  assert.equal(await admin.locator('#save-rules').count(),1);assert.equal(await admin.locator('[data-member-access]').count(),1);
  assert(!calls.some(c=>c.method==='POST'&&(c.path==='/api/v1/fleets'||c.path==='/api/v1/members'||c.path.endsWith('/password-reset'))));
  await admin.screenshot({path:'output/api-v1/erp-settings.png',fullPage:true});
+ // Upgrade protection: an old panel queue and draft survive refresh and sign-out without a POST.
+ const oldPanelRecord={id:'old-panel-record',userId,submissionKey:'retired-link',fleet:'509',liters:25,createdAt:'2026-11-24T12:00:00Z'};
+ await admin.evaluate(({oldPanelRecord,userId})=>new Promise(resolve=>{const req=indexedDB.open('abencoada-diesel',1);req.onsuccess=()=>{const db=req.result,tx=db.transaction(['queue','meta'],'readwrite');tx.objectStore('queue').put(oldPanelRecord);tx.objectStore('meta').put({key:userId+':draft',value:{fleet:'509',liters:'25'}});tx.oncomplete=()=>{db.close();resolve();};};}),{oldPanelRecord,userId});
+ const writesBefore=calls.filter(c=>c.method==='POST'&&c.path==='/api/v1/operations').length;
+ await admin.reload();await admin.locator('[data-view=history]').waitFor();await admin.locator('[data-signout]').click();await admin.locator('#login-form').waitFor();
+ const retained=await admin.evaluate(userId=>new Promise(resolve=>{const req=indexedDB.open('abencoada-diesel',1);req.onsuccess=()=>{const db=req.result,tx=db.transaction(['queue','meta']);const rows=tx.objectStore('queue').getAll(),draft=tx.objectStore('meta').get(userId+':draft');tx.oncomplete=()=>{resolve({rows:rows.result,draft:draft.result.value});db.close();};};}),userId);
+ assert.deepEqual(retained.rows,[oldPanelRecord]);assert.deepEqual(retained.draft,{fleet:'509',liters:'25'});assert.equal(calls.filter(c=>c.method==='POST'&&c.path==='/api/v1/operations').length,writesBefore);
  console.log('Painel ERP: cadastros oficiais somente consulta; QR, regras e permissões do app mantidos.');
+ // Exercise the real service worker and all hashed API modules, not only browser HTTP cache.
+ const offlineContext=await browser.newContext({serviceWorkers:'allow'}),offlinePanel=await offlineContext.newPage();offlinePanel.on('pageerror',e=>pageErrors.push(e.message));
+ await offlinePanel.goto(base+'/web/admin.html');await offlinePanel.locator('#login-form [name=username]').fill('teste');await offlinePanel.locator('#login-form [name=password]').fill('senha-sintetica');await offlinePanel.locator('#login-form button').click();await offlinePanel.locator('[data-view=history]').waitFor();
+ await offlinePanel.waitForFunction(()=>!!navigator.serviceWorker.controller&&document.body.dataset.offlineReady==='true');
+ await offlineContext.setOffline(true);await offlinePanel.reload();await offlinePanel.locator('[data-view=history]').waitFor();assert.match(await offlinePanel.locator('#connection').textContent(),/Sem conexão/);
+ await offlineContext.close();
  assert.deepEqual(pageErrors,[]);assert(calls.some(c=>c.path.startsWith('/api/v1/submissions/')));assert(calls.every(c=>c.path==='/api/v1/auth/login'||c.auth==='Bearer synthetic-session'));
  console.log('Browser: four mobile operations, lost-response restart reconciliation, temporary-password change and admin history passed over synthetic HTTP. Screenshots: output/api-v1/.');
 }catch(error){if(browser){for(const c of browser.contexts())for(const p of c.pages()){console.error('Tela de teste:',(await p.locator('body').innerText()).slice(-1200));}}throw error;}finally{if(browser)await browser.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}

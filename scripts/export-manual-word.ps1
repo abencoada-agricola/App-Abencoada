@@ -18,7 +18,7 @@ try{
     [void]$document.ExportAsFixedFormat($Pdf,17)
     Write-Output ('Renderização nativa do Word: '+$pages+' páginas; campos atualizados; PDF interno gerado.')
 }finally{
-    if($null -ne $document){$document.Close(0);[void][Runtime.InteropServices.Marshal]::ReleaseComObject($document)}
-    if($null -ne $word){$word.Quit(0);[void][Runtime.InteropServices.Marshal]::ReleaseComObject($word)}
+    if($null -ne $document){$document.Close();[void][Runtime.InteropServices.Marshal]::ReleaseComObject($document)}
+    if($null -ne $word){$word.Quit();[void][Runtime.InteropServices.Marshal]::ReleaseComObject($word)}
     [GC]::Collect();[GC]::WaitForPendingFinalizers()
 }

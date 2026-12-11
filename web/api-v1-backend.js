@@ -11,7 +11,6 @@ export const requestV1=client.request;
 const enc=encodeURIComponent;
 let snapshot=null,members=[];
 const readingDetails=new Map();let readingOwner=null;
-export async function fieldApi(){throw Error('Use o aplicativo Android autenticado para registrar operações.');}
 function operation(o){const d=o.data||{},readings=d.readings||{};return {...d,apiV1:true,id:o.id,submission_id:o.submission_id,kind:o.kind,state:o.state,operator:o.operator||'',fleet:d.fleet_code||o.fleet_code||'',date:d.date||o.captured_at?.slice(0,10),created_at:o.captured_at,received_at:o.received_at,liters:d.liters==null?undefined:Number(d.liters),...Object.fromEntries(Object.entries(readings).map(([k,v])=>[k,Number(v)])),capture_mode:'quick',measured_fields:d.meter_fields||{},destination:d.destination_code,recorder_liters:d.liters==null?undefined:Number(d.liters),start:d.recorder_start,end:d.recorder_end,answers:d.answers?.map(a=>({...a,id:a.question_id,text:a.text??a.question_text??snapshot?.checklistTemplates.find(t=>t.fleet===d.fleet_code&&t.version===d.template_version)?.questions.find(q=>q.id===a.question_id)?.text??'Pergunta histórica'})),resolutions:d.resolutions||{},has_photo:d.has_photo,removal_reason:o.removal_reason};}
 async function operations(kind,state='active'){
  const rows=await client.pages('/api/v1/operations?'+new URLSearchParams({...(kind?{kind}:{}),state}));

@@ -4,7 +4,7 @@ import {validateClientContract} from '../scripts/api-v1-contract.mjs';
 const read=async path=>JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'));
 const current=await read('../docs/api-v1/contrato-cliente-atual.openapi.json');
 assert.equal(validateClientContract(current),17);
-const old=await read('../docs/api-v1/openapi-luiz.json');assert.throws(()=>validateClientContract(old),/work_front/);
+const old=structuredClone(current);delete old.components.schemas.RefuelCommand.properties.work_front;assert.throws(()=>validateClientContract(old),/work_front/);
 const missing=structuredClone(current);delete missing.paths['/api/v1/bootstrap'];assert.throws(()=>validateClientContract(missing),/bootstrap/);
 const bad=structuredClone(current);bad.components.schemas.RefuelCommand.required.push('work_front');assert.throws(()=>validateClientContract(bad),/opcional/);
 const badIdentity=structuredClone(current);badIdentity.components.schemas.UserSummary.properties.id={type:'integer'};assert.throws(()=>validateClientContract(badIdentity),/id:/);

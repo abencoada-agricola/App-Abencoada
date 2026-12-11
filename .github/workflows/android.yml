@@ -11,9 +11,6 @@ on:
       - 'scripts/app-version.mjs'
       - 'app-version.json'
       - 'web/backend.js'
-      - 'web/sqlserver-backend.js'
-      - 'web/sqlserver-client.js'
-      - 'scripts/sql-release-config.mjs'
       - 'scripts/api-v1-config.mjs'
       - 'web/api-v1-*.js'
       - 'web/erp-catalog.js'
@@ -23,7 +20,6 @@ on:
       - 'web/navigation-icons.js'
       - 'web/vehicle-icons.js'
       - 'web/logo.png'
-      - 'web/fleets.json'
       - 'package*.json'
       - '.github/workflows/android.yml'
 permissions:
@@ -50,9 +46,8 @@ jobs:
         run: node scripts/app-version.mjs "$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
       - run: npm run build:mobile
         env:
-          APP_BACKEND: ${{ vars.APP_BACKEND || 'api-v1' }}
+          APP_BACKEND: 'api-v1'
           REQUIRE_HTTPS: 'true'
-          SQL_API_URL: ${{ vars.SQL_API_URL }}
           API_V1_URL: ${{ vars.API_V1_URL || 'https://gmaiserp-api.gmais-sistemas.com.br' }}
       - run: npx cap sync android
       - name: Prepare signing key
@@ -67,7 +62,7 @@ jobs:
         env:
           ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/abencoada.p12
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-        run: ./gradlew assembleRelease -PappVersionCode="$APP_VERSION_CODE" -PappVersionName="$APP_VERSION"
+        run: ./gradlew testDebugUnitTest assembleRelease -PappVersionCode="$APP_VERSION_CODE" -PappVersionName="$APP_VERSION"
       - name: Verify signature
         run: |
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose android/app/build/outputs/apk/release/app-release.apk

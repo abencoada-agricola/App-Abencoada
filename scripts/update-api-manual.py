@@ -16,6 +16,14 @@ assert '## Critério de conclusão' not in guide
 work=root/'output/manual-api-atual';work.mkdir(parents=True,exist_ok=True)
 shutil.copy2(target,work/'manual-anterior.docx')
 d=Document(target);field_tables=[t for t in d.tables if t.rows[0].cells[0].text=='Coluna']
+# FroId is the integer SQL identity; the public text code is FroCodApp.
+for t in field_tables:
+ for row in list(t.rows)[1:]:
+  if row.cells[0].text=='FroId' and row.cells[1].text=='int':
+   cell=row.cells[3]
+   text=cell.text.replace('Código textual da frota do aplicativo; respeitar sua collation e o vínculo com o cabeçalho.', 'Identificador inteiro interno da frota; respeitar o vínculo com o cabeçalho.')
+   text=text.replace('Código textual da frota do aplicativo.', 'Identificador inteiro interno da frota.').replace('Código textual da frota corrigida', 'Identificador inteiro interno da frota corrigida')
+   if text!=cell.text:cell.text=text
 original=[[[c.text for c in row.cells] for row in t.rows] for t in field_tables]
 assert sorted(r.cells[0].text for t in field_tables for r in list(t.rows)[1:])==sorted(c['column'] for c in mapping['columns']), 'Revise o dicionário antes de atualizar as instruções da API.'
 body=d._element.body;start=next(p for p in d.paragraphs if p.text=='Dicionário completo das tabelas e campos')._p

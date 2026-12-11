@@ -5,7 +5,7 @@ import {createApiV1Client} from '../web/api-v1-client.js';
 import {freezeRecord,commandForRecord,validateBootstrap,assertBackendTransition,assertReceipt,decimalString} from '../web/api-v1-models.js';
 import {deliverV1} from '../mobile/api-v1-sync.js';
 import {apiV1Config} from '../scripts/api-v1-config.mjs';
-const spec=JSON.parse(await readFile('docs/api-v1/openapi-luiz.json','utf8'));
+const spec=JSON.parse(await readFile('docs/api-v1/contrato-cliente-atual.openapi.json','utf8'));
 const id='550e8400-e29b-41d4-a716-446655440000',userId='660e8400-e29b-41d4-a716-446655440000',remoteId='770e8400-e29b-41d4-a716-446655440000',questionId='880e8400-e29b-41d4-a716-446655440000';
 const captured='2026-11-24T12:00:00Z',meter_fields={km:false,engine:true,elevator:false};
 const bootstrap={user:{id:userId,name:'Teste de contrato',username:'teste',role:'operator',permissions:{refuel:true,transfer:true,checklist:true,occurrence:true}},fleets:[{code:'TR 02/A',name:'Frota sintética',type:'Trator',model:'',active:true,meter_fields,tank_capacity:'200.00000000',gmais_readings:null,tank_reference:null,is_test:true,version:0}],locations:[{local_code:'0010',local_name:'Origem',material_code:'0020',material_name:'Diesel',reading:'100',is_test:true,simulated_meter:false,version:0}],materials:[{code:'0020',name:'Diesel'}],rules:{allow_future_date:false},checklist_templates:[{fleet_code:'TR 02/A',version:1,questions:[{id:questionId,text:'Pergunta'}]},{fleet_code:'TR 02/A',version:2,questions:[{id:questionId,text:'Pergunta'}]}],generated_at:captured};

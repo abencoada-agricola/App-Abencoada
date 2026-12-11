@@ -5,7 +5,7 @@ export function describeSyncFailure(error,wasConnected=false,hasPending=true){
  if(status===403)return {connected:true,requiresLogin:false,label:'SEM PERMISSÃO',message:'O SERVIDOR RECUSOU O ACESSO.'+saved+' CONSULTE O GESTOR.'};
  if(status>=500)return {connected:true,requiresLogin:false,label:'SERVIDOR INDISPONÍVEL',message:hasPending?'O SERVIDOR NÃO CONCLUIU O ENVIO. O APP VAI TENTAR NOVAMENTE.'+saved:''};
  if(status===429)return {connected:true,requiresLogin:false,label:hasPending?'AGUARDE O ENVIO':'AGUARDE A ATUALIZAÇÃO',message:hasPending?'O SERVIDOR RECEBEU MUITAS TENTATIVAS. AGUARDE; O APP VAI TENTAR NOVAMENTE.':''};
- // Supabase may return an aborted fetch as a plain error message instead of a DOMException.
+ // Alguns transportes retornam cancelamentos como mensagem em vez de DOMException.
  const network=error?.name==='AbortError'||error?.name==='TypeError'||['REQUEST_ABORTED','NETWORK_ERROR'].includes(error?.code)||/aborterror|the user aborted a request|operation was aborted|failed to fetch|networkerror|não foi possível conectar|fetch failed|network request failed/i.test(detail);
  return {connected:network?false:wasConnected,requiresLogin:false,label:network?'SEM CONEXÃO':hasPending?'FALHA NO ENVIO':'ATUALIZAÇÃO PENDENTE',message:network?(hasPending?'NÃO FOI POSSÍVEL CONECTAR AO SERVIDOR. OS REGISTROS CONTINUAM SALVOS E SERÃO REENVIADOS.':''):(hasPending?'NÃO FOI POSSÍVEL CONCLUIR O ENVIO. O APP VAI TENTAR NOVAMENTE.'+saved:'NÃO FOI POSSÍVEL ATUALIZAR OS DADOS DO APP. TENTE NOVAMENTE.')};
 }

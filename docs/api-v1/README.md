@@ -10,7 +10,7 @@ Estado do banco: **21 tabelas, 233 campos e 44 CHECKs**. O cliente usa HTTPS; a 
 - [Catálogo SQL atual](../database/APP_ABENCOADA-20261211-checks.schema.json)
 - [Limites de entrada](limites-entrada-20261210.json) · [Padrão do GMAIS](../padrao-gmais/padrao-construcao.md)
 
-O contrato de referência representa o comportamento esperado do cliente; não comprova que o servidor externo já o implementou. A cópia openapi-luiz.json permanece somente como referência histórica utilizada pelos testes de compatibilidade.
+O contrato de referência representa o comportamento esperado do cliente; não comprova que o servidor externo já o implementou.
 
 Para conferir um OpenAPI recebido:
 

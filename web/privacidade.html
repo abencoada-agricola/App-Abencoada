@@ -29,7 +29,7 @@
     </ul>
 
     <h2>Uso, acesso e armazenamento</h2>
-    <p>Os dados são usados para autenticar o operador, registrar as operações, sincronizar lançamentos e permitir a consulta por usuários autorizados. O Supabase presta os serviços de autenticação e armazenamento. O aplicativo usa conexões HTTPS para enviar os dados ao servidor.</p>
+    <p>Os dados são usados para autenticar o operador, registrar as operações, sincronizar lançamentos e permitir a consulta por usuários autorizados. A API do sistema controla a autenticação e grava os registros no SQL Server. As fotos de ocorrências são destinadas ao armazenamento S3, cuja integração é responsabilidade da API. O aplicativo usa conexões HTTPS para enviar os dados ao servidor.</p>
     <p>O leitor de QR Code usa o Google ML Kit. A leitura ocorre no aparelho. O componente pode enviar ao Google informações técnicas do dispositivo e do aplicativo, identificadores da instalação e métricas de uso e desempenho para diagnósticos e análise de funcionamento.</p>
   <p>Ao trabalhar sem internet, o aplicativo pode manter rascunhos e registros pendentes no aparelho até receber a confirmação do envio. A revogação de uma conta impede novos envios e preserva o histórico operacional já registrado.</p>
 
