@@ -1,3 +1,7 @@
+## 2026-12-11 — Retirada de referências de fabricante e campos legados vazios
+
+Aplicada migração ordenada com backup COPY_ONLY/CHECKSUM e VERIFYONLY; retirados sete campos, preservando conteúdo dos campos de tanque fora do banco operacional e do Git. Estado: 22 tabelas/243 campos, 51 CHECKs, 13 FKs, 31 índices, cinco triggers. SHA-256 dos dados mantidos idêntico. Quatro operações, medidores, versões, recibos e limites testados com rollback antes/depois. Removido link de fabricante do painel. Mapeamento e manual atualizados; API hospedada exige adaptação pelo provedor. GMAIS não acessado.
+
 ## 2026-12-11 — Manual Word alinhado ao guia de adaptação da API
 
 Atualizadas as nove etapas de adaptação no manual editável, preservando o dicionário das 22 tabelas e 250 campos. Retirada a seção solicitada de critério de conclusão. Conferidas a cobertura dos campos e a apresentação das 23 páginas por renderização nativa do Word. Alteração somente documental.

@@ -1,0 +1,10 @@
+SET NOCOUNT ON; SET XACT_ABORT ON;
+IF DB_NAME()<>N'APP_ABENCOADA' OR @@TRANCOUNT=0 THROW 51940,N'Banco/transação inesperados.',1;
+IF NOT EXISTS(SELECT 1 FROM sys.extended_properties WHERE class=0 AND name=N'Abencoada.OptionalFieldsRetired') THROW 51941,N'Limpeza anterior ausente.',1;
+IF EXISTS(SELECT 1 FROM sys.extended_properties WHERE class=0 AND name=N'Abencoada.LegacyDefaultAligned') THROW 51942,N'Default já alinhado.',1;
+DECLARE @name sysname=(SELECT d.name FROM sys.default_constraints d JOIN sys.columns c ON c.object_id=d.parent_object_id AND c.column_id=d.parent_column_id WHERE c.object_id=OBJECT_ID(N'app.ABASTECIMENTOS') AND c.name=N'AbaModoCapturaLegado');
+IF @name IS NULL THROW 51943,N'Default anterior ausente.',1;
+DECLARE @sql nvarchar(max)=N'ALTER TABLE app.ABASTECIMENTOS DROP CONSTRAINT '+QUOTENAME(@name);
+EXEC sys.sp_executesql @sql;
+ALTER TABLE app.ABASTECIMENTOS ADD CONSTRAINT DF_ABASTECIMENTOS_ModoLegadoQuick DEFAULT(N'quick') FOR AbaModoCapturaLegado;
+EXEC sys.sp_addextendedproperty @name=N'Abencoada.LegacyDefaultAligned',@value=N'20261211-zzz-align-legacy-default';

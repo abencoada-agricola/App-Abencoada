@@ -6,20 +6,20 @@ Revisão de 11/12/2026. Destinado ao responsável pela implementação da API. E
 
 Android e site continuam consumindo HTTPS. O GMAIS é a origem dos cadastros oficiais; o APP_ABENCOADA mantém as referências necessárias ao aplicativo, os movimentos, históricos, configurações, recibos e controles de acesso. Imagens ficam no S3, sem conteúdo de imagem ou tabela nova de fotos/metadados no SQL nesta etapa.
 
-O banco atual tem **22 tabelas, 250 colunas, 13 FKs, 53 CHECKs, 31 índices e cinco triggers**. Não recriar tabelas antigas nem executar migrations de instalação para fazê-las reaparecer. O aplicativo ainda não foi homologado com a API recriada e a sincronização real do ERP não foi implementada nesta revisão.
+O banco atual tem **22 tabelas, 243 colunas, 13 FKs, 51 CHECKs, 31 índices e cinco triggers**. Não recriar tabelas antigas nem executar migrations de instalação para fazê-las reaparecer. O aplicativo ainda não foi homologado com a API recriada e a sincronização real do ERP não foi implementada nesta revisão.
 
 ## Fontes que devem orientar a implementação
 
 | Arquivo | Como usar |
 | --- | --- |
-| [Mapa completo de campos](mapeamento-persistencia-20261210.csv) | Substituir nomes antigos, tipos, nulabilidade, vínculos e defaults nos modelos/consultas. Contém os 250 campos atuais. |
+| [Mapa completo de campos](mapeamento-persistencia-20261210.csv) | Substituir nomes antigos, tipos, nulabilidade, vínculos e defaults nos modelos/consultas. Contém os 243 campos atuais. |
 | [Mapa estruturado](mapeamento-persistencia-20261210.json) | Ler columns como estado atual; retired_columns contém apenas campos retirados. integration_design descreve projeto pendente, não sincronização implantada. |
-| [Catálogo físico de 11/12](../database/APP_ABENCOADA-20261211.schema.json) | Conferir colunas, PKs, FKs, CHECKs, índices, triggers e configurações. Contém metadados, sem registros operacionais. |
+| [Catálogo físico de 11/12](../database/APP_ABENCOADA-20261211-clean.schema.json) | Conferir colunas, PKs, FKs, CHECKs, índices, triggers e configurações. Contém metadados, sem registros operacionais. |
 | [Persistência atual](persistencia-20261210.md) | Consultar identidade, escrita das operações, recibos e regras de versão. A atualização de 11/12 prevalece sobre contagens históricas. |
 | [Limites de entrada](limites-entrada-20261210.json) | Implementar validações antes de gravar, alinhadas à capacidade física Unicode. |
 | [Modelo conjunto dos bancos](modelo-conjunto-gmais-20261210.md) | Definir origem de cadastro, complemento local, escopo e transição. |
 | [Revisão de prontidão](revisao-prontidao-20261211.md) | Ver os testes executados e o que ainda depende da API real. |
-| [Revisão dos 250 campos](revisao-necessidade-campos-20261211.csv) | Identificar nove candidatos a simplificação futura. Eles continuam no SQL e não devem ser retirados nesta adaptação sem análise própria. |
+| [Limpeza aplicada](limpeza-campos-20261211.md) | Conferir os sete campos retirados, a compatibilidade legada e o tratamento na API. A revisão anterior de 250 campos é histórica. |
 | [Manual Word](downloads/instrucoes-adaptacao-api.docx) | Consultar explicações de tabelas, campos e responsabilidades. |
 
 O [OpenAPI histórico](openapi-luiz.json) registra o contrato de origem e ajuda a localizar rotas e DTOs. Não é um script de criação do banco nem uma especificação final aprovada da integração ERP. A [extensão de Frente de Trabalho](work-front-extension.json) precisa ser incorporada ao contrato servido.
@@ -51,6 +51,14 @@ O [OpenAPI histórico](openapi-luiz.json) registra o contrato de origem e ajuda 
 Atualizar SELECTs, INSERTs, UPDATEs, joins, parâmetros, modelos, serializadores e tratamento de erros. Usar SQL parametrizado e os tipos reais. Os objetos HTTP podem continuar em JSON; isso não permite persistir novamente os antigos objetos JSON em colunas de negócio.
 
 Preencher corretamente indicadores Existe/Informada e preservar ausente, NULL, zero, falso e coleção vazia. DEFAULT só atua na inserção quando aplicável; não é atualização automática. Não desabilitar CHECKs, FKs ou triggers para fazer um payload passar.
+
+### Campos retirados nesta revisão
+
+Não selecionar, inserir, atualizar nem mapear FroTanObs, FroTanOri, FroTanPes, FroTanPesTxt em app.FROTAS; nem AbaInicioLegado, AbaFimLegado e AbaChaveEnvioLegada em app.ABASTECIMENTOS. Retirar esses membros dos modelos SQL/ORM e evitar SELECT * com mapeamento posicional. Não recriar os campos no startup.
+
+FroTanqueLitros continua sendo a capacidade usada nas validações. Não substituir por links ou estimativas de fabricante. A API não precisa enviar tank_reference.source, note ou researchedAt; o painel deixou de exibir o link do fabricante. Demais metadados do tanque foram mantidos.
+
+Usar AbaModoAbastecimento para manual/recorder e AbaRegistradoraInicial/AbaRegistradoraFinal para a registradora. Idempotência continua em private.ENVIOS_RECIBOS por usuário/comando. AbaModoCapturaLegado admite NULL ou quick, com DEFAULT quick; AbaOrigemAssinaturaLegada admite NULL ou account com UsuId preenchido. O antigo formato full/declared não é suportado; traduzir eventuais comandos antigos de forma explícita ou rejeitar sem apagar a fila. Não truncar, descartar ou confirmar um registro que não foi gravado.
 
 ### Identidade da frota
 
@@ -113,7 +121,7 @@ Preservar o UUID local dos usuários existentes e os vínculos com seus moviment
 | occurrence | Gravar MOVIMENTOS com observações e vínculos opcionais. Não gravar photo/base64 no SQL; coordenar S3 e MovTemFoto. |
 | checklist | Gravar CHECKLISTS e detalhes relacionais com a versão exata respondida. Preservar texto histórico, ordem, respostas e providências; não reconstruir usando o modelo novo. |
 
-Distinguir full/quick do legado de manual/recorder no contrato atual. Os nove candidatos a retirada continuam presentes; não remover campos desses modelos SQL enquanto o fluxo correspondente não for substituído e testado.
+Distinguir full/quick do legado de manual/recorder no contrato atual. Três campos legados vazios foram retirados nesta revisão; os seis candidatos da auditoria de usuários permanecem até conferir seus consumidores na API.
 
 ### Frente de Trabalho
 
