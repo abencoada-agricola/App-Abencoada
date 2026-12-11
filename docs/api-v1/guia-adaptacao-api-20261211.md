@@ -22,7 +22,13 @@ O banco atual tem **21 tabelas, 233 colunas, 12 FKs, 44 CHECKs, 30 índices e qu
 | [Limpeza aplicada](limpeza-campos-20261211.md) | Conferir os sete campos retirados, a compatibilidade legada e o tratamento na API. As revisões anteriores de 250 e 243 campos são históricas. |
 | [Manual Word](downloads/instrucoes-adaptacao-api.docx) | Consultar explicações de tabelas, campos e responsabilidades. |
 
-O [OpenAPI histórico](openapi-luiz.json) registra o contrato de origem e ajuda a localizar rotas e DTOs. Não é um script de criação do banco nem uma especificação final aprovada da integração ERP. A [extensão de Frente de Trabalho](work-front-extension.json) precisa ser incorporada ao contrato servido.
+O [OpenAPI histórico](openapi-luiz.json) registra o contrato de origem e ajuda a localizar rotas e DTOs. Não é um script de criação do banco nem uma especificação final aprovada da integração ERP. O [contrato atual de referência](contrato-cliente-atual.openapi.json) incorpora a Frente de Trabalho e as rotas do cliente; deve ser implementado pelo servidor externo.
+
+## Funcionamento completo da API
+
+O [capítulo funcional](funcionamento-completo-api.md) detalha todas as funções e responsabilidades. Seu conteúdo completo também está incluído no Word.
+
+<!-- API_FUNCTIONS -->
 
 ## Etapa 1 Preparar o ambiente sem alterar a origem
 
@@ -185,15 +191,15 @@ SQL e S3 não compartilham uma única transação. Definir o comportamento em fa
 
 | Rota ou função | Tratamento na adaptação |
 | --- | --- |
-| POST /members e criação de cadastro | Substituir pela provisão vinculada ao ERP; não permitir criação independente de identidade oficial. Manter só exceções expressamente definidas. |
+| POST /members e criação de cadastro | Não é mais enviada pelo cliente. Provisionar somente pelo vínculo oficial autorizado do ERP; bloquear a criação independente no servidor. |
 | PATCH /members/{member_id} | Separar atributos oficiais ERP de complementos/permissões locais confirmados. Aceitar somente a lista autorizada de campos. |
-| POST /fleets e POST /fleets/import | Desativar manutenção/importação manual que concorra com o cadastro ERP depois da transição homologada. |
-| PATCH /fleets/{fleet_code} | Impedir alteração local de atributo oficial; liberar apenas complementos definidos. |
+| POST /fleets e POST /fleets/import | Não são mais enviadas pelo cliente. Bloquear manutenção/importação manual que concorra com o cadastro ERP. |
+| PATCH /fleets/{fleet_code} | O painel não envia edição de frota ou medidores. A API impede alteração de atributo oficial; complementos futuros exigem contrato próprio. |
 | PUT do par local/material | Aplicar a mesma separação entre cadastro ERP e referência/registradora do app. |
 | Correções de leitura | Manter como comando autorizado e auditável; não confundir com edição livre do cadastro mestre. |
 | Remover/restaurar perfil de usuário | Cliente atual já bloqueia essas ações. Retirar SQL/ORM que dependam de USUARIOS_REMOVIDOS, inclusive consulta state=removed. Para chamadas antigas, devolver erro controlado documentado, sem recriar a tabela. |
 | Remover/restaurar operações | Continua sendo função distinta, com histórico e REGISTROS_AUDITORIA. Não eliminar por causa da retirada do arquivo de perfis. |
-| Redefinição/troca de senha | Alinhar ao mecanismo de autenticação acordado com o ERP e ao que ficará sob responsabilidade da API. |
+| Redefinição/troca de senha | Reset de outra pessoa não é mais enviado pelo painel. A troca exigida no login deve funcionar pelo mecanismo de autenticação acordado com o ERP. |
 
 No quadro, as rotas são relativas a /api/v1. Documentar a descontinuação no OpenAPI e coordenar telas antes de liberar. Esconder botões não substitui o controle no servidor. Campos de empresa/filial e situação precisam vir da identidade autorizada ou de parâmetros validados, sem permitir acesso a outro escopo.
 

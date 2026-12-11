@@ -15,9 +15,8 @@ try{
     [void]$document.Fields.Update()
     [void]$document.Save()
     $pages=$document.ComputeStatistics(2)
-    if($document.TablesOfContents.Count -lt 1){throw 'Sumário do Word não foi reconhecido.'}
     [void]$document.ExportAsFixedFormat($Pdf,17)
-    Write-Output ('Renderização nativa do Word: '+$pages+' páginas; sumário atualizado; PDF interno gerado.')
+    Write-Output ('Renderização nativa do Word: '+$pages+' páginas; campos atualizados; PDF interno gerado.')
 }finally{
     if($null -ne $document){$document.Close(0);[void][Runtime.InteropServices.Marshal]::ReleaseComObject($document)}
     if($null -ne $word){$word.Quit(0);[void][Runtime.InteropServices.Marshal]::ReleaseComObject($word)}

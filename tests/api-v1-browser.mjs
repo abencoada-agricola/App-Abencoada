@@ -38,7 +38,7 @@ let browser;
 try{
  for(const file of ['scripts/build-mobile.mjs','scripts/build.mjs']){const r=spawnSync(process.execPath,[file],{env:{...process.env,APP_BACKEND:'api-v1',API_V1_URL:base,REQUIRE_HTTPS:'false'},encoding:'utf8'});assert.equal(r.status,0,r.stderr);}
  console.log('Built local fixtures at '+base);browser=await chromium.launch({channel:'chrome',headless:true,args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
- const context=await browser.newContext({viewport:{width:412,height:915},serviceWorkers:'block'});let page=await context.newPage();page.on('pageerror',e=>pageErrors.push(e.message));
+ const context=await browser.newContext({viewport:{width:412,height:915},serviceWorkers:'block',permissions:['camera']});let page=await context.newPage();page.on('pageerror',e=>pageErrors.push(e.message));
  await context.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
  await page.goto(base+'/mobile/index.html');await page.locator('#login [name=username]').fill('teste');await page.locator('#login [name=password]').fill('senha-sintetica');await page.locator('#login button[type=submit]').click();await page.locator('[data-workflow=methods]').waitFor();
  await page.waitForFunction(()=>document.querySelector('#connection-status')?.textContent.includes('CONECTADO'));
@@ -62,6 +62,14 @@ try{
  await mkdir('output/api-v1',{recursive:true});await page.screenshot({path:'output/api-v1/mobile.png',fullPage:true});
  // Temporary-password flow and admin screen load use the same production-built modules.
  const adminContext=await browser.newContext({serviceWorkers:'block'});const admin=await adminContext.newPage();admin.on('pageerror',e=>pageErrors.push(e.message));await admin.goto(base+'/web/admin.html');await admin.locator('#login-form [name=username]').fill('temporario');await admin.locator('#login-form [name=password]').fill('temporaria');await admin.locator('#login-form button').click();await admin.locator('#web-change-password').waitFor();await admin.locator('[name=newPassword]').fill('nova-senha-sintetica');await admin.locator('[name=confirmation]').fill('nova-senha-sintetica');await admin.locator('#web-change-password button').click();await admin.locator('#login-form [name=username]').fill('teste');await admin.locator('#login-form [name=password]').fill('nova-senha-sintetica');await admin.locator('#login-form button').click();await admin.locator('[data-view=history]').waitFor();await admin.locator('[data-view=history]').click();await admin.locator('table tbody tr').first().waitFor();await admin.locator('[data-detail]').first().click();await admin.locator('.detail-grid').waitFor();assert.match(await admin.locator('.detail-grid').textContent(),/FRENTE NORTE/);await admin.screenshot({path:'output/api-v1/admin.png',fullPage:true});
+ await admin.locator('#close-modal').click();await admin.locator('[data-view=fleets]').click();await admin.locator('#fleet-list').waitFor();
+ assert.equal(await admin.locator('#add-fleet,[data-edit-fleet],[data-meter-fleet]').count(),0);assert.equal(await admin.locator('[data-fleet-qr]').count(),1);
+ await admin.locator('[data-view=settings]').click();await admin.locator('[data-member-access]').waitFor();
+ assert.equal(await admin.locator('#add-member,[data-password-email],[data-remove-member]').count(),0);
+ assert.equal(await admin.locator('#save-rules').count(),1);assert.equal(await admin.locator('[data-member-access]').count(),1);
+ assert(!calls.some(c=>c.method==='POST'&&(c.path==='/api/v1/fleets'||c.path==='/api/v1/members'||c.path.endsWith('/password-reset'))));
+ await admin.screenshot({path:'output/api-v1/erp-settings.png',fullPage:true});
+ console.log('Painel ERP: cadastros oficiais somente consulta; QR, regras e permissões do app mantidos.');
  assert.deepEqual(pageErrors,[]);assert(calls.some(c=>c.path.startsWith('/api/v1/submissions/')));assert(calls.every(c=>c.path==='/api/v1/auth/login'||c.auth==='Bearer synthetic-session'));
  console.log('Browser: four mobile operations, lost-response restart reconciliation, temporary-password change and admin history passed over synthetic HTTP. Screenshots: output/api-v1/.');
-}finally{if(browser)await browser.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
+}catch(error){if(browser){for(const c of browser.contexts())for(const p of c.pages()){console.error('Tela de teste:',(await p.locator('body').innerText()).slice(-1200));}}throw error;}finally{if(browser)await browser.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}

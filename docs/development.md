@@ -1,3 +1,7 @@
+# Desenvolvimento atual
+
+A publicação oficial usa API v1. As referências atuais estão no README e em docs/api-v1/funcionamento-completo-api.md. Cadastros oficiais são consultados no cliente; regras/permissões do app e checklists permanecem administrativos. As seções datadas abaixo registram etapas anteriores e não substituem o catálogo atual.
+
 ## 2026-12-10 — Tamanhos e persistência atual conferidos
 
 Estado atual: 23 tabelas, 268 colunas, 13 FKs, 53 CHECKs, 32 índices e cinco triggers. Revisados 270 campos e aplicados 43 ajustes de capacidade; retirada somente a tabela vazia de fotos legadas (duas colunas). Dados das tabelas mantidas preservados. Materiais aceitam 70 caracteres Unicode e locais 40; nove decimais limitados passam a decimal(18,8), sem reduzir escala. Imagens ficam no S3, cuja integração ainda depende da API.
@@ -18,9 +22,9 @@ Novas features seguem `docs/padrao-gmais/padrao-construcao.md` e o modelo de esp
 
 ## 2026-12-08 — Reprodução do manual do banco
 
-O manual em `docs/api-v1/manual-banco-APP_ABENCOADA.md` usa os snapshots de metadados em `docs/database`. `scripts/export-database-documentation.ps1` recebe uma SqlConnection já aberta e exporta somente catálogo; no GMAIS exige `-ReferenceOnly`. Não persistir credenciais ou registros.
+O manual em `docs/api-v1/guia-adaptacao-api-20261211.md` usa os snapshots de metadados em `docs/database`. `scripts/export-database-documentation.ps1` recebe uma SqlConnection já aberta e exporta somente catálogo; no GMAIS exige `-ReferenceOnly`. Não persistir credenciais ou registros.
 
-`node scripts/build-database-manual.mjs <pasta-temporaria>` valida a descrição das 269 colunas e gera Markdown, blocos de edição e DDL somente de estrutura. `scripts/render-database-manual.py` gera o Word; `scripts/export-manual-word.ps1` atualiza o sumário e exporta PDF com uma instância própria do Word. `scripts/qa-database-manual.py` confere a cobertura e rasteriza para revisão visual. Usar os runtimes gerenciados de documentos. LibreOffice não estava disponível nesta máquina; a revisão utilizou exportação nativa do Word. PDF/PNGs de conferência ficam fora do repositório e do pacote final. Não executar o DDL ou migrações históricas no banco atual para gerar documentação.
+O manual editável é atualizado por scripts/update-api-manual.py usando Python gerenciado com python-docx. O script incorpora o guia e o capítulo funcional, preserva o dicionário revisado e confere sua correspondência com o mapa atual. Para mudança de schema, revisar primeiro o dicionário. scripts/export-manual-word.ps1 renderiza com uma instância oculta do Word; scripts/qa-database-manual.py confere as colunas e rasteriza o PDF interno para revisão. Artefatos de QA ficam em output/, fora do Git. Nenhum desses passos acessa o banco. A pasta output/ é ignorada pelo Git e pelo Graphify; contém somente artefatos e cópias locais, nunca material para publicação.
 
 ## 2026-12-08 — Migração estrutural GMAIS
 
@@ -52,7 +56,7 @@ A API publicada respondeu ao OpenAPI, mas o login de teste recebeu 401. Os prefl
 
 Antes de disponibilizar a API SQL com este campo, aplique `node sqlserver/migrate-work-front.mjs` usando a conexão protegida configurada. A migração em `sqlserver/migrations/20261126-work-front.sql` é aditiva e idempotente; `install.mjs` também a executa. Valide com `node sqlserver/test.mjs` (transação revertida). Sem login válido, mantenha a aplicação remota pendente; não publique o novo manifesto/API contra uma base sem a coluna.
 
-`node tests/work-front.mjs` verifica o domínio SQL sem credenciais e a cadeia PostgreSQL em memória. `node tests/api-v1-browser.mjs` verifica a captura offline, fechamento/reabertura e detalhes do painel com servidor sintético. A extensão `data.work_front` está em `docs/api-v1/work-front-extension.json` e depende de suporte no servidor externo; o contrato original foi preservado.
+`node tests/work-front.mjs` verifica o domínio SQL sem credenciais e a cadeia PostgreSQL em memória. `node tests/api-v1-browser.mjs` verifica a captura offline, fechamento/reabertura e detalhes do painel com servidor sintético. A extensão `data.work_front` está em `docs/api-v1/contrato-cliente-atual.openapi.json` e depende de suporte no servidor externo; o contrato original foi preservado.
 
 ## API v1 do Luiz — 24/11/2026
 

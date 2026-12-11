@@ -2,6 +2,7 @@
 node_modules/
 dist/
 mobile-dist/
+output/
 graphify-out/
 .codex/
 .git/

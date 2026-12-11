@@ -8,6 +8,7 @@ export function validateBootstrap(data,userId,base){
  if(!['refuel','transfer','checklist','occurrence'].every(k=>typeof data.user.permissions?.[k]==='boolean'))throw invalid('Permissões incompletas na API.');
  for(const k of ['fleets','locations','materials','checklist_templates'])if(!Array.isArray(data[k]))throw invalid('Catálogo incompleto: '+k);
  if(typeof data.rules?.allow_future_date!=='boolean'||!Number.isFinite(Date.parse(data.generated_at)))throw invalid('Regras ou data do catálogo inválidas.');
+ for(const key of ['match_meter','checklist_enabled'])if(data.rules[key]!==undefined&&typeof data.rules[key]!=='boolean')throw invalid('Configuração de operação inválida.');
  const unique=(items,key)=>{const keys=items.map(key);if(new Set(keys).size!==keys.length)throw invalid('Catálogo contém identificadores duplicados.');};
  unique(data.fleets,f=>f.code);unique(data.locations,l=>JSON.stringify([l.local_code,l.material_code]));unique(data.materials,m=>m.code);unique(data.checklist_templates,t=>JSON.stringify([t.fleet_code,t.version]));
  const fleets=data.fleets.map(f=>{if(typeof f.code!=='string'||!f.code||typeof f.active!=='boolean'||typeof f.is_test!=='boolean'||!Number.isSafeInteger(f.version)||!meters.every(k=>typeof f.meter_fields?.[k]==='boolean')||!meters.some(k=>f.meter_fields[k]))throw invalid('Configuração de frota inválida.');if(f.tank_capacity!==null)decimalString(f.tank_capacity);
@@ -15,7 +16,7 @@ export function validateBootstrap(data,userId,base){
   return {...f,id:f.code,record_count:0,tank_capacity:f.tank_capacity,referenceUnavailable:true};});
  const locations=data.locations.map(l=>{if(!['local_code','material_code','local_name','material_name'].every(k=>typeof l[k]==='string')||typeof l.is_test!=='boolean'||!Number.isSafeInteger(l.version)||typeof l.simulated_meter!=='boolean')throw invalid('Local inválido.');if(l.reading!==null)decimalString(l.reading);return {...l,name:l.local_name,last_meter:l.reading===null?null:Number(l.reading),last_verified_meter:l.reading===null?null:Number(l.reading)};});
  const templates=data.checklist_templates.map(t=>{if(!data.fleets.some(f=>f.code===t.fleet_code)||!Number.isSafeInteger(t.version)||t.version<1||!Array.isArray(t.questions)||!t.questions.every(q=>uuid(q.id)&&typeof q.text==='string'))throw invalid('Modelo de checklist inválido.');unique(t.questions,q=>q.id);return {...t,fleet:t.fleet_code};});
- return {backendId:API_BACKEND,apiBase:base,user:data.user,fleets,locations,materials:data.materials.map(m=>({...m,material_code:m.code,material_name:m.name})),rules:{futureDate:data.rules.allow_future_date,matchMeter:true,checklistEnabled:true},checklistTemplates:templates.sort((a,b)=>b.version-a.version),generatedAt:data.generated_at};
+ return {backendId:API_BACKEND,apiBase:base,user:data.user,fleets,locations,materials:data.materials.map(m=>({...m,material_code:m.code,material_name:m.name})),rules:{futureDate:data.rules.allow_future_date,matchMeter:data.rules.match_meter??true,checklistEnabled:data.rules.checklist_enabled??true},checklistTemplates:templates.sort((a,b)=>b.version-a.version),generatedAt:data.generated_at};
 }
 export function commandForRecord(record){
  const kind=record.kind||'refuel',data={};

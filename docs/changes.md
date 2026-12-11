@@ -1,3 +1,7 @@
+## 2026-12-11 — Cliente alinhado ao ERP e documentação consolidada
+
+No cliente API v1, cadastros oficiais de frota/usuário e redefinição administrativa de senha deixam de ser enviados pelo painel; consultas, QR, regras, permissões específicas do app e checklists permanecem. Histórico prioriza o texto da pergunta na captura e mapeia registradora para os relatórios. Bootstrap aceita regras opcionais de medidor/checklist sem alterar o padrão de compatibilidade. Adicionados contrato atual, verificador por requisitos e instruções completas para a API; Word atualizado preservando 233 campos. README e índices simplificados; retirados 11 arquivos obsoletos ou duplicados, preservando migrações aplicadas e baselines usados nos testes. Esta alteração não implanta a API externa nem acessa o banco/GMAIS.
+
 ## 2026-12-11 — CHECKs duplicadas consolidadas
 
 Retiradas sete CHECKs com definições binárias e atributos equivalentes, mantendo uma de cada par habilitada/confiável. Permanecem 44 CHECKs; tabelas, 233 campos, FKs, índices e triggers inalterados. Backup COPY_ONLY/CHECKSUM e VERIFYONLY; SHA-256 dos dados completos das 21 tabelas idêntico; quatro operações e sete rejeições de valores inválidos aprovadas com rollback antes/depois. Mapeamento JSON, catálogo, guia e Word atualizados. DTOs e CSV de campos inalterados. API deve atualizar eventual tradução por nomes das constraints retiradas. GMAIS não acessado.
@@ -137,7 +141,7 @@ O contexto de abastecimento agora oferece `Frente de Trabalho`, texto livre opci
 
 Adicionada a coluna opcional `app.records.work_front` ao esquema/manifesto SQL Server e uma migração aditiva idempotente (`node sqlserver/migrate-work-front.mjs`), também chamada pelo instalador. A API aceita APKs antigos sem o campo, valida textos novos e preserva o primeiro valor aceito nos reenvios. Detalhes, CSV e impressão do painel incluem a frente. A migração histórica adicional `supabase/work-front.sql` permite testar a mesma regra na cadeia PostgreSQL, sem modificar migrações anteriores nem acessar o Supabase em produção.
 
-No cliente opcional API v1, a frente preenchida é enviada como `data.work_front`, inclusive no comando offline congelado. Isso é uma extensão nova: `docs/api-v1/work-front-extension.json` registra o acréscimo sem alterar a cópia original do contrato do Luiz. O servidor externo precisa implementar/homologar esse campo; seu código não está neste projeto.
+No cliente opcional API v1, a frente preenchida é enviada como `data.work_front`, inclusive no comando offline congelado. Isso é uma extensão nova: a extensão de Frente de Trabalho, posteriormente incorporada ao contrato atual registra o acréscimo sem alterar a cópia original do contrato do Luiz. O servidor externo precisa implementar/homologar esse campo; seu código não está neste projeto.
 
 Validação: 33 suítes Node aprovadas, incluindo migração PostgreSQL com preservação dos dados anteriores, campos ausentes/vazios, validação, permissões, reenvio idempotente e entrega por dispositivo. Teste em Chrome isolado aprovado para captura sem rede, fechamento/reabertura da página, leitura da fila persistida, envio da frente e exibição nos detalhes do painel, usando HTTP sintético. Builds web/móvel aprovados. Graphify atualizado em modo determinístico (sem chamadas de modelos). Após atualização da credencial protegida fornecida pelo usuário, a migração foi aplicada no APP_ABENCOADA remoto. Coluna opcional confirmada, reexecução idempotente aprovada e os 20 abastecimentos anteriores conferidos por campo sem alterações. Gravação/leitura de frente com acentos e valor nulo aprovadas em transação revertida, sem deixar dados de teste. A suíte geral SQL encontrou divergência anterior ao novo campo: `private.valid_feature_access` no banco exige quatro permissões, incluindo `occurrence`, enquanto o fixture de teste envia três; a transação foi revertida. Essa regra do banco não foi alterada nesta tarefa. Nenhum dado GMAIS foi acessado/alterado; sem publicação ou novo APK nesta etapa.
 
@@ -457,7 +461,7 @@ Documentados padrão de desenvolvimento, glossário e critérios de revisão com
 
 ## 2026-12-10 — Manual Word atualizado
 
-O [Word editável](api-v1/downloads/instrucoes-adaptacao-api.docx) foi atualizado com as 23 tabelas, 268 campos, configurações, limites, orientação de adaptação da API e S3. A [revisão de necessidade](api-v1/revisao-necessidade-tabelas-20261210.md) não identificou outra tabela comprovadamente dispensável; nenhuma tabela foi excluída nesta revisão. Documento conferido em 23 páginas no Word nativo, com rasterização e revisão visual.
+O [Word editável](api-v1/downloads/instrucoes-adaptacao-api.docx) foi atualizado com as 23 tabelas, 268 campos, configurações, limites, orientação de adaptação da API e S3. A revisão de necessidade da época, posteriormente consolidada não identificou outra tabela comprovadamente dispensável; nenhuma tabela foi excluída nesta revisão. Documento conferido em 23 páginas no Word nativo, com rasterização e revisão visual.
 
 ## 2026-12-10 — Revisão para trabalho conjunto com o GMAIS
 

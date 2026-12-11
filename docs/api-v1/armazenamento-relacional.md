@@ -1,3 +1,5 @@
+Referência da etapa histórica indicada no título. Para o estado atual, use a [persistência vigente](persistencia-20261210.md) e o [mapa atual](mapeamento-persistencia-20261210.json).
+
 # Armazenamento relacional do APP_ABENCOADA
 
 ## Estado aplicado em 08/12/2026

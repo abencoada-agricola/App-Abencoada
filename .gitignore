@@ -2,6 +2,7 @@ node_modules/
 dist/
 .env*
 .DS_Store
+output/
 *.tsbuildinfo
 mobile-dist/
 web/qr.js

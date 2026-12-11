@@ -16,6 +16,7 @@ on:
       - 'scripts/sql-release-config.mjs'
       - 'scripts/api-v1-config.mjs'
       - 'web/api-v1-*.js'
+      - 'web/erp-catalog.js'
       - 'web/gmais-fleet.js'
       - 'web/fuel-utils.js'
       - 'web/text-case.js'
@@ -86,7 +87,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cat > "$RUNNER_TEMP/release-notes.md" <<'NOTES'
-          Installable Android app with account login, fleet QR scanning, previous readings and offline refueling records. Requires Android 8 or later.
+          Aplicativo Android com login, QR de frotas, leituras anteriores e registros offline. Requer Android 8 ou posterior.
+
+          Cadastros oficiais mantidos pelo GMAIS. A API externa precisa estar adaptada ao contrato atual. Preserve os registros pendentes ao atualizar.
 
           NOTES
           gh release create "android-${APP_VERSION}" abencoada.apk abencoada.apk.sha256 --target "$GITHUB_SHA" --title "Abençoada · Android ${APP_VERSION}" --notes-file "$RUNNER_TEMP/release-notes.md"

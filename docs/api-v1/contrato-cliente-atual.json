@@ -1,0 +1,93 @@
+{
+  "state": "Client requirements; external API implementation pending",
+  "required_routes": [
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/auth/password"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/devices"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/bootstrap"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/operations"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/operations"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/submissions/{submission_id}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/operations/{operation_id}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/operations/{operation_id}/photo"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/operations/{operation_id}/remove"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/operations/{operation_id}/restore"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/members"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/members/{member_id}"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/rules"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/fleets/{fleet_code}/checklist-templates"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/checklists/{checklist_id}/resolutions"
+    }
+  ],
+  "discontinued_mutations": [
+    "POST /api/v1/members",
+    "POST /api/v1/members/{member_id}/remove",
+    "POST /api/v1/members/{member_id}/restore",
+    "POST /api/v1/members/{member_id}/password-reset",
+    "POST /api/v1/fleets",
+    "POST /api/v1/fleets/import",
+    "PATCH /api/v1/fleets/{fleet_code}",
+    "PUT /api/v1/locations/{local_code}/materials/{material_code}"
+  ],
+  "schema_snapshot": "docs/database/APP_ABENCOADA-20261211-checks.schema.json",
+  "tables": 21,
+  "columns": 233,
+  "checks": 44,
+  "refuel_work_front": {
+    "type": "string",
+    "maxLength": 120,
+    "required": false
+  },
+  "notes": "Permissões locais do app são distintas do cadastro oficial; a API deve aplicar escopo ERP e autorização no servidor."
+}
