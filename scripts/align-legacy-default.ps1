@@ -43,4 +43,3 @@ ExecSql (Get-Content (Join-Path $repo 'sqlserver/diagnostics/test-field-sizes.sq
 $tx.Rollback();$tx=$null;if((Hashes) -cne $before){throw 'Rollback alterou dados.'};Write-Output 'Validação com rollback: 4 operações, medidores, versões, recibos, limites e preservação dos dados aprovada.'
 }
 }finally{if($tx){$tx.Rollback()};$c.Dispose()}
-
