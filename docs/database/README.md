@@ -1,3 +1,5 @@
+**Atualização de CHECKs em 11/12/2026:** removidas sete regras duplicadas, preservando uma de cada par. Estado atual: **21 tabelas, 233 campos, 44 CHECKs, 12 FKs, 30 índices e quatro triggers**. Dados e validações preservados. [Pares e orientação para a API](../api-v1/checks-duplicadas-20261211.md). As contagens de 51 CHECKs abaixo são históricas.
+
 **Atualização de medidores e datas em 11/12/2026:** 21 tabelas, 233 campos, 12 FKs, 51 CHECKs, 30 índices e quatro triggers. Retirada a tabela de medidores simulados e consolidadas seis cópias textuais de datas em seus campos datetimeoffset(7), sem alterar os valores mantidos. Backup e arquivo local preservam o conteúdo retirado. A API hospedada precisa aplicar o [mapeamento e as regras de datas](../api-v1/medidores-datas-20261211.md). Os estados de 22 tabelas/243 ou 250 campos abaixo são históricos.
 
 **Estado após a limpeza de 11/12/2026:** 22 tabelas, 243 campos, 13 FKs, 51 CHECKs, 31 índices e cinco triggers. [Catálogo atual](APP_ABENCOADA-20261211-clean.schema.json) e [alterações para a API](../api-v1/limpeza-campos-20261211.md). Os snapshots anteriores permanecem históricos.

@@ -1,3 +1,7 @@
+## 2026-12-11 — CHECKs duplicadas consolidadas
+
+Retiradas sete CHECKs com definições binárias e atributos equivalentes, mantendo uma de cada par habilitada/confiável. Permanecem 44 CHECKs; tabelas, 233 campos, FKs, índices e triggers inalterados. Backup COPY_ONLY/CHECKSUM e VERIFYONLY; SHA-256 dos dados completos das 21 tabelas idêntico; quatro operações e sete rejeições de valores inválidos aprovadas com rollback antes/depois. Mapeamento JSON, catálogo, guia e Word atualizados. DTOs e CSV de campos inalterados. API deve atualizar eventual tradução por nomes das constraints retiradas. GMAIS não acessado.
+
 ## 2026-12-11 — Medidores simulados retirados e datas consolidadas
 
 Retiradas a tabela de medidores simulados (30 linhas arquivadas), sua trigger e FroSimExiste. Removidas seis cópias textuais de datas, preservando datetimeoffset(7), fuso e precisão já armazenados. Estado: 21 tabelas/233 campos, 12 FKs, 51 CHECKs, 30 índices e quatro triggers. Backup COPY_ONLY/CHECKSUM e VERIFYONLY; SHA-256 dos valores mantidos idêntico e testes SQL com rollback de quatro operações e datas antes/depois. Cliente API passa a ordenar as últimas leituras por instante, considerando offset e sete casas. GMAIS não acessado; API hospedada ainda exige adaptação.

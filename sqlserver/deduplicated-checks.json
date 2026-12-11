@@ -1,0 +1,42 @@
+{
+  "migration": "20261211-zzzzz-deduplicate-checks",
+  "before": 51,
+  "after": 44,
+  "pairs": [
+    {
+      "table": "app.ABASTECIMENTOS",
+      "keep": "CK_ABASTECIMENTOS_27",
+      "remove": "CK_ABASTECIMENTOS_34"
+    },
+    {
+      "table": "app.ABASTECIMENTOS",
+      "keep": "CK_ABASTECIMENTOS_28",
+      "remove": "CK_ABASTECIMENTOS_35"
+    },
+    {
+      "table": "app.ABASTECIMENTOS",
+      "keep": "CK_ABASTECIMENTOS_29",
+      "remove": "CK_ABASTECIMENTOS_37"
+    },
+    {
+      "table": "app.ABASTECIMENTOS",
+      "keep": "CK_ABASTECIMENTOS_30",
+      "remove": "CK_ABASTECIMENTOS_38"
+    },
+    {
+      "table": "app.CHECKLISTS",
+      "keep": "CK_CHECKLISTS_2",
+      "remove": "CK_CHECKLISTS_3"
+    },
+    {
+      "table": "app.MOVIMENTOS",
+      "keep": "CK_MOVIMENTOS_10",
+      "remove": "CK_MOVIMENTOS_12"
+    },
+    {
+      "table": "app.USUARIOS_PERFIS",
+      "keep": "CK_USUARIOS_PERFIS_19",
+      "remove": "CK_USUARIOS_PERFIS_24"
+    }
+  ]
+}

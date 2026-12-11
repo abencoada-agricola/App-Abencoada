@@ -1,0 +1,79 @@
+SET NOCOUNT ON; SET XACT_ABORT OFF;
+IF DB_NAME()<>N'APP_ABENCOADA' OR @@TRANCOUNT=0 THROW 51965,N'Teste exige banco e transação esperados.',1;
+IF NOT EXISTS(SELECT 1 FROM app.ABASTECIMENTOS) THROW 51966,N'Tabela sem fixture para validar rejeição.',1;
+SAVE TRANSACTION invalid_check;
+BEGIN TRY
+ UPDATE TOP(1) app.ABASTECIMENTOS SET AbaHorimetroElevador=-1;
+ THROW 51967,N'Valor inválido foi aceito.',1;
+END TRY
+BEGIN CATCH
+ IF XACT_STATE()<>1 THROW;
+ IF ERROR_NUMBER()<>547 THROW;
+ ROLLBACK TRANSACTION invalid_check;
+END CATCH;
+IF NOT EXISTS(SELECT 1 FROM app.ABASTECIMENTOS) THROW 51966,N'Tabela sem fixture para validar rejeição.',1;
+SAVE TRANSACTION invalid_check;
+BEGIN TRY
+ UPDATE TOP(1) app.ABASTECIMENTOS SET AbaHorimetroMotor=-1;
+ THROW 51967,N'Valor inválido foi aceito.',1;
+END TRY
+BEGIN CATCH
+ IF XACT_STATE()<>1 THROW;
+ IF ERROR_NUMBER()<>547 THROW;
+ ROLLBACK TRANSACTION invalid_check;
+END CATCH;
+IF NOT EXISTS(SELECT 1 FROM app.ABASTECIMENTOS) THROW 51966,N'Tabela sem fixture para validar rejeição.',1;
+SAVE TRANSACTION invalid_check;
+BEGIN TRY
+ UPDATE TOP(1) app.ABASTECIMENTOS SET AbaQuilometragem=-1;
+ THROW 51967,N'Valor inválido foi aceito.',1;
+END TRY
+BEGIN CATCH
+ IF XACT_STATE()<>1 THROW;
+ IF ERROR_NUMBER()<>547 THROW;
+ ROLLBACK TRANSACTION invalid_check;
+END CATCH;
+IF NOT EXISTS(SELECT 1 FROM app.ABASTECIMENTOS) THROW 51966,N'Tabela sem fixture para validar rejeição.',1;
+SAVE TRANSACTION invalid_check;
+BEGIN TRY
+ UPDATE TOP(1) app.ABASTECIMENTOS SET AbaLitros=0;
+ THROW 51967,N'Valor inválido foi aceito.',1;
+END TRY
+BEGIN CATCH
+ IF XACT_STATE()<>1 THROW;
+ IF ERROR_NUMBER()<>547 THROW;
+ ROLLBACK TRANSACTION invalid_check;
+END CATCH;
+IF NOT EXISTS(SELECT 1 FROM app.CHECKLISTS) THROW 51966,N'Tabela sem fixture para validar rejeição.',1;
+SAVE TRANSACTION invalid_check;
+BEGIN TRY
+ UPDATE TOP(1) app.CHECKLISTS SET ChkClassificacao=N'INVALIDO';
+ THROW 51967,N'Valor inválido foi aceito.',1;
+END TRY
+BEGIN CATCH
+ IF XACT_STATE()<>1 THROW;
+ IF ERROR_NUMBER()<>547 THROW;
+ ROLLBACK TRANSACTION invalid_check;
+END CATCH;
+IF NOT EXISTS(SELECT 1 FROM app.MOVIMENTOS) THROW 51966,N'Tabela sem fixture para validar rejeição.',1;
+SAVE TRANSACTION invalid_check;
+BEGIN TRY
+ UPDATE TOP(1) app.MOVIMENTOS SET MovTipo=N'invalido';
+ THROW 51967,N'Valor inválido foi aceito.',1;
+END TRY
+BEGIN CATCH
+ IF XACT_STATE()<>1 THROW;
+ IF ERROR_NUMBER()<>547 THROW;
+ ROLLBACK TRANSACTION invalid_check;
+END CATCH;
+IF NOT EXISTS(SELECT 1 FROM app.USUARIOS_PERFIS) THROW 51966,N'Tabela sem fixture para validar rejeição.',1;
+SAVE TRANSACTION invalid_check;
+BEGIN TRY
+ UPDATE TOP(1) app.USUARIOS_PERFIS SET PrfPerfil=N'invalido';
+ THROW 51967,N'Valor inválido foi aceito.',1;
+END TRY
+BEGIN CATCH
+ IF XACT_STATE()<>1 THROW;
+ IF ERROR_NUMBER()<>547 THROW;
+ ROLLBACK TRANSACTION invalid_check;
+END CATCH;
