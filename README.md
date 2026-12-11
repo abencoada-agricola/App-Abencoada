@@ -39,7 +39,6 @@ flowchart TD
     API -.->|"Fotos: integração a concluir"| S3["Armazenamento S3"]
 ```
 
-O desenho mostra a arquitetura da integração completa. Os clientes já usam a API; a implementação externa deve seguir o contrato atual e ser homologada. As ligações tracejadas indicam integrações a concluir: **GMAIS** como origem dos cadastros oficiais de usuários, frotas, materiais e locais; **S3** como destino das fotos, sem armazenar imagens no SQL.
 
 Sem internet, o Android guarda os lançamentos. Ao reconectar, envia cada registro e aguarda o recibo da API. Depois de recebido, o registro pode ser consultado no site conforme as permissões do usuário. Não apague os dados do app para resolver uma pendência.
 
