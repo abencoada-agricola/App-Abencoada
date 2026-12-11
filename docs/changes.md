@@ -1,3 +1,7 @@
+## 2026-12-11 — Segunda revisão de arquivos legados
+
+Retirados oito arquivos sem consumidores atuais: instalação/arquitetura antigas do Supabase, pesquisas de tanque e o pacote de hospedagem da API SQL anterior. A explicação antiga foi resumida em docs/historico/supabase.md; o README da raiz permanece apenas com apresentação e acessos, conforme edição do usuário. Mantidos código legado usado nos testes, migrações aplicadas, snapshots de validação e referências de modelagem do GMAIS. Nenhum banco ou fila foi alterado.
+
 ## 2026-12-11 — Cliente alinhado ao ERP e documentação consolidada
 
 No cliente API v1, cadastros oficiais de frota/usuário e redefinição administrativa de senha deixam de ser enviados pelo painel; consultas, QR, regras, permissões específicas do app e checklists permanecem. Histórico prioriza o texto da pergunta na captura e mapeia registradora para os relatórios. Bootstrap aceita regras opcionais de medidor/checklist sem alterar o padrão de compatibilidade. Adicionados contrato atual, verificador por requisitos e instruções completas para a API; Word atualizado preservando 233 campos. README e índices simplificados; retirados 11 arquivos obsoletos ou duplicados, preservando migrações aplicadas e baselines usados nos testes. Esta alteração não implanta a API externa nem acessa o banco/GMAIS.

@@ -1,8 +1,6 @@
-# Abençoada no SQL Server — instalação e migração
+# Backend SQL histórico e ferramentas de migração
 
-## Estado atual do servidor — 08/12/2026
-
-O APP_ABENCOADA foi [convertido para armazenamento relacional](../docs/api-v1/armazenamento-relacional.md), com remoção de 16 campos JSON, preservação dos dados e backup SQL verificado. Contém 24 tabelas e 269 colunas. A API hospedada precisa ser adaptada; o login verificado após a conversão respondeu HTTP 503.
+O servidor antigo deste diretório usa o modelo anterior e não deve ser instalado no APP_ABENCOADA atual. O pacote antigo para hospedagem foi retirado. Para a API oficial, siga o [guia atual](../docs/api-v1/guia-adaptacao-api-20261211.md), o [contrato do cliente](../docs/api-v1/contrato-cliente-atual.openapi.json) e o [mapa de persistência](../docs/api-v1/mapeamento-persistencia-20261210.json). O banco atual tem 21 tabelas, 233 campos e 44 CHECKs.
 
 Os procedimentos abaixo e o backend local deste diretório documentam o modelo anterior e testes históricos. **Não executar instaladores nem migrations históricas sobre o banco normalizado para recriar campos JSON.** O dicionário acima contém os campos graváveis e tabelas de detalhes para o responsável adaptar a API. A fila dos aparelhos deve ser preservada durante a indisponibilidade.
 

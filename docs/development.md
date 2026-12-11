@@ -166,7 +166,7 @@ A configuração ativa usa 177.234.159.74 / APP_ABENCOADA. Consulte sqlserver/co
 
 ## Publicação exclusiva SQL Server
 
-No modo sqlserver, os workflows exigem vars.SQL_API_URL; no modo api-v1, exigem vars.API_V1_URL. Ambos validam HTTPS. Sem a API hospedada, a publicação para com mensagem clara e não usa Supabase como fallback. Builds SQL usam web/sqlserver-backend.js, sem o SDK Supabase. Para desenvolvimento local, use SQL_API_URL=http://127.0.0.1:4780. O pacote de API para o provedor é gerado por sqlserver/provider-package.mjs e exclui credenciais/exportações. Consulte sqlserver/provider/README.md. Não publicar endereço local/emulador como produção.
+No modo sqlserver, os workflows exigem vars.SQL_API_URL; no modo api-v1, exigem vars.API_V1_URL. Ambos validam HTTPS. Sem a API hospedada, a publicação para com mensagem clara e não usa Supabase como fallback. Builds SQL usam web/sqlserver-backend.js, sem o SDK Supabase. Para desenvolvimento local, use SQL_API_URL=http://127.0.0.1:4780. O empacotador anterior da API foi retirado porque dependia de tabelas substituídas. A adaptação atual usa docs/api-v1/funcionamento-completo-api.md e deve ser implementada pelo provedor. Não publicar endereço local/emulador como produção.
 
 ## 2026-12-10 — Padrão unificado de desenvolvimento
 
